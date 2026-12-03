@@ -42,7 +42,13 @@ def chat_json(system_prompt, user_prompt, max_tokens=2048):
         result = json.loads(response.read().decode("utf-8"))
 
     content = result["choices"][0]["message"].get("content", "")
+#This is START a new inserts for monitoring and debugging
+    choice = result["choices"][0]
 
+    print("LLM finish_reason:", choice.get("finish_reason"))
+    print("LLM response length:", len(content))
+    print("LLM response ending:", repr(content[-300:]))
+#This is END a new inserts for monitoring and debugging
     if not content:
         raise ValueError("llama.cpp returned empty message content")
 
