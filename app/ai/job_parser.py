@@ -8,10 +8,31 @@ from app.ai.llama_client import chat_json
 DB_PATH = "data/job_agent.db"
 MODEL_NAME = "Qwen3-8B-GGUF"
 
+# SYSTEM_PROMPT = """
+# Extract facts from job descriptions.
+# Use only information explicitly supported by the description.
+# Return JSON with this structure:
+# {
+#   "facts": [
+#     {
+#       "category": "skill",
+#       "value": "Linux",
+#       "importance": 5,
+#       "confidence": 0.95,
+#       "evidence": "Supporting text"
+#     }
+#   ]
+# }
+# Allowed categories: skill, technology, responsibility, experience,
+# language, education, certification, contract, location, other.
+# Importance: integer 1-5. Confidence: number 0-1.
+# Return JSON only.
+# """
 SYSTEM_PROMPT = """
-Extract facts from job descriptions.
-Use only information explicitly supported by the description.
-Return JSON with this structure:
+Extract up to 20 important facts from the job description.
+Use only explicitly supported information.
+Avoid duplicates and generic statements.
+Return valid JSON only, using this structure:
 {
   "facts": [
     {
@@ -19,16 +40,17 @@ Return JSON with this structure:
       "value": "Linux",
       "importance": 5,
       "confidence": 0.95,
-      "evidence": "Supporting text"
+      "evidence": "Linux system administration"
     }
   ]
 }
 Allowed categories: skill, technology, responsibility, experience,
 language, education, certification, contract, location, other.
-Importance: integer 1-5. Confidence: number 0-1.
-Return JSON only.
+Importance: integer 1-5.
+Confidence: number 0-1.
+Evidence: maximum 15 words.
+No explanations or markdown.
 """
-
 
 def connect_db():
     conn = sqlite3.connect(DB_PATH)
@@ -111,8 +133,7 @@ Company: {job['company'] or 'Unknown'}
 Location: {job['location'] or 'Unknown'}
 
 Description:
-{job['description']}
-
+{job['description'][:5000]}
 Extract facts and return JSON.
 """
 
