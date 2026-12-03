@@ -38,7 +38,7 @@ def chat_json(system_prompt, user_prompt, max_tokens=2048):
         method="POST"
     )
 
-    with urllib.request.urlopen(request, timeout=240) as response:
+    with urllib.request.urlopen(request, timeout=600) as response:
         result = json.loads(response.read().decode("utf-8"))
 
     content = result["choices"][0]["message"].get("content", "")
