@@ -182,17 +182,17 @@ Extract facts and return JSON.
             #         confidence, str(fact.get("evidence", "")), now
             #     ))
             #     saved += 1
-                category_map = {
-                "skill": "technical_skill",
-                "technology": "technical_skill",
-                "responsibility": "responsibility",
-                "experience": "experience",
-                "language": "language",
-                "education": "education",
-                "certification": "certification",
-                "contract": "other_requirement",
-                "location": "other_requirement",
-                "other": "other_requirement",
+            category_map = {
+            "skill": "technical_skill",
+            "technology": "technical_skill",
+            "responsibility": "responsibility",
+            "experience": "experience",
+            "language": "language",
+            "education": "education",
+            "certification": "certification",
+            "contract": "other_requirement",
+            "location": "other_requirement",
+            "other": "other_requirement",
             }
 
             saved = 0
@@ -262,7 +262,7 @@ Extract facts and return JSON.
 
                 saved += 1
 
-            conn.commit()
+# conn.commit()
 # End of loop
             conn.execute("""
                 INSERT INTO parser_runs (
