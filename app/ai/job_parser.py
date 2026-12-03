@@ -232,6 +232,7 @@ Extract facts and return JSON.
                     INSERT INTO job_facts (
                         job_id,
                         category,
+                        value,
                         normalized_value,
                         importance,
                         evidence,
@@ -240,11 +241,12 @@ Extract facts and return JSON.
                         created_at,
                         updated_at
                     )
-                    VALUES (?, ?, ?, ?, ?, 'ai', ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, 'ai', ?, ?, ?)
                     ON CONFLICT(
                         job_id, category, normalized_value, evidence
                     )
                     DO UPDATE SET
+                        value = excluded.value,
                         importance = excluded.importance,
                         confidence = excluded.confidence,
                         extraction_method = 'ai',
@@ -252,6 +254,7 @@ Extract facts and return JSON.
                 """, (
                     job["id"],
                     category,
+                    value,
                     normalized_value,
                     importance,
                     evidence,
