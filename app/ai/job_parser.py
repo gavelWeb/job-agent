@@ -148,41 +148,122 @@ Extract facts and return JSON.
                 raise ValueError("Invalid facts array")
 
             now = datetime.now(timezone.utc).isoformat()
+            # error #saved = 0
+#start of loop
+            # for fact in facts:
+            #     if not isinstance(fact, dict):
+            #         continue
+            #
+            #     category = str(fact.get("category", "other")).strip()
+            #     value = str(fact.get("value", "")).strip()
+            #
+            #     if not value:
+            #         continue
+            #
+            #     importance = max(1, min(5, int(fact.get("importance", 3))))
+            #     confidence = max(
+            #         0.0, min(1.0, float(fact.get("confidence", 0.5)))
+            #     )
+            #
+            #     conn.execute("""
+            #         INSERT INTO job_facts (
+            #             job_id, category, value, importance,
+            #             confidence, evidence, extraction_method, created_at
+            #         )
+            #         VALUES (?, ?, ?, ?, ?, ?, 'ai', ?)
+            #         ON CONFLICT(job_id, category, value)
+            #         DO UPDATE SET
+            #             importance = excluded.importance,
+            #             confidence = excluded.confidence,
+            #             evidence = excluded.evidence,
+            #             created_at = excluded.created_at
+            #     """, (
+            #         job["id"], category, value, importance,
+            #         confidence, str(fact.get("evidence", "")), now
+            #     ))
+            #     saved += 1
+                category_map = {
+                "skill": "technical_skill",
+                "technology": "technical_skill",
+                "responsibility": "responsibility",
+                "experience": "experience",
+                "language": "language",
+                "education": "education",
+                "certification": "certification",
+                "contract": "other_requirement",
+                "location": "other_requirement",
+                "other": "other_requirement",
+            }
+
             saved = 0
 
             for fact in facts:
                 if not isinstance(fact, dict):
                     continue
 
-                category = str(fact.get("category", "other")).strip()
-                value = str(fact.get("value", "")).strip()
+                raw_category = str(fact.get("category", "other")).strip()
+                category = category_map.get(
+                    raw_category, "other_requirement"
+                )
 
-                if not value:
+                value = str(fact.get("value", "")).strip()
+                evidence = str(fact.get("evidence", "")).strip()
+
+                if not value or not evidence:
                     continue
 
-                importance = max(1, min(5, int(fact.get("importance", 3))))
+                normalized_value = " ".join(value.lower().split())
+
+                raw_importance = int(fact.get("importance", 3))
+
+                if raw_importance >= 4:
+                    importance = "must_have"
+                elif raw_importance == 3:
+                    importance = "preferred"
+                else:
+                    importance = "unspecified"
+
                 confidence = max(
-                    0.0, min(1.0, float(fact.get("confidence", 0.5)))
+                    0.0,
+                    min(1.0, float(fact.get("confidence", 0.5)))
                 )
 
                 conn.execute("""
                     INSERT INTO job_facts (
-                        job_id, category, value, importance,
-                        confidence, evidence, extraction_method, created_at
+                        job_id,
+                        category,
+                        normalized_value,
+                        importance,
+                        evidence,
+                        extraction_method,
+                        confidence,
+                        created_at,
+                        updated_at
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, 'ai', ?)
-                    ON CONFLICT(job_id, category, value)
+                    VALUES (?, ?, ?, ?, ?, 'ai', ?, ?, ?)
+                    ON CONFLICT(
+                        job_id, category, normalized_value, evidence
+                    )
                     DO UPDATE SET
                         importance = excluded.importance,
                         confidence = excluded.confidence,
-                        evidence = excluded.evidence,
-                        created_at = excluded.created_at
+                        extraction_method = 'ai',
+                        updated_at = excluded.updated_at
                 """, (
-                    job["id"], category, value, importance,
-                    confidence, str(fact.get("evidence", "")), now
+                    job["id"],
+                    category,
+                    normalized_value,
+                    importance,
+                    evidence,
+                    confidence,
+                    now,
+                    now
                 ))
+
                 saved += 1
 
+            conn.commit()
+# End of loop
             conn.execute("""
                 INSERT INTO parser_runs (
                     job_id, model, status, facts_count, created_at
