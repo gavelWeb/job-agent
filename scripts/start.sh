@@ -28,4 +28,4 @@ echo "[OK] Git auto-update service started"
 echo ""
 echo "Starting Job Agent..."
 
-exec python app/main.py
+exec python -m app.main
