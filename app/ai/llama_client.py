@@ -1,4 +1,3 @@
-cat > app/ai/llama_client.py <<'PY'
 import json
 import os
 import urllib.request
@@ -48,4 +47,3 @@ def chat_json(system_prompt, user_prompt, max_tokens=2048):
         raise ValueError("llama.cpp returned empty message content")
 
     return json.loads(content)
-PY
