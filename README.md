@@ -9,84 +9,80 @@
 ![Linux](https://img.shields.io/badge/Platform-Debian%20Linux-A81D33?logo=debian&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Active%20Development-orange)
 
-**Job Agent** is an open-source Python project designed to automate job searching, collect structured vacancy information, and use locally hosted AI models to analyse employment opportunities.
+**Job Agent** is an open-source Python project for collecting job vacancies, extracting structured information from job descriptions, and analysing opportunities with locally hosted language models.
 
-The project combines browser automation, database engineering, local Large Language Models (LLMs), and modular Python development.
+It combines browser automation, data collection, SQLite storage and local AI inference. The goal is to turn unstructured vacancy descriptions into searchable information that can support better-informed career decisions.
 
-The objective is to build more than another job scraper.
-
-It is an evolving recruitment intelligence tool that helps transform unstructured job descriptions into structured, searchable information.
-
-**Find opportunities. Understand requirements. Identify skills. Make better career decisions.**
+> **Find opportunities. Understand requirements. Identify skills. Make better career decisions.**
 
 ---
 
+## Contents
+
+- [Project vision](#project-vision)
+- [Current status](#current-status)
+- [Architecture](#architecture)
+- [Technology stack](#technology-stack)
+- [Getting started](#getting-started)
+- [Configuration management with Ansible](#configuration-management-with-ansible)
+- [Local AI analysis](#local-ai-analysis)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Design principles](#design-principles)
+- [Contributing](#contributing)
+- [Security](#security)
+- [Author](#author)
+- [License](#license)
+
 ## Project vision
 
-Searching for a job involves much more than finding vacancy links.
+Finding a suitable job involves more than collecting vacancy links. A job description can contain information about:
 
-Every opportunity contains valuable information:
-
-- Required technical skills and technologies.
+- Technical skills, tools and platforms.
 - Professional experience and qualifications.
 - Languages and communication requirements.
 - Responsibilities and expectations.
 - Employment conditions and location.
 - Potential compatibility with a candidate's profile.
 
-Job Agent aims to automate the collection and analysis of this information.
+Job Agent aims to collect this information and make it structured and searchable. Rather than relying only on keyword matching, the project uses local AI models to extract relevant facts from complete job descriptions.
 
-Rather than relying exclusively on keyword matching, the project uses local AI models to extract meaningful information from complete job descriptions.
+An important design objective is to keep data processing local, transparent and under the developer's control.
 
-An important design objective is to keep processing local, transparent and under the developer's control.
+## Current status
 
-## Current development status
+The project has evolved from a browser-automation prototype into a database-backed Python application with an initial AI-powered analysis component.
 
-The project has progressed from an initial browser automation prototype into a database-backed application with an AI-powered analysis component.
+### Implemented components
 
-### Implemented functionality
-
-**1. Browser automation**
-
-- Python-based application.
-- Playwright integration.
+**Browser automation and collection**
+- Python application with Playwright integration.
 - Chromium browser execution.
 - Jobs.lu vacancy discovery.
 - Job listing and detail-page inspection.
-- Browser diagnostics and startup scripts.
+- Job-detail extraction and browser diagnostics.
 
-**2. Job data collection**
-
-- Jobs.lu integration.
-- Structured vacancy collection.
-- JSON data export.
-- Job-detail extraction.
-- Initial database ingestion workflow.
-
-**3. Database infrastructure**
-
-- SQLite database.
-- Persistent job records.
-- Unique source and external job identifiers.
-- Database indexing.
-- Structured job facts.
+**Data and database**
+- Structured vacancy collection and JSON export.
+- SQLite storage for persistent job records.
+- Source-specific and external job identifiers.
+- Database indexing and structured job facts.
 - Parser execution records.
 
-**4. Local AI integration**
-
-- llama.cpp inference server.
+**Local AI**
+- llama.cpp inference server integration.
 - OpenAI-compatible local API.
-- Qwen3-8B GGUF model.
-- Local inference without requiring a commercial AI API.
-- Python AI client.
+- Qwen3-8B GGUF model integration.
+- Python client for communication with the local model.
+- Initial parser for extracting structured information from job descriptions.
 
-**5. AI-powered job analysis**
+### AI extraction fields
 
-The AI parser processes job descriptions and extracts structured information, including:
+The parser is designed to extract information such as:
 
-| Category | Extracted information |
+| Category | Examples |
 |---|---|
-| Skills | Professional and technical skills |
+| Skills | Technical and professional skills |
 | Technology | Frameworks, languages and platforms |
 | Responsibilities | Expected duties |
 | Experience | Required professional experience |
@@ -97,84 +93,82 @@ The AI parser processes job descriptions and extracts structured information, in
 | Location | Job location |
 | Other | Additional relevant requirements |
 
-Extracted information is associated with its source job and includes importance and supporting evidence.
+Extracted facts are associated with their source job and can include importance and supporting evidence.
 
-The parser supports processing individual jobs or multiple records through command-line arguments.
+The parser supports processing an individual job or a limited number of records from the command line.
 
 ### Current development focus
 
-The current priority is improving the reliability of AI extraction, handling long job descriptions, validating structured responses and refining database persistence.
+Current work focuses on improving extraction reliability, handling long job descriptions, validating structured model responses and ensuring consistent database persistence.
 
-The system is functional at the component level, but the complete automated recruitment intelligence workflow is still under development.
-
----
+The individual components are operational, but the complete end-to-end recruitment intelligence workflow is still under development. The roadmap below distinguishes implemented functionality from planned work.
 
 ## Architecture
 
-The project follows a modular Python architecture.
+The application is organised around a Python core, browser-based collection, SQLite persistence and a local AI analysis component.
 
 ```text
-                       JOB AGENT
-                           |
-                           v
-                 +--------------------+
-                 |    Python Core     |
-                 |     app.main       |
-                 +--------------------+
-                           |
-             +-------------+-------------+
-             |                           |
-             v                           v
-      +--------------+            +--------------+
-      | Browser      |            | Database     |
-      | Automation   |            | Management   |
-      | Playwright   |            | SQLite       |
-      +--------------+            +--------------+
-             |                           |
-             v                           v
-      +--------------+            +--------------+
-      | Chromium     |            | job_agent.db |
-      | Jobs.lu      |            |              |
-      +--------------+            | jobs         |
-             |                    | job_facts    |
-             v                    | parser_runs  |
-      +--------------+            +--------------+
-      | Job Listings |
-      | Job Details  |
-      +--------------+
-             |
-             v
-      +--------------+
-      | Structured   |
-      | Job Data     |
-      +--------------+
-             |
-             v
-      +--------------------+
-      |     AI Engine      |
-      | app.ai             |
-      +--------------------+
-             |
-             v
-      +--------------------+
-      | Python LLM Client  |
-      | llama.cpp          |
-      +--------------------+
-             |
-             v
-      +--------------------+
-      | Qwen3-8B GGUF      |
-      | Local Inference    |
-      +--------------------+
-             |
-             v
-      +--------------------+
-      | Structured Job     |
-      | Facts & Evidence   |
-      +--------------------+
+                         JOB AGENT
+                             |
+                             v
+                    +------------------+
+                    |    Python Core   |
+                    |     app.main     |
+                    +------------------+
+                             |
+              +--------------+--------------+
+              |                             |
+              v                             v
+      +---------------+             +---------------+
+      | Browser       |             | Database      |
+      | Automation    |             | Management    |
+      | Playwright    |             | SQLite        |
+      +---------------+             +---------------+
+              |                             |
+              v                             v
+      +---------------+             +---------------+
+      | Chromium      |             | job_agent.db  |
+      | Jobs.lu       |             | jobs          |
+      +---------------+             | job_facts     |
+              |                     | parser_runs   |
+              v                     +---------------+
+      +---------------+
+      | Job listings  |
+      | Job details   |
+      +---------------+
+              |
+              v
+      +----------------+
+      | Structured job |
+      | data           |
+      +----------------+
+              |
+              v
+      +----------------+
+      | AI engine      |
+      | app.ai         |
+      +----------------+
+              |
+              v
+      +----------------+
+      | Python LLM     |
+      | client         |
+      +----------------+
+              |
+              v
+      +----------------+
+      | llama.cpp      |
+      | Qwen3-8B GGUF  |
+      +----------------+
+              |
+              v
+      +----------------+
+      | Structured job |
+      | facts/evidence |
+      +----------------+
 ```
 
-*The diagram represents the current application components and intended data flow. Full end-to-end orchestration is still evolving.*
+*This diagram shows the current application components and intended data flow. Full end-to-end orchestration is still evolving.*
 
 ## Technology stack
 
@@ -191,51 +185,45 @@ The project follows a modular Python architecture.
 | API | OpenAI-compatible API | Local model communication |
 | Operating system | Debian GNU/Linux | Native execution |
 | Version control | Git | Source management |
+| Configuration management | Ansible | Debian environment provisioning |
 
 ## Getting started
 
 ### Requirements
 
-- Debian GNU/Linux or compatible Linux distribution.
+- Debian GNU/Linux or a compatible Linux distribution.
 - Python 3.13 or newer.
 - Git.
 - Chromium support through Playwright.
-- Internet connection for job collection.
+- Internet connection for collecting vacancies.
 - Local LLM infrastructure for AI-powered analysis.
 
 AI inference requires additional hardware resources depending on the selected model and quantization.
 
 ### Installation
 
-**1. Clone the repository**
+Clone the repository:
 
 ```bash
 git clone https://github.com/gavelWeb/job-agent.git
-
 cd job-agent
 ```
 
-**2. Create a virtual environment**
+Create and activate a virtual environment:
 
 ```bash
 python3 -m venv .venv
-```
-
-**3. Activate the environment**
-
-```bash
 source .venv/bin/activate
 ```
 
-**4. Install dependencies**
+Install the Python dependencies:
 
 ```bash
 python -m pip install --upgrade pip
-
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-**5. Install Chromium**
+Install Chromium for Playwright:
 
 ```bash
 python -m playwright install chromium
@@ -243,36 +231,63 @@ python -m playwright install chromium
 
 ### Start the application
 
-Use the startup script:
+Use the project startup script:
 
 ```bash
 ./scripts/start.sh
 ```
 
-Alternatively, start the Python application directly:
+Alternatively, start the Python application directly from the activated virtual environment:
 
 ```bash
 python -m app.main
 ```
 
-## AI-powered job analysis
+## Configuration management with Ansible
 
-One of the main development milestones is the integration of a locally hosted language model.
+The repository includes an Ansible project for provisioning and verifying the Debian development environment.
 
-Instead of sending job descriptions to an external AI service, Job Agent communicates with a local inference server.
+The responsibilities are intentionally separated:
 
-### Current AI infrastructure
+- **Ansible** prepares the host and installs/configures required dependencies.
+- **The launcher scripts** manage runtime startup, including the local LLM and Job Agent processes.
+- **Puppet** is not part of the current setup; it may be considered later if configuration management needs to scale across multiple machines.
 
-- Inference engine: llama.cpp.
-- Model: Qwen3-8B.
-- Model format: GGUF.
-- Quantization: Q4_K_M.
-- API: OpenAI-compatible HTTP endpoint.
-- Default development endpoint: `http://127.0.0.1:8080`.
+Ansible is not intended to replace the runtime launcher or to manage application processes.
 
-The local model provides the ability to analyse job descriptions while keeping inference within the local development environment.
+See the [Ansible setup and configuration README](ansible/README.md) for:
+- The Ansible project structure.
+- Host and project variables.
+- Installation and provisioning commands.
+- Environment verification.
+- Configuration assumptions and limitations.
 
-### Running the parser
+From the repository root, the Ansible files are located in `ansible/`.
+
+## Local AI analysis
+
+A key project objective is to analyse job descriptions with a locally hosted language model instead of sending vacancy content to an external AI service.
+
+### Current AI configuration
+
+| Setting | Current development configuration |
+|---|---|
+| Inference engine | llama.cpp |
+| Model | Qwen3-8B |
+| Model format | GGUF |
+| Quantization | Q4_K_M |
+| API | OpenAI-compatible HTTP API |
+| Default endpoint | `http://127.0.0.1:8080` |
+
+The model and inference server are managed separately from the Python application. The local runtime launcher is responsible for starting the required services and setting the environment variables used by Job Agent.
+
+### Run the parser
+
+Activate the project virtual environment first:
+
+```bash
+source .venv/bin/activate
+```
 
 Analyse a specific database record:
 
@@ -286,7 +301,7 @@ Process a limited number of jobs:
 python -m app.ai.job_parser --limit 1
 ```
 
-The parser is designed to:
+The parser workflow is designed to:
 
 1. Retrieve job descriptions from SQLite.
 2. Submit the information to the local LLM.
@@ -297,9 +312,9 @@ The parser is designed to:
 7. Persist the results in the database.
 8. Track parser execution.
 
-### Example of extracted information
+### Example extracted information
 
-A job description can be transformed into records such as:
+The following is an illustrative example, not a record from a particular vacancy:
 
 ```text
 category       value             importance
@@ -311,51 +326,50 @@ skill          Troubleshooting   required
 skill          Communication     preferred
 ```
 
-This is an illustrative example of the structured output, not a complete record from a particular vacancy.
-
-The intention is to make job requirements queryable instead of leaving them buried inside large blocks of text.
+The objective is to make job requirements queryable instead of leaving them buried in large blocks of text.
 
 ## Project structure
 
-The application is being developed as a modular Python project.
+The application is being developed as a modular Python project. The exact structure may change as components evolve.
 
 ```text
 job-agent/
-│
 ├── app/
 │   ├── __init__.py
 │   ├── main.py
 │   ├── browser.py
 │   ├── database.py
-│   │
 │   ├── sources/
 │   │   ├── jobs_lu.py
 │   │   └── jobs_lu_details.py
-│   │
 │   └── ai/
 │       ├── __init__.py
 │       ├── llama_client.py
 │       └── job_parser.py
-│
+├── ansible/
+│   ├── ansible.cfg
+│   ├── inventory/
+│   ├── group_vars/
+│   ├── playbooks/
+│   ├── roles/
+│   ├── scripts/
+│   └── README.md
 ├── config/
-│
 ├── data/
 │   ├── jobs_lu_latest.json
 │   └── job_agent.db
-│
 ├── scripts/
 │   └── start.sh
-│
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-The structure will continue evolving as functionality is separated into independent modules.
+The `data/` directory may contain local database and collection output. Do not commit private or machine-specific data.
 
 ## Development roadmap
 
-Job Agent is under active development. The roadmap reflects both implemented components and future objectives.
+Job Agent is under active development. The checklist below reflects the current project direction.
 
 ### Phase 1 — Browser automation
 
@@ -404,61 +418,45 @@ Job Agent is under active development. The roadmap reflects both implemented com
 - [ ] Job compatibility assessment.
 - [ ] Employer and industry research.
 - [ ] Historical job-market analysis.
-- [ ] Personalized opportunity recommendations.
+- [ ] Personalised opportunity recommendations.
 
 ### Phase 5 — Automation and user interface
 
 - [ ] Scheduled job collection.
 - [ ] Additional job-board integrations.
-- [ ] n8n workflow integration.
+- [ ] Workflow integration.
 - [ ] Opportunity notifications.
 - [ ] Recruitment intelligence dashboard.
 - [ ] Application pipeline management.
 - [ ] Reporting and analytics.
 
----
-
 ## Design principles
 
 ### Linux first
 
-The project is developed natively on Debian GNU/Linux.
-
-The goal is to keep the application lightweight and avoid unnecessary infrastructure dependencies.
+The project is developed natively on Debian GNU/Linux. The goal is to keep the application lightweight and avoid unnecessary infrastructure dependencies.
 
 ### Local AI first
 
-Local inference through llama.cpp provides control over model selection, data processing and infrastructure.
-
-The architecture should remain flexible enough to support alternative local models and inference engines.
+Local inference through llama.cpp provides control over model selection, data processing and infrastructure. The architecture should remain flexible enough to support alternative local models and inference engines.
 
 ### Modular development
 
-Browser automation, database operations, AI processing and workflow orchestration should remain independent components.
-
-This makes experimentation and technology replacement easier.
+Browser automation, database operations, AI processing and workflow orchestration should remain independent components. This makes experimentation and technology replacement easier.
 
 ### Human in control
 
-AI should assist with research, analysis and decision-making.
-
-Final job selection, applications and professional communications should remain under human control.
+AI should assist with research, analysis and decision-making. Final job selection, applications and professional communications should remain under human control.
 
 ### Responsible automation
 
 Job collection should respect applicable legislation, website terms, rate limits and privacy requirements.
 
-Credentials and personal information must never be committed to the repository.
-
----
-
 ## Contributing
 
-**This project is open to developers, students, IT professionals and anyone interested in learning through practical development.**
+**Job Agent is open to developers, students, IT professionals and anyone interested in learning through practical development.**
 
-You do not need to be an experienced Python developer to participate.
-
-Job Agent is an opportunity to work with real technologies, solve practical problems and improve your engineering skills.
+You do not need to be an experienced Python developer to participate. Contributions can include code, documentation, tests, ideas, research or feedback.
 
 ### Areas where contributions are welcome
 
@@ -468,7 +466,7 @@ Job Agent is an opportunity to work with real technologies, solve practical prob
 | Browser automation | Playwright, Chromium |
 | Artificial intelligence | LLMs, llama.cpp, prompt engineering |
 | Data engineering | JSON, data processing, validation |
-| Infrastructure | Linux, networking, DevOps |
+| Infrastructure | Linux, networking, DevOps, Ansible |
 | Testing | Python testing, debugging |
 | Documentation | Markdown, technical writing |
 | Ideas and research | Recruitment intelligence, UX, analytics |
@@ -477,17 +475,11 @@ Job Agent is an opportunity to work with real technologies, solve practical prob
 
 1. Explore the repository.
 2. Check existing issues and identify areas for improvement.
-3. Suggest new features or report bugs.
+3. Suggest features or report bugs.
 4. Fork the repository and experiment.
 5. Submit pull requests and participate in technical discussions.
 
-You can contribute code, documentation, tests, ideas or feedback.
-
 The objective is not simply to develop another application. It is to create an environment where people can learn, experiment, exchange knowledge and build something useful together.
-
-**Learn by doing. Improve your skills. Build something real.**
-
----
 
 ## Security
 
@@ -508,12 +500,12 @@ Keep development data and secrets outside version control.
 
 DevOps Engineer | Linux & Infrastructure | Automation | AI
 
-- GitHub: https://github.com/gavelWeb
-- LinkedIn: https://www.linkedin.com/in/gavelyuk/
+- GitHub: [github.com/gavelWeb](https://github.com/gavelWeb)
+- LinkedIn: [linkedin.com/in/gavelyuk](https://www.linkedin.com/in/gavelyuk/)
 
 ## License
 
-No license has been specified yet. Check the repository for licensing information before redistributing or reusing the code.
+No license has been specified in this README. Check the repository for licensing information before redistributing or reusing the code.
 
 ---
 
