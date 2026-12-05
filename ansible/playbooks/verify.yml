@@ -1,0 +1,11 @@
+---
+- name: Verify Job Agent host prerequisites
+  hosts: job_agent
+  gather_facts: true
+  become: false
+
+  roles:
+    - role: job_agent
+      tags: [verify]
+    - role: llama_cpp
+      tags: [verify, llm]

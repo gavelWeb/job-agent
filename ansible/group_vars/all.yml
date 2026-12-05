@@ -1,0 +1,44 @@
+---
+# Adjust these values if your directory layout changes.
+job_agent_user: "n3"
+job_agent_home: "/home/n3"
+job_agent_project_dir: "/home/n3/Proj/job-agent"
+job_agent_venv_dir: "{{ job_agent_project_dir }}/.venv"
+
+# Python environment
+job_agent_python: "/usr/bin/python3"
+job_agent_requirements_file: "{{ job_agent_project_dir }}/requirements.txt"
+
+# Playwright
+job_agent_playwright_browser: "chromium"
+job_agent_install_playwright_browser: true
+job_agent_install_playwright_os_deps: true
+
+# Existing local llama.cpp setup. Ansible validates the launcher script;
+# it does not build llama.cpp, download models, or start the inference server.
+job_agent_llama_launcher: "/home/n3/Models/general/Qwen3_8B.bash"
+job_agent_validate_llama_launcher: true
+
+# Optional: set this to the actual GGUF file path to validate it too.
+# Leave empty if the model path is managed inside Qwen3_8B.bash.
+job_agent_llama_model_file: ""
+
+# Optional launcher environment values. The Bash launcher remains the runtime owner.
+job_agent_llm_api_url: "http://127.0.0.1:8080/v1/chat/completions"
+job_agent_llm_model: "Qwen3-8B-GGUF"
+
+# System packages for Python, Playwright, Git and basic diagnostics.
+job_agent_apt_packages:
+  - ca-certificates
+  - curl
+  - git
+  - build-essential
+  - pkg-config
+  - python3
+  - python3-venv
+  - python3-pip
+  - python3-dev
+  - libffi-dev
+  - libssl-dev
+
+# Do not install/configure systemd services here. Launcher-based runtime was selected.

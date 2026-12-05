@@ -1,0 +1,39 @@
+---
+- name: Check Job Agent startup script
+  ansible.builtin.stat:
+    path: "{{ job_agent_project_dir }}/scripts/start.sh"
+  register: job_agent_start_stat
+
+- name: Require Job Agent startup script
+  ansible.builtin.assert:
+    that:
+      - job_agent_start_stat.stat.exists
+      - job_agent_start_stat.stat.isreg
+    fail_msg: "Missing {{ job_agent_project_dir }}/scripts/start.sh"
+
+- name: Check virtual environment Python
+  ansible.builtin.stat:
+    path: "{{ job_agent_venv_dir }}/bin/python"
+  register: job_agent_python_stat
+
+- name: Require virtual environment
+  ansible.builtin.assert:
+    that:
+      - job_agent_python_stat.stat.exists
+    fail_msg: "Python virtual environment is missing. Run the python role first."
+
+- name: Check Git working tree
+  ansible.builtin.command:
+    cmd: git -C {{ job_agent_project_dir }} rev-parse --is-inside-work-tree
+  register: job_agent_git_check
+  changed_when: false
+  failed_when: job_agent_git_check.rc != 0
+
+- name: Report Job Agent readiness
+  ansible.builtin.debug:
+    msg:
+      - "Project: {{ job_agent_project_dir }}"
+      - "Virtualenv: {{ job_agent_venv_dir }}"
+      - "Startup script: {{ job_agent_project_dir }}/scripts/start.sh"
+      - "Git repository: verified"
+      - "Runtime: managed by the user's Bash launcher, not Ansible."

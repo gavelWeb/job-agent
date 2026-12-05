@@ -1,0 +1,22 @@
+---
+- name: Install Playwright operating-system dependencies
+  ansible.builtin.command:
+    cmd: "{{ job_agent_venv_dir }}/bin/python -m playwright install-deps {{ job_agent_playwright_browser }}"
+  register: playwright_os_deps
+  changed_when: >-
+    'The following NEW packages will be installed' in
+    (playwright_os_deps.stdout | default(''))
+  when: job_agent_install_playwright_os_deps | bool
+
+- name: Install Playwright browser for the project user
+  ansible.builtin.command:
+    cmd: "{{ job_agent_venv_dir }}/bin/python -m playwright install {{ job_agent_playwright_browser }}"
+  become: true
+  become_user: "{{ job_agent_user }}"
+  environment:
+    HOME: "{{ job_agent_home }}"
+  register: playwright_browser_install
+  changed_when: >-
+    'Downloading' in (playwright_browser_install.stdout | default('')) or
+    'Downloading' in (playwright_browser_install.stderr | default(''))
+  when: job_agent_install_playwright_browser | bool

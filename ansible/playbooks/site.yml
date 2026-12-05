@@ -1,0 +1,17 @@
+---
+- name: Provision and validate the Job Agent development host
+  hosts: job_agent
+  gather_facts: true
+  become: true
+
+  roles:
+    - role: system
+      tags: [system, packages]
+    - role: python
+      tags: [python, dependencies]
+    - role: playwright
+      tags: [playwright, browser]
+    - role: llama_cpp
+      tags: [llm, validation]
+    - role: job_agent
+      tags: [job_agent, validation]

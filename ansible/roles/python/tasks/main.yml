@@ -1,0 +1,48 @@
+---
+- name: Check that the project directory exists
+  ansible.builtin.stat:
+    path: "{{ job_agent_project_dir }}"
+  register: job_agent_project_stat
+
+- name: Stop if the project directory is missing
+  ansible.builtin.assert:
+    that:
+      - job_agent_project_stat.stat.exists
+      - job_agent_project_stat.stat.isdir
+    fail_msg: >-
+      Job Agent was not found at {{ job_agent_project_dir }}.
+      Clone the repository there before running this playbook.
+
+- name: Check requirements file
+  ansible.builtin.stat:
+    path: "{{ job_agent_requirements_file }}"
+  register: job_agent_requirements_stat
+
+- name: Stop if requirements.txt is missing
+  ansible.builtin.assert:
+    that:
+      - job_agent_requirements_stat.stat.exists
+      - job_agent_requirements_stat.stat.isreg
+    fail_msg: "Missing {{ job_agent_requirements_file }}."
+
+- name: Create Python virtual environment if absent
+  ansible.builtin.command:
+    cmd: "{{ job_agent_python }} -m venv {{ job_agent_venv_dir }}"
+    creates: "{{ job_agent_venv_dir }}/bin/python"
+  become: true
+  become_user: "{{ job_agent_user }}"
+
+- name: Upgrade pip in project virtual environment
+  ansible.builtin.pip:
+    name: pip
+    state: latest
+    virtualenv: "{{ job_agent_venv_dir }}"
+  become: true
+  become_user: "{{ job_agent_user }}"
+
+- name: Install Job Agent Python requirements
+  ansible.builtin.pip:
+    requirements: "{{ job_agent_requirements_file }}"
+    virtualenv: "{{ job_agent_venv_dir }}"
+  become: true
+  become_user: "{{ job_agent_user }}"

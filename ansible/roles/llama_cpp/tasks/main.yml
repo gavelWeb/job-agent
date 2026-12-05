@@ -1,0 +1,39 @@
+---
+- name: Validate configured llama.cpp launcher
+  ansible.builtin.stat:
+    path: "{{ job_agent_llama_launcher }}"
+  register: llama_launcher_stat
+  when: job_agent_validate_llama_launcher | bool
+
+- name: Require existing llama.cpp launcher
+  ansible.builtin.assert:
+    that:
+      - llama_launcher_stat.stat.exists
+      - llama_launcher_stat.stat.isreg
+    fail_msg: >-
+      llama.cpp launcher not found at {{ job_agent_llama_launcher }}.
+      Update job_agent_llama_launcher in group_vars/all.yml or disable
+      job_agent_validate_llama_launcher.
+  when: job_agent_validate_llama_launcher | bool
+
+- name: Validate optional GGUF model path
+  ansible.builtin.stat:
+    path: "{{ job_agent_llama_model_file }}"
+  register: llama_model_stat
+  when: job_agent_llama_model_file | length > 0
+
+- name: Require optional GGUF model to exist
+  ansible.builtin.assert:
+    that:
+      - llama_model_stat.stat.exists
+      - llama_model_stat.stat.isreg
+    fail_msg: "Configured GGUF model file was not found: {{ job_agent_llama_model_file }}"
+  when: job_agent_llama_model_file | length > 0
+
+- name: Report that runtime is launcher-managed
+  ansible.builtin.debug:
+    msg:
+      - "llama.cpp launcher validated: {{ job_agent_llama_launcher }}"
+      - "LLM endpoint expected by launcher: {{ job_agent_llm_api_url }}"
+      - "LLM model expected by launcher: {{ job_agent_llm_model }}"
+      - "Ansible does not start or stop llama.cpp."
