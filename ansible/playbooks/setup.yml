@@ -1,0 +1,48 @@
+
+---
+- name: Configure Job Agent environment
+  hosts: job_agent
+  become: true
+
+  vars:
+    project_dir: /home/n3/Proj/job-agent
+
+  tasks:
+    - name: Install system dependencies
+      ansible.builtin.apt:
+        update_cache: true
+        name:
+          - git
+          - python3
+          - python3-venv
+          - python3-pip
+          - curl
+          - build-essential
+        state: present
+
+    - name: Verify project directory
+      ansible.builtin.stat:
+        path: "{{ project_dir }}"
+      register: project
+
+    - name: Stop if project is missing
+      ansible.builtin.fail:
+        msg: "Clone Job Agent before running setup."
+      when: not project.stat.exists
+
+    - name: Create Python virtual environment
+      ansible.builtin.command:
+        cmd: python3 -m venv .venv
+        chdir: "{{ project_dir }}"
+        creates: "{{ project_dir }}/.venv/bin/python"
+
+    - name: Install Python requirements
+      ansible.builtin.pip:
+        requirements: "{{ project_dir }}/requirements.txt"
+        virtualenv: "{{ project_dir }}/.venv"
+
+    - name: Install Playwright Chromium
+      ansible.builtin.command:
+        cmd: "{{ project_dir }}/.venv/bin/python -m playwright install chromium"
+      become: false
+      changed_when: false
