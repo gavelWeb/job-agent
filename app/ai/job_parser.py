@@ -272,7 +272,7 @@ Return JSON only.
     result = chat_json(
         SYSTEM_PROMPT,
         user_prompt,
-        max_tokens=2048
+        max_tokens=4096
     )
 
     facts = result.get("facts")
