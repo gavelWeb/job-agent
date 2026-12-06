@@ -5,12 +5,12 @@ import urllib.request
 
 LLAMA_URL = os.getenv(
     "JOB_AGENT_LLM_URL",
-    "http://127.0.0.1:8080/v1/chat/completions"
+    "http://127.0.0.1:11437/v1/chat/completions"
 )
 
 MODEL = os.getenv(
     "JOB_AGENT_MODEL",
-    "Qwen3-8B-GGUF"
+    "qwen2.5-coder-3b-instruct-q4_k_m"
 )
 
 
