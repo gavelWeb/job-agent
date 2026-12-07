@@ -7,7 +7,7 @@
     "location": "Eschweiler",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842382+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689250+00:00"
   },
   {
     "id": "291581",
@@ -17,7 +17,7 @@
     "location": "Luxembourg",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842448+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689300+00:00"
   },
   {
     "id": "291985",
@@ -27,7 +27,7 @@
     "location": "Senningerberg, Luxembourg",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842481+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689318+00:00"
   },
   {
     "id": "291733",
@@ -37,17 +37,47 @@
     "location": "Bissen",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842514+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689332+00:00"
   },
   {
-    "id": "290159",
-    "title": "Junior IT Incident- und Changemanager (m/w/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290159",
-    "company": "DZ PRIVATBANK S.A.",
-    "location": "Luxembourg",
-    "listing_status": "Today",
+    "id": "292469",
+    "title": "Master Data Specialist",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292469",
+    "company": "Rotarex Group Luxembourg",
+    "location": "Lintgen, Luxembourg",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842537+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689343+00:00"
+  },
+  {
+    "id": "292270",
+    "title": "IT-Spezialist / Systemadministrator (m/w/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292270",
+    "company": "Möbel Alvisse",
+    "location": "Leudelange, Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-07T05:58:51.689354+00:00"
+  },
+  {
+    "id": "290322",
+    "title": "Senior Operations Developer - Container Platfor...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290322",
+    "company": "Proximus NXT Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-07T05:58:51.689364+00:00"
+  },
+  {
+    "id": "291522",
+    "title": "Consultant Développeur .net",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291522",
+    "company": "FDLV Luxembourg SA",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-07T05:58:51.689374+00:00"
   },
   {
     "id": "291653",
@@ -55,9 +85,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291653",
     "company": "Chambre des Métiers du Grand-Duché de Luxembourg",
     "location": "Kirchberg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842566+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689383+00:00"
   },
   {
     "id": "290841",
@@ -65,9 +95,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290841",
     "company": "Groupe Cactus S.A.",
     "location": "Windhof, Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842590+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689400+00:00"
   },
   {
     "id": "290840",
@@ -75,9 +105,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290840",
     "company": "Groupe Cactus S.A.",
     "location": "Windhof, Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842612+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689410+00:00"
   },
   {
     "id": "290838",
@@ -85,9 +115,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290838",
     "company": "Groupe Cactus S.A.",
     "location": "Bertrange, Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842641+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689419+00:00"
   },
   {
     "id": "291509",
@@ -95,9 +125,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291509",
     "company": "BDO Luxembourg",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842663+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689429+00:00"
   },
   {
     "id": "292450",
@@ -105,9 +135,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292450",
     "company": "Centre François Baclesse",
     "location": "Esch-Sur-Alzette",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842689+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689438+00:00"
   },
   {
     "id": "292451",
@@ -115,9 +145,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292451",
     "company": "CERATIZIT Luxembourg S.à.r.l.",
     "location": "Mamer (LU)",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842721+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689447+00:00"
   },
   {
     "id": "291643",
@@ -125,9 +155,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291643",
     "company": "Advanzia Bank SA",
     "location": "Munsbach, Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842742+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689457+00:00"
   },
   {
     "id": "291455",
@@ -135,9 +165,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291455",
     "company": "Caisse Médico-Complémentaire Mutualiste",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842770+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689466+00:00"
   },
   {
     "id": "291456",
@@ -145,9 +175,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291456",
     "company": "Caisse Médico-Complémentaire Mutualiste",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842796+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689475+00:00"
   },
   {
     "id": "291452",
@@ -155,9 +185,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291452",
     "company": "FDLV Luxembourg SA",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842816+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689484+00:00"
   },
   {
     "id": "292038",
@@ -165,9 +195,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292038",
     "company": "CFL",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842842+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689494+00:00"
   },
   {
     "id": "291454",
@@ -175,9 +205,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291454",
     "company": "Caisse Médico-Complémentaire Mutualiste",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842869+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689503+00:00"
   },
   {
     "id": "290604",
@@ -185,9 +215,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290604",
     "company": "Proximus Luxembourg",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842890+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689513+00:00"
   },
   {
     "id": "291761",
@@ -195,9 +225,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291761",
     "company": "Sofitex Esch - BTP",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842916+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689524+00:00"
   },
   {
     "id": "290603",
@@ -205,9 +235,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290603",
     "company": "Proximus Luxembourg",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842942+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689534+00:00"
   },
   {
     "id": "292423",
@@ -215,9 +245,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292423",
     "company": "Proximus NXT Luxembourg",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842963+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689543+00:00"
   },
   {
     "id": "292421",
@@ -225,9 +255,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292421",
     "company": "Corps Grand-Ducal d Incendie et de Secours - CGDIS",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.842990+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689552+00:00"
   },
   {
     "id": "292419",
@@ -235,9 +265,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292419",
     "company": "Sofitex Talent Recruitment",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843014+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689561+00:00"
   },
   {
     "id": "291434",
@@ -245,9 +275,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291434",
     "company": "NSI Luxembourg P.S.F.",
     "location": "Esch-sur-Alzette, Luxembourg, Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843116+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689571+00:00"
   },
   {
     "id": "291432",
@@ -255,9 +285,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291432",
     "company": "Luxembourg Institute of Health",
     "location": "Strassen, Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843149+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689580+00:00"
   },
   {
     "id": "292208",
@@ -265,9 +295,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292208",
     "company": "Utmost Luxembourg S.A.",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843169+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689589+00:00"
   },
   {
     "id": "290588",
@@ -275,9 +305,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290588",
     "company": "HQLAx Sàrl",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843208+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689598+00:00"
   },
   {
     "id": "291421",
@@ -285,9 +315,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291421",
     "company": "BDO Luxembourg",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843236+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689607+00:00"
   },
   {
     "id": "292659",
@@ -295,9 +325,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292659",
     "company": "Luxcontrol S.A.",
     "location": "Belvaux, Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843256+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689616+00:00"
   },
   {
     "id": "291418",
@@ -305,9 +335,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291418",
     "company": "Agence eSanté",
     "location": "Strassen",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843284+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689626+00:00"
   },
   {
     "id": "291413",
@@ -315,9 +345,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291413",
     "company": "FANUC Europe Corporation",
     "location": "Contern",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843311+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689635+00:00"
   },
   {
     "id": "291597",
@@ -325,9 +355,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291597",
     "company": "Greenfield S.à r.l.",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843331+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689647+00:00"
   },
   {
     "id": "291401",
@@ -335,9 +365,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291401",
     "company": "Joint Allocation Office",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843358+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689656+00:00"
   },
   {
     "id": "291590",
@@ -345,9 +375,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291590",
     "company": "EURO-COMPOSITES Sàrl",
     "location": "Echternach",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843386+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689665+00:00"
   },
   {
     "id": "290955",
@@ -355,9 +385,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290955",
     "company": "Proximus NXT Luxembourg",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843409+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689674+00:00"
   },
   {
     "id": "291402",
@@ -365,38 +395,8 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291402",
     "company": "Joint Allocation Office",
     "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
+    "listing_status": "05 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843439+00:00"
-  },
-  {
-    "id": "287215",
-    "title": "Analyste Innovation Financière au sein du serv...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=287215",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843501+00:00"
-  },
-  {
-    "id": "292388",
-    "title": "Scrum Master",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292388",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843531+00:00"
-  },
-  {
-    "id": "282939",
-    "title": "Auditeur interne spécialisé dans les systèmes d...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=282939",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-06T16:38:17.843559+00:00"
+    "scraped_at": "2026-12-07T05:58:51.689683+00:00"
   }
 ]
