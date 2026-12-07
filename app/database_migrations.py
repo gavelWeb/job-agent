@@ -38,7 +38,10 @@ def migrate():
                 'certification',
                 'responsibility',
                 'soft_skill',
-                'other_requirement'
+                'other_requirement',
+                'location',
+                'work_authorisation',
+                'contract'
             )),
 
             CHECK(importance IN (

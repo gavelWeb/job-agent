@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import argparse
@@ -11,22 +10,32 @@ from pathlib import Path
 from app.ai.llama_client import chat_json, MODEL
 
 
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "job_agent.db"
 
 MODEL_NAME = MODEL
+PARSER_VERSION = "job-facts-v2"
 
 MAX_DESCRIPTION_LENGTH = 10000
-MAX_FACTS = 20
+MAX_FACTS = 15
+MAX_EVIDENCE_WORDS = 15
 
+ALLOWED_CATEGORIES = {
+    "technical_skill",
+    "experience",
+    "language",
+    "location",
+    "work_authorisation",
+    "contract",
+    "education",
+}
 
-# ============================================================
-# LOGGING
-# ============================================================
+ALLOWED_IMPORTANCE = {
+    "must_have",
+    "preferred",
+    "unspecified",
+}
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -34,115 +43,138 @@ logging.basicConfig(
 )
 
 
-# ============================================================
-# AI PROMPT
-# ============================================================
-
 SYSTEM_PROMPT = """
-You are a professional recruitment data extraction system.
+You are a precise recruitment data extraction system.
 
-Extract up to 20 important facts from the job description.
+Extract at most 15 distinct facts from the supplied job description.
 
-Rules:
-- Use only explicitly supported information.
-- Never invent requirements or technologies.
+Use ONLY these categories:
+- technical_skill
+- experience
+- language
+- location
+- work_authorisation
+- contract
+- education
+
+CATEGORY GUIDANCE:
+
+technical_skill:
+Programming languages, operating systems, tools, platforms,
+frameworks, infrastructure, technologies and technical methods.
+
+experience:
+Explicit years of experience, professional background,
+seniority and relevant domain experience.
+
+language:
+Languages explicitly required or preferred and stated proficiency.
+
+location:
+Workplace location, remote, hybrid, onsite and geographic
+work arrangements. Do not infer transport accessibility.
+
+work_authorisation:
+Explicit work permit, visa, residency, sponsorship or
+right-to-work requirements. Do not infer requirements from
+the employer's location or nationality.
+
+contract:
+Permanent, fixed-term, temporary, freelance, part-time,
+full-time and explicitly stated contract duration.
+
+education:
+Explicit degrees, academic qualifications and educational
+requirements.
+
+STRICT RULES:
+
+- Extract only information explicitly supported by the text.
+- Do not invent requirements, technologies or qualifications.
+- Do not turn ordinary job responsibilities into requirements.
+- Do not extract responsibilities as a separate category.
+- Do not infer a work permit requirement if none is stated.
+- Do not infer language requirements from the language of the
+  job advertisement.
+- Do not infer workplace arrangements from the company address.
+- Do not infer public transport connections or travel times.
 - Avoid duplicate facts.
-- Preserve the original meaning.
-- Evidence must be quoted or closely reproduced from the description.
-- Evidence must contain no more than 15 words.
+- Keep values concise and specific.
+- Evidence must be quoted or closely reproduced from the
+  description, with no more than 15 words.
+- Use confidence from 0.0 to 1.0.
+- Use importance exactly as follows:
+  must_have: explicitly mandatory or required.
+  preferred: explicitly preferred, desirable or advantageous.
+  unspecified: importance is not clearly stated.
+- Do not classify a fact as must_have merely because it appears
+  in the job description.
 
-Return valid JSON only.
-
-Required structure:
+Return valid JSON only, in this structure:
 
 {
   "facts": [
     {
-      "category": "skill",
+      "category": "technical_skill",
       "value": "Linux",
-      "importance": 5,
-      "confidence": 0.95,
-      "evidence": "Linux system administration"
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Strong Linux administration experience required"
     }
   ]
 }
 
-Allowed categories:
-skill,
-technology,
-responsibility,
-experience,
-language,
-education,
-certification,
-contract,
-location,
-other.
-
-Importance:
-1 = minor
-2 = low
-3 = preferred
-4 = important
-5 = mandatory
-
-Confidence: number between 0 and 1.
+If no supported facts exist, return:
+{"facts": []}
 
 Do not return Markdown or explanations.
 """
 
 
-CATEGORY_MAP = {
-    "skill": "technical_skill",
-    "technology": "technical_skill",
-    "responsibility": "responsibility",
-    "experience": "experience",
-    "language": "language",
-    "education": "education",
-    "certification": "certification",
-    "contract": "other_requirement",
-    "location": "other_requirement",
-    "other": "other_requirement",
-}
-
-
-# ============================================================
-# DATABASE
-# ============================================================
-
 def connect_db():
     conn = sqlite3.connect(str(DB_PATH))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+
+    columns = {
+        row["name"]
+        for row in conn.execute("PRAGMA table_info(parser_runs)")
+    }
+
+    if "parser_version" not in columns:
+        conn.close()
+        raise RuntimeError(
+            "parser_runs.parser_version is missing. "
+            "Run the database migration first."
+        )
+
     return conn
 
 
-# ============================================================
-# FACT VALIDATION
-# ============================================================
-
 def validate_fact(fact):
-
     if not isinstance(fact, dict):
         return None
 
-    raw_category = str(
-        fact.get("category", "other")
-    ).strip().lower()
-
-    category = CATEGORY_MAP.get(
-        raw_category,
-        "other_requirement"
-    )
-
+    category = str(fact.get("category", "")).strip().lower()
     value = str(fact.get("value", "")).strip()
     evidence = str(fact.get("evidence", "")).strip()
+    importance = str(
+        fact.get("importance", "unspecified")
+    ).strip().lower()
+
+    if category not in ALLOWED_CATEGORIES:
+        return None
+
+    if importance not in ALLOWED_IMPORTANCE:
+        return None
 
     if not value or not evidence:
         return None
 
+    if len(evidence.split()) > MAX_EVIDENCE_WORDS:
+        return None
+
     try:
-        raw_importance = int(fact.get("importance", 3))
         confidence = float(fact.get("confidence", 0.5))
     except (ValueError, TypeError):
         return None
@@ -150,22 +182,7 @@ def validate_fact(fact):
     if not 0 <= confidence <= 1:
         return None
 
-    if not 1 <= raw_importance <= 5:
-        return None
-
-    if len(evidence.split()) > 15:
-        return None
-
-    if category == "other_requirement" and raw_category not in CATEGORY_MAP:
-        return None
-
-    importance = (
-        "must_have" if raw_importance >= 4
-        else "preferred" if raw_importance == 3
-        else "unspecified"
-    )
-
-    normalized_value = " ".join(value.lower().split())
+    normalized_value = " ".join(value.casefold().split())
 
     return {
         "category": category,
@@ -173,26 +190,43 @@ def validate_fact(fact):
         "normalized_value": normalized_value,
         "importance": importance,
         "confidence": confidence,
-        "evidence": evidence
+        "evidence": evidence,
     }
 
 
-# ============================================================
-# SAVE FACTS
-# ============================================================
+def validate_facts(raw_facts):
+    """Validate and deduplicate facts before database insertion."""
 
-def save_facts(conn, job_id, facts):
+    validated = []
+    seen = set()
 
-    now = datetime.now(timezone.utc).isoformat()
-    saved = 0
-
-    for raw_fact in facts[:MAX_FACTS]:
-
+    for raw_fact in raw_facts:
         fact = validate_fact(raw_fact)
 
         if fact is None:
             continue
 
+        key = (
+            fact["category"],
+            fact["normalized_value"],
+        )
+
+        if key in seen:
+            continue
+
+        seen.add(key)
+        validated.append(fact)
+
+        if len(validated) >= MAX_FACTS:
+            break
+
+    return validated
+
+
+def save_facts(conn, job_id, facts):
+    now = datetime.now(timezone.utc).isoformat()
+
+    for fact in facts:
         conn.execute("""
             INSERT INTO job_facts (
                 job_id,
@@ -229,27 +263,45 @@ def save_facts(conn, job_id, facts):
             fact["evidence"],
             fact["confidence"],
             now,
-            now
+            now,
         ))
 
-        saved += 1
-
-    return saved
+    return len(facts)
 
 
-# ============================================================
-# PROCESS JOB
-# ============================================================
+def record_run(conn, job_id, status, facts_count=0, error=None):
+    now = datetime.now(timezone.utc).isoformat()
+
+    conn.execute("""
+        INSERT INTO parser_runs (
+            job_id,
+            model,
+            status,
+            facts_count,
+            error,
+            created_at,
+            parser_version
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    """, (
+        job_id,
+        MODEL_NAME,
+        status,
+        facts_count,
+        error,
+        now,
+        PARSER_VERSION,
+    ))
+
 
 def process_job(conn, job):
-
     job_id = job["id"]
 
     logging.info(
         "Analyzing job #%s: %s | %s",
         job_id,
         job["title"],
-        job["company"]
+        job["company"],
     )
 
     description = job["description"]
@@ -260,66 +312,99 @@ def process_job(conn, job):
     user_prompt = f"""
 Job title: {job['title']}
 Company: {job['company'] or 'Unknown'}
-Location: {job['location'] or 'Unknown'}
+Listed location: {job['location'] or 'Unknown'}
 
 Job description:
 {description[:MAX_DESCRIPTION_LENGTH]}
 
-Extract important facts.
+Extract the explicitly supported recruitment facts.
 Return JSON only.
 """
 
     result = chat_json(
         SYSTEM_PROMPT,
         user_prompt,
-        max_tokens=4096
+        max_tokens=3072,
     )
 
-    facts = result.get("facts")
+    raw_facts = result.get("facts")
 
-    if not isinstance(facts, list):
+    if not isinstance(raw_facts, list):
         raise ValueError("Invalid or missing facts array")
 
-    if not facts:
-        raise ValueError("AI returned no facts")
+    facts = validate_facts(raw_facts)
 
     saved = save_facts(conn, job_id, facts)
 
-    now = datetime.now(timezone.utc).isoformat()
-
-    conn.execute("""
-        INSERT INTO parser_runs (
-            job_id,
-            model,
-            status,
-            facts_count,
-            created_at
-        )
-        VALUES (?, ?, 'success', ?, ?)
-    """, (
+    record_run(
+        conn,
         job_id,
-        MODEL_NAME,
-        saved,
-        now
-    ))
+        status="success",
+        facts_count=saved,
+    )
 
     conn.commit()
 
     logging.info(
-        "Job #%s completed: %d facts saved",
+        "Job #%s completed: %d valid facts",
         job_id,
-        saved
+        saved,
     )
 
     return saved
 
 
-# ============================================================
-# MAIN
-# ============================================================
+def select_jobs(conn, args):
+    base_query = """
+        SELECT id, title, company, location, description
+        FROM jobs
+        WHERE description IS NOT NULL
+          AND TRIM(description) != ''
+    """
+
+    params = []
+
+    if args.job_id is not None:
+        base_query += " AND id = ?"
+        params.append(args.job_id)
+
+    if args.force:
+        pass
+
+    elif args.retry_errors:
+        base_query += """
+            AND (
+                SELECT p.status
+                FROM parser_runs p
+                WHERE p.job_id = jobs.id
+                  AND p.parser_version = ?
+                ORDER BY p.id DESC
+                LIMIT 1
+            ) = 'error'
+        """
+        params.append(PARSER_VERSION)
+
+    else:
+        base_query += """
+            AND NOT EXISTS (
+                SELECT 1
+                FROM parser_runs p
+                WHERE p.job_id = jobs.id
+                  AND p.parser_version = ?
+            )
+        """
+        params.append(PARSER_VERSION)
+
+    base_query += " ORDER BY id"
+
+    if args.job_id is None:
+        base_query += " LIMIT ?"
+        params.append(args.limit)
+
+    return conn.execute(base_query, params).fetchall()
+
 
 def main():
-
     parser = argparse.ArgumentParser(
         description="AI-powered job description parser"
     )
@@ -327,17 +412,28 @@ def main():
     parser.add_argument(
         "--limit",
         type=int,
-        default=5
+        default=5,
+        help="Maximum number of jobs to process",
     )
 
     parser.add_argument(
         "--job-id",
-        type=int
+        type=int,
+        help="Process a specific internal database job ID",
     )
 
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+
+    group.add_argument(
         "--retry-errors",
-        action="store_true"
+        action="store_true",
+        help="Retry jobs whose latest v2 parser run failed",
+    )
+
+    group.add_argument(
+        "--force",
+        action="store_true",
+        help="Process jobs even if they already have a v2 parser run",
     )
 
     args = parser.parse_args()
@@ -348,82 +444,35 @@ def main():
     conn = connect_db()
 
     try:
+        jobs = select_jobs(conn, args)
 
-        if args.job_id is not None:
-
-            jobs = conn.execute("""
-                SELECT id, title, company, location, description
-                FROM jobs
-                WHERE id = ?
-                  AND description IS NOT NULL
-                  AND TRIM(description) != ''
-            """, (args.job_id,)).fetchall()
-
-        else:
-
-            status_filter = (
-                "p.status IN ('error')"
-                if args.retry_errors
-                else "p.status IN ('success', 'error')"
-            )
-
-            jobs = conn.execute(f"""
-                SELECT
-                    j.id,
-                    j.title,
-                    j.company,
-                    j.location,
-                    j.description
-                FROM jobs j
-                WHERE j.description IS NOT NULL
-                  AND TRIM(j.description) != ''
-                  AND NOT EXISTS (
-                      SELECT 1
-                      FROM parser_runs p
-                      WHERE p.job_id = j.id
-                        AND {status_filter}
-                  )
-                ORDER BY j.id
-                LIMIT ?
-            """, (args.limit,)).fetchall()
-
+        logging.info(
+            "Parser version: %s | Model: %s",
+            PARSER_VERSION,
+            MODEL_NAME,
+        )
         logging.info("Jobs selected: %d", len(jobs))
 
         for job in jobs:
-
             try:
                 process_job(conn, job)
 
             except Exception as exc:
-
                 conn.rollback()
 
-                now = datetime.now(
-                    timezone.utc
-                ).isoformat()
-
-                conn.execute("""
-                    INSERT INTO parser_runs (
-                        job_id,
-                        model,
-                        status,
-                        facts_count,
-                        error,
-                        created_at
-                    )
-                    VALUES (?, ?, 'error', 0, ?, ?)
-                """, (
+                record_run(
+                    conn,
                     job["id"],
-                    MODEL_NAME,
-                    str(exc),
-                    now
-                ))
+                    status="error",
+                    facts_count=0,
+                    error=str(exc),
+                )
 
                 conn.commit()
 
                 logging.exception(
                     "Job #%s failed",
-                    job["id"]
+                    job["id"],
                 )
 
     finally:
