@@ -100,8 +100,11 @@ STRICT RULES:
 - Do not infer public transport connections or travel times.
 - Avoid duplicate facts.
 - Keep values concise and specific.
-- Evidence must be quoted or closely reproduced from the
-  description, with no more than 15 words.
+- Evidence must be an exact excerpt from the description,
+  with no more than 15 words.
+- Never use company names or listing metadata as evidence.
+- If the description does not explicitly mention a fact,
+  do not extract it.
 - Use confidence from 0.0 to 1.0.
 - Use importance exactly as follows:
   must_have: explicitly mandatory or required.
@@ -151,7 +154,7 @@ def connect_db():
     return conn
 
 
-def validate_fact(fact):
+def validate_fact(fact, source_text):
     if not isinstance(fact, dict):
         return None
 
@@ -174,6 +177,68 @@ def validate_fact(fact):
     if len(evidence.split()) > MAX_EVIDENCE_WORDS:
         return None
 
+    def normalize_text(text):
+        return " ".join(str(text).casefold().split())
+
+    evidence_normalized = normalize_text(evidence)
+    source_normalized = normalize_text(source_text)
+
+    if evidence_normalized not in source_normalized:
+        logging.warning(
+            "Rejected unsupported evidence: %s | %s",
+            value,
+            evidence,
+        )
+        return None
+
+    if category == "language":
+        language_terms = (
+            "français", "francais", "anglais", "english",
+            "allemand", "german", "luxembourgeois",
+            "luxembourgish", "néerlandais", "neerlandais",
+            "dutch", "portugais", "portuguese",
+        )
+        requirement_terms = (
+            "langue", "language", "required", "requis",
+            "requise", "obligatoire", "maîtrise", "maitrise",
+            "courant", "fluent", "proficiency", "niveau",
+            "oral", "écrit", "ecrit", "spoken", "written",
+        )
+
+        has_language = any(
+            term in evidence_normalized for term in language_terms
+        )
+        has_requirement = any(
+            term in evidence_normalized for term in requirement_terms
+        )
+
+        if not (has_language and has_requirement):
+            logging.warning(
+                "Rejected language fact without explicit evidence: %s",
+                value,
+            )
+            return None
+
+    if category == "work_authorisation":
+        authorisation_terms = (
+            "visa", "sponsor", "sponsorship",
+            "work permit", "work authorization",
+            "work authorisation", "right to work",
+            "eligible to work", "permis de travail",
+            "autorisation de travail", "titre de séjour",
+            "autorisation de séjour",
+        )
+
+        if not any(
+            term in evidence_normalized
+            for term in authorisation_terms
+        ):
+            logging.warning(
+                "Rejected work authorisation fact without explicit evidence: %s",
+                value,
+            )
+            return None
+
     try:
         confidence = float(fact.get("confidence", 0.5))
     except (ValueError, TypeError):
@@ -194,14 +259,14 @@ def validate_fact(fact):
     }
 
 
-def validate_facts(raw_facts):
+def validate_facts(raw_facts, source_text):
     """Validate and deduplicate facts before database insertion."""
 
     validated = []
     seen = set()
 
     for raw_fact in raw_facts:
-        fact = validate_fact(raw_fact)
+        fact = validate_fact(raw_fact, source_text)
 
         if fact is None:
             continue
@@ -312,13 +377,14 @@ def process_job(conn, job):
     user_prompt = f"""
 Job title: {job['title']}
 Company: {job['company'] or 'Unknown'}
-Listed location: {job['location'] or 'Unknown'}
 
 Job description:
 {description[:MAX_DESCRIPTION_LENGTH]}
 
-Extract the explicitly supported recruitment facts.
-Return JSON only.
+Extract facts only from the job description above.
+Evidence must be an exact excerpt from that description.
+Do not infer language, contract or work-authorisation
+requirements. Return JSON only.
 """
 
     result = chat_json(
@@ -332,7 +398,10 @@ Return JSON only.
     if not isinstance(raw_facts, list):
         raise ValueError("Invalid or missing facts array")
 
-    facts = validate_facts(raw_facts)
+    facts = validate_facts(
+        raw_facts,
+        description[:MAX_DESCRIPTION_LENGTH],
+    )
 
     saved = save_facts(conn, job_id, facts)
 
