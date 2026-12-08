@@ -14,7 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "job_agent.db"
 
 MODEL_NAME = MODEL
-PARSER_VERSION = "job-facts-v3-llama32"
+PARSER_VERSION = "job-facts-v4-llama32-q6k"
 
 MAX_DESCRIPTION_LENGTH = 10000
 MAX_FACTS = 15
