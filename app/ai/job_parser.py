@@ -14,7 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "job_agent.db"
 
 MODEL_NAME = MODEL
-PARSER_VERSION = "job-facts-v2"
+PARSER_VERSION = "job-facts-v3-llama32"
 
 MAX_DESCRIPTION_LENGTH = 10000
 MAX_FACTS = 15
@@ -403,6 +403,18 @@ requirements. Return JSON only.
         description[:MAX_DESCRIPTION_LENGTH],
     )
 
+    if raw_facts and not facts:
+        raise ValueError(
+            "Model returned facts, but none passed validation; "
+            "existing facts preserved"
+        )
+
+    conn.execute(
+        "DELETE FROM job_facts "
+        "WHERE job_id = ? AND extraction_method = 'ai'",
+        (job_id,),
+    )
+
     saved = save_facts(conn, job_id, facts)
 
     record_run(
@@ -496,13 +508,13 @@ def main():
     group.add_argument(
         "--retry-errors",
         action="store_true",
-        help="Retry jobs whose latest v2 parser run failed",
+        help="Retry jobs whose latest v3 Llama parser run failed",
     )
 
     group.add_argument(
         "--force",
         action="store_true",
-        help="Process jobs even if they already have a v2 parser run",
+        help="Process jobs even if they already have a v3 Llama parser run",
     )
 
     args = parser.parse_args()
