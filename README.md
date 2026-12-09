@@ -398,7 +398,7 @@ Job Agent is under active development. The checklist below reflects the current 
 
 - [x] llama.cpp integration.
 - [x] Local inference API.
-- [x] Qwen3-8B GGUF integration.
+- [ ] ~Qwen3-8B GGUF integration.~
 - [x] Python LLM client.
 - [x] Initial AI job parser.
 - [x] Structured information extraction.
