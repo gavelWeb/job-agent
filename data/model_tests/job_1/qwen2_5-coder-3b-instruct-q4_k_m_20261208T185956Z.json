@@ -1,0 +1,223 @@
+{
+  "timestamp_utc": "20261208T185956Z",
+  "job_id": 1,
+  "job_title": "Forensic Technology & eDiscovery Manager",
+  "description_length": 5982,
+  "settings": {
+    "temperature": 0.1,
+    "max_tokens": 3072,
+    "response_format": "json_object",
+    "max_description_length": 10000
+  },
+  "requested_model": "qwen2.5-coder-3b-instruct-q4_k_m",
+  "server_model": "qwen2.5-coder-3b-instruct-q4_k_m",
+  "finish_reason": "stop",
+  "elapsed_seconds": 73.55,
+  "response_length": 4357,
+  "raw_facts_count": 18,
+  "valid_facts_count": 9,
+  "not_retained_count": 9,
+  "raw_response": "{\n  \"facts\": [\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Relativity\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Farsight\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Reveal\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"OpenText Forensic (EnCase)\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"FTK\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Cellebrite\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"SQL Server\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Oracle\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"MongoDB\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Neo4j\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"PowerShell\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Scripting (Python, PowerShell)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Power BI\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Visualization (Power BI, Tableau)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Tableau\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Visualization (Power BI, Tableau)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Microsoft Foundry\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Artificial Intelligence (Microsoft Foundry)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"n8n\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Artificial Intelligence (Microsoft Foundry)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Relativity aiR Review\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Artificial Intelligence (Microsoft Foundry)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Azure\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Cloud computing (Azure and AWS)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"AWS\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Cloud computing (Azure and AWS)\"\n    }\n  ]\n}",
+  "raw_facts": [
+    {
+      "category": "technical_skill",
+      "value": "Relativity",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Farsight",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Reveal",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "OpenText Forensic (EnCase)",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "FTK",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Cellebrite",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "SQL Server",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Oracle",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "MongoDB",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Neo4j",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "PowerShell",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Scripting (Python, PowerShell)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Power BI",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Visualization (Power BI, Tableau)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Tableau",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Visualization (Power BI, Tableau)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Microsoft Foundry",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (Microsoft Foundry)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "n8n",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (Microsoft Foundry)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Relativity aiR Review",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (Microsoft Foundry)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Azure",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Cloud computing (Azure and AWS)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "AWS",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Cloud computing (Azure and AWS)"
+    }
+  ],
+  "validated_facts": [
+    {
+      "category": "technical_skill",
+      "value": "SQL Server",
+      "normalized_value": "sql server",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Oracle",
+      "normalized_value": "oracle",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "MongoDB",
+      "normalized_value": "mongodb",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Neo4j",
+      "normalized_value": "neo4j",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "PowerShell",
+      "normalized_value": "powershell",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Scripting (Python, PowerShell)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Power BI",
+      "normalized_value": "power bi",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Visualization (Power BI, Tableau)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Tableau",
+      "normalized_value": "tableau",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Visualization (Power BI, Tableau)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Azure",
+      "normalized_value": "azure",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Cloud computing (Azure and AWS)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "AWS",
+      "normalized_value": "aws",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Cloud computing (Azure and AWS)"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "timestamp_utc": "20261208T192220Z",
+  "job_id": 1,
+  "job_title": "Forensic Technology & eDiscovery Manager",
+  "requested_model": "qwen3-8b-q4_k_m",
+  "error": "LLM response was truncated"
+}

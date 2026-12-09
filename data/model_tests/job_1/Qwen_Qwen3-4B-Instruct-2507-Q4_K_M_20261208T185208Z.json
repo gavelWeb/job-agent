@@ -1,0 +1,279 @@
+{
+  "timestamp_utc": "20261208T185208Z",
+  "job_id": 1,
+  "job_title": "Forensic Technology & eDiscovery Manager",
+  "description_length": 5982,
+  "settings": {
+    "temperature": 0.1,
+    "max_tokens": 3072,
+    "response_format": "json_object",
+    "max_description_length": 10000
+  },
+  "requested_model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M",
+  "server_model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M",
+  "finish_reason": "stop",
+  "elapsed_seconds": 125.53,
+  "response_length": 6251,
+  "raw_facts_count": 26,
+  "valid_facts_count": 9,
+  "not_retained_count": 17,
+  "raw_response": "{\n  \"facts\": [\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Relativity\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Farsight\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Reveal\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"OpenText Forensic (EnCase)\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"FTK\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Cellebrite\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"EDRM life cycle\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"experience in all stages of the EDRM life cycle\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"SQL Server\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Oracle\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"MongoDB\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Neo4j\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Python\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in scripting (Python, PowerShell)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"PowerShell\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in scripting (Python, PowerShell)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Power BI\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in visualization (Power BI, Tableau)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Tableau\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in visualization (Power BI, Tableau)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Microsoft Foundry\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"n8n\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Relativity aiR Review\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Azure\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in cloud computing (Azure and AWS)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"AWS\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Experience in cloud computing (Azure and AWS)\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"5 years\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Minimum 5 years of work experience in digital forensics and eDiscovery\"\n    },\n    {\n      \"category\": \"education\",\n      \"value\": \"Bachelor's or Master's degree in technology-related field\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Bachelor's or Master's degree in technology-related field\"\n    },\n    {\n      \"category\": \"language\",\n      \"value\": \"English\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Excellent written and verbal communication skills in English are required\"\n    },\n    {\n      \"category\": \"language\",\n      \"value\": \"French\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"proficiency in French is highly preferred\"\n    },\n    {\n      \"category\": \"language\",\n      \"value\": \"German\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.95,\n      \"evidence\": \"German is considered an advantage\"\n    },\n    {\n      \"category\": \"location\",\n      \"value\": \"Luxembourg\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"With a strong local presence in Luxembourg and international reach\"\n    }\n  ]\n}",
+  "raw_facts": [
+    {
+      "category": "technical_skill",
+      "value": "Relativity",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Farsight",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Reveal",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "OpenText Forensic (EnCase)",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "FTK",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Cellebrite",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "hands-on experience (and preferably certifications) in Relativity, Farsight, Reveal, OpenText Forensic (EnCase), FTK, Cellebrite or similar forensic tools"
+    },
+    {
+      "category": "technical_skill",
+      "value": "EDRM life cycle",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "technical_skill",
+      "value": "SQL Server",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Oracle",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "MongoDB",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Neo4j",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Python",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in scripting (Python, PowerShell)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "PowerShell",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in scripting (Python, PowerShell)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Power BI",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in visualization (Power BI, Tableau)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Tableau",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in visualization (Power BI, Tableau)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Microsoft Foundry",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "n8n",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Relativity aiR Review",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Azure",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in cloud computing (Azure and AWS)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "AWS",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in cloud computing (Azure and AWS)"
+    },
+    {
+      "category": "experience",
+      "value": "5 years",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Minimum 5 years of work experience in digital forensics and eDiscovery"
+    },
+    {
+      "category": "education",
+      "value": "Bachelor's or Master's degree in technology-related field",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Bachelor's or Master's degree in technology-related field"
+    },
+    {
+      "category": "language",
+      "value": "English",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Excellent written and verbal communication skills in English are required"
+    },
+    {
+      "category": "language",
+      "value": "French",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "proficiency in French is highly preferred"
+    },
+    {
+      "category": "language",
+      "value": "German",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "German is considered an advantage"
+    },
+    {
+      "category": "location",
+      "value": "Luxembourg",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "With a strong local presence in Luxembourg and international reach"
+    }
+  ],
+  "validated_facts": [
+    {
+      "category": "technical_skill",
+      "value": "EDRM life cycle",
+      "normalized_value": "edrm life cycle",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "technical_skill",
+      "value": "SQL Server",
+      "normalized_value": "sql server",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Oracle",
+      "normalized_value": "oracle",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "MongoDB",
+      "normalized_value": "mongodb",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Neo4j",
+      "normalized_value": "neo4j",
+      "importance": "preferred",
+      "confidence": 0.95,
+      "evidence": "Experience in database management (SQL Server, Oracle, MongoDB, Neo4j)"
+    },
+    {
+      "category": "experience",
+      "value": "5 years",
+      "normalized_value": "5 years",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Minimum 5 years of work experience in digital forensics and eDiscovery"
+    },
+    {
+      "category": "education",
+      "value": "Bachelor's or Master's degree in technology-related field",
+      "normalized_value": "bachelor's or master's degree in technology-related field",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Bachelor's or Master's degree in technology-related field"
+    },
+    {
+      "category": "language",
+      "value": "English",
+      "normalized_value": "english",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Excellent written and verbal communication skills in English are required"
+    },
+    {
+      "category": "location",
+      "value": "Luxembourg",
+      "normalized_value": "luxembourg",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "With a strong local presence in Luxembourg and international reach"
+    }
+  ]
+}

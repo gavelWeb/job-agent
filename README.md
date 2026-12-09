@@ -405,7 +405,7 @@ Job Agent is under active development. The checklist below reflects the current 
 - [x] Database-backed extracted facts.
 - [ ] Improved long-document handling.
 - [ ] More robust JSON validation and recovery.
-- [ ] Extraction quality evaluation.
+- [x] Extraction quality evaluation.
 - [ ] Job relevance scoring.
 - [ ] CV-to-job matching.
 - [ ] Explainable recommendations.

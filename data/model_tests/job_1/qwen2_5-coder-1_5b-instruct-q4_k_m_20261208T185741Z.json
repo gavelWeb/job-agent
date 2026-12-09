@@ -1,0 +1,171 @@
+{
+  "timestamp_utc": "20261208T185741Z",
+  "job_id": 1,
+  "job_title": "Forensic Technology & eDiscovery Manager",
+  "description_length": 5982,
+  "settings": {
+    "temperature": 0.1,
+    "max_tokens": 3072,
+    "response_format": "json_object",
+    "max_description_length": 10000
+  },
+  "requested_model": "qwen2.5-coder-1.5b-instruct-q4_k_m",
+  "server_model": "qwen2.5-coder-1.5b-instruct-q4_k_m",
+  "finish_reason": "stop",
+  "elapsed_seconds": 24.29,
+  "response_length": 3281,
+  "raw_facts_count": 14,
+  "valid_facts_count": 6,
+  "not_retained_count": 8,
+  "raw_response": "{\n  \"facts\": [\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Relativity\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Relativity is a powerful tool for digital forensics and eDiscovery\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Farsight\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Farsight is a comprehensive digital forensics platform\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Reveal\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Reveal is a powerful digital forensics platform\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"OpenText Forensic (EnCase)\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"OpenText Forensic (EnCase) is a powerful digital forensics platform\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"FTK\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"FTK is a powerful digital forensics platform\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Cellebrite\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Cellebrite is a powerful digital forensics platform\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"5 years\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Minimum 5 years of work experience in digital forensics and eDiscovery\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"reputable consulting firm\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Arendt Regulatory & Consulting (ARC) is Arendt's dedicated regulatory consulting arm composed of diverse and experienced professionals\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"financial services sector\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Arendt Regulatory & Consulting (ARC) is Arendt's dedicated regulatory consulting arm composed of diverse and experienced professionals\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"database management\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Solid knowledge of and experience in all stages of the EDRM life cycle\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"scripting\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Solid knowledge of and experience in all stages of the EDRM life cycle\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"visualization\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Solid knowledge of and experience in all stages of the EDRM life cycle\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"Artificial Intelligence\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Solid knowledge of and experience in all stages of the EDRM life cycle\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"cloud computing\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Solid knowledge of and experience in all stages of the EDRM life cycle\"\n    }\n  ]\n}",
+  "raw_facts": [
+    {
+      "category": "technical_skill",
+      "value": "Relativity",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Relativity is a powerful tool for digital forensics and eDiscovery"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Farsight",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Farsight is a comprehensive digital forensics platform"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Reveal",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Reveal is a powerful digital forensics platform"
+    },
+    {
+      "category": "technical_skill",
+      "value": "OpenText Forensic (EnCase)",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "OpenText Forensic (EnCase) is a powerful digital forensics platform"
+    },
+    {
+      "category": "technical_skill",
+      "value": "FTK",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "FTK is a powerful digital forensics platform"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Cellebrite",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Cellebrite is a powerful digital forensics platform"
+    },
+    {
+      "category": "experience",
+      "value": "5 years",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Minimum 5 years of work experience in digital forensics and eDiscovery"
+    },
+    {
+      "category": "experience",
+      "value": "reputable consulting firm",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Arendt Regulatory & Consulting (ARC) is Arendt's dedicated regulatory consulting arm composed of diverse and experienced professionals"
+    },
+    {
+      "category": "experience",
+      "value": "financial services sector",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Arendt Regulatory & Consulting (ARC) is Arendt's dedicated regulatory consulting arm composed of diverse and experienced professionals"
+    },
+    {
+      "category": "experience",
+      "value": "database management",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "scripting",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "visualization",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "Artificial Intelligence",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "cloud computing",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    }
+  ],
+  "validated_facts": [
+    {
+      "category": "experience",
+      "value": "5 years",
+      "normalized_value": "5 years",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Minimum 5 years of work experience in digital forensics and eDiscovery"
+    },
+    {
+      "category": "experience",
+      "value": "database management",
+      "normalized_value": "database management",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "scripting",
+      "normalized_value": "scripting",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "visualization",
+      "normalized_value": "visualization",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "Artificial Intelligence",
+      "normalized_value": "artificial intelligence",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    },
+    {
+      "category": "experience",
+      "value": "cloud computing",
+      "normalized_value": "cloud computing",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Solid knowledge of and experience in all stages of the EDRM life cycle"
+    }
+  ]
+}

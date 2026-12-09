@@ -1,0 +1,211 @@
+{
+  "timestamp_utc": "20261208T190639Z",
+  "job_id": 1,
+  "job_title": "Forensic Technology & eDiscovery Manager",
+  "description_length": 5982,
+  "settings": {
+    "temperature": 0.1,
+    "max_tokens": 3072,
+    "response_format": "json_object",
+    "max_description_length": 10000
+  },
+  "requested_model": "Llama-3.2-3B-Instruct-Q5_K_M",
+  "server_model": "Llama-3.2-3B-Instruct-Q5_K_M",
+  "finish_reason": "stop",
+  "elapsed_seconds": 109.74,
+  "response_length": 4468,
+  "raw_facts_count": 22,
+  "valid_facts_count": 4,
+  "not_retained_count": 18,
+  "raw_response": "{\n  \"facts\": [\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Relativity\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Relativity\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Farsight\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Farsight\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Reveal\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Reveal\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"OpenText Forensic (EnCase)\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in OpenText Forensic (EnCase)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"FTK\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in FTK\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Cellebrite\",\n      \"importance\": \"preferred\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Hands-on experience (and preferably certifications) in Cellebrite\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Python\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"scripting (Python)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"PowerShell\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"scripting (PowerShell)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Power BI\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"visualization (Power BI)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Tableau\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"visualization (Tableau)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Artificial Intelligence\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Microsoft Foundry\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Artificial Intelligence (Microsoft Foundry)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"n8n\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Artificial Intelligence (n8n)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Relativity aiR Review\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Artificial Intelligence (Relativity aiR Review)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Azure\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"cloud computing (Azure)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"AWS\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"cloud computing (AWS)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"SQL Server\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"database management (SQL Server)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Oracle\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"database management (Oracle)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"MongoDB\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"database management (MongoDB)\"\n    },\n    {\n      \"category\": \"technical_skill\",\n      \"value\": \"Neo4j\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"database management (Neo4j)\"\n    },\n    {\n      \"category\": \"experience\",\n      \"value\": \"5 years\",\n      \"importance\": \"must_have\",\n      \"confidence\": 0.98,\n      \"evidence\": \"Minimum 5 years of work experience in digital forensics and eDiscovery\"\n    },\n    {\n      \"category\": \"location\",\n      \"value\": \"Luxembourg\",\n      \"importance\": \"unspecified\",\n      \"confidence\": 0.98,\n      \"evidence\": \"With a strong local presence in Luxembourg\"\n    }\n  ]\n}",
+  "raw_facts": [
+    {
+      "category": "technical_skill",
+      "value": "Relativity",
+      "importance": "preferred",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Farsight",
+      "importance": "preferred",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Farsight"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Reveal",
+      "importance": "preferred",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Reveal"
+    },
+    {
+      "category": "technical_skill",
+      "value": "OpenText Forensic (EnCase)",
+      "importance": "preferred",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in OpenText Forensic (EnCase)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "FTK",
+      "importance": "preferred",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in FTK"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Cellebrite",
+      "importance": "preferred",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Cellebrite"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Python",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "scripting (Python)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "PowerShell",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "scripting (PowerShell)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Power BI",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "visualization (Power BI)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Tableau",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "visualization (Tableau)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Artificial Intelligence",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Microsoft Foundry",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (Microsoft Foundry)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "n8n",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (n8n)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Relativity aiR Review",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (Relativity aiR Review)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Azure",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "cloud computing (Azure)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "AWS",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "cloud computing (AWS)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "SQL Server",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "database management (SQL Server)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Oracle",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "database management (Oracle)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "MongoDB",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "database management (MongoDB)"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Neo4j",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "database management (Neo4j)"
+    },
+    {
+      "category": "experience",
+      "value": "5 years",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Minimum 5 years of work experience in digital forensics and eDiscovery"
+    },
+    {
+      "category": "location",
+      "value": "Luxembourg",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "With a strong local presence in Luxembourg"
+    }
+  ],
+  "validated_facts": [
+    {
+      "category": "technical_skill",
+      "value": "Relativity",
+      "normalized_value": "relativity",
+      "importance": "preferred",
+      "confidence": 0.98,
+      "evidence": "Hands-on experience (and preferably certifications) in Relativity"
+    },
+    {
+      "category": "technical_skill",
+      "value": "Artificial Intelligence",
+      "normalized_value": "artificial intelligence",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "Artificial Intelligence (Microsoft Foundry, n8n, Relativity aiR Review)"
+    },
+    {
+      "category": "experience",
+      "value": "5 years",
+      "normalized_value": "5 years",
+      "importance": "must_have",
+      "confidence": 0.98,
+      "evidence": "Minimum 5 years of work experience in digital forensics and eDiscovery"
+    },
+    {
+      "category": "location",
+      "value": "Luxembourg",
+      "normalized_value": "luxembourg",
+      "importance": "unspecified",
+      "confidence": 0.98,
+      "evidence": "With a strong local presence in Luxembourg"
+    }
+  ]
+}
