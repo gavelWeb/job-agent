@@ -1,0 +1,43 @@
+profile:
+  name: "Job Search Profile"
+
+  location:
+    base: "Mersch, Luxembourg"
+    transport:
+      - direct_train
+      - direct_bus
+    max_transfers: 0
+
+  employment:
+    types:
+      - full_time
+      - contract
+    minimum_duration_months: 12
+
+  target_roles:
+    - DevOps Engineer
+    - Linux Administrator
+    - IT Support
+    - IT Systems Administrator
+    - Infrastructure Engineer
+    - Cybersecurity
+
+  skills:
+    - Linux
+    - Docker
+    - Kubernetes
+    - CI/CD
+    - Python
+    - Bash
+    - Networking
+    - Ansible
+
+  languages:
+    English: C1
+    Ukrainian: Native
+    Russian: Native
+    French: Beginner
+
+  work_authorisation:
+    country: Luxembourg
+    required: true
