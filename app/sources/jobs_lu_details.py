@@ -202,7 +202,7 @@ async def main(db_path=DB_PATH, refresh=False):
     print("\n=== EXTRACTION SUMMARY ===")
     print(f"Successful: {success}")
     print(f"Failed:     {failed}")
-    pprint(f"Database:   {db_path}")
+    print(f"Database:   {db_path}")
 
 
 if __name__ == "__main__":

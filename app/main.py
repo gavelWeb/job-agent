@@ -26,7 +26,7 @@ def main(refresh_details=False):
     print("\n[4/5] Fetching full vacancy descriptions...")
     asyncio.run(fetch_job_details(refresh=refresh_details))
     # 5. Display statistics
-    print("\n[4/4] Database statistics...")
+    print("\n[5/5] Database statistics...")
     show_stats()
 
     print("\n" + "=" * 60)
