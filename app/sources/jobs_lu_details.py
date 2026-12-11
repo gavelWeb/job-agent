@@ -1,5 +1,5 @@
 import asyncio
-import sqlite3
+from app.database import connect
 from datetime import datetime, timezone
 from pathlib import Path
 
