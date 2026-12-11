@@ -21,13 +21,15 @@ It combines browser automation, data collection, SQLite storage and local AI inf
 
 - [Project vision](#project-vision)
 - [Current status](#current-status)
+- [Workflow overview](#workflow-overview)
 - [Architecture](#architecture)
 - [Technology stack](#technology-stack)
 - [Getting started](#getting-started)
 - [Configuration management with Ansible](#configuration-management-with-ansible)
 - [Local AI analysis](#local-ai-analysis)
+- [AI analysis and job matching](#ai-analysis-and-job-matching)
 - [Project structure](#project-structure)
-- [Roadmap](#roadmap)
+- [Development roadmap](#development-roadmap)
 - [Design principles](#design-principles)
 - [Contributing](#contributing)
 - [Security](#security)
@@ -43,9 +45,12 @@ Finding a suitable job involves more than collecting vacancy links. A job descri
 - Languages and communication requirements.
 - Responsibilities and expectations.
 - Employment conditions and location.
+- Work authorisation requirements.
 - Potential compatibility with a candidate's profile.
 
 Job Agent aims to collect this information and make it structured and searchable. Rather than relying only on keyword matching, the project uses local AI models to extract relevant facts from complete job descriptions.
+
+The longer-term objective is to build a complete job-search workflow, from vacancy discovery and analysis to application management and reporting.
 
 An important design objective is to keep data processing local, transparent and under the developer's control.
 
@@ -56,13 +61,16 @@ The project has evolved from a browser-automation prototype into a database-back
 ### Implemented components
 
 **Browser automation and collection**
+
 - Python application with Playwright integration.
 - Chromium browser execution.
 - Jobs.lu vacancy discovery.
 - Job listing and detail-page inspection.
 - Job-detail extraction and browser diagnostics.
+- Pagination support in the Jobs.lu scraper (requires continued verification).
 
 **Data and database**
+
 - Structured vacancy collection and JSON export.
 - SQLite storage for persistent job records.
 - Source-specific and external job identifiers.
@@ -70,11 +78,12 @@ The project has evolved from a browser-automation prototype into a database-back
 - Parser execution records.
 
 **Local AI**
+
 - llama.cpp inference server integration.
 - OpenAI-compatible local API.
-- Qwen3-8B GGUF model integration.
-- Python client for communication with the local model.
+- Python client for communication with local models.
 - Initial parser for extracting structured information from job descriptions.
+- Validation and persistence of extracted facts.
 
 ### AI extraction fields
 
@@ -82,26 +91,145 @@ The parser is designed to extract information such as:
 
 | Category | Examples |
 |---|---|
-| Skills | Technical and professional skills |
+| Technical skills | Linux, Python, networking, automation |
 | Technology | Frameworks, languages and platforms |
-| Responsibilities | Expected duties |
+| Responsibilities | Expected duties and tasks |
 | Experience | Required professional experience |
-| Language | Required languages |
+| Language | Required languages and proficiency |
 | Education | Educational requirements |
 | Certification | Professional certificates |
-| Contract | Employment conditions |
-| Location | Job location |
-| Other | Additional relevant requirements |
+| Contract | Employment conditions and contract type |
+| Location | Job location and work arrangements |
+| Work authorisation | Residency and employment eligibility |
+| Other requirements | Additional relevant requirements |
 
 Extracted facts are associated with their source job and can include importance and supporting evidence.
 
 The parser supports processing an individual job or a limited number of records from the command line.
 
-### Current development focus
+### Current development state
 
-Current work focuses on improving extraction reliability, handling long job descriptions, validating structured model responses and ensuring consistent database persistence.
+The current implementation provides the foundation for vacancy collection, structured storage and AI-based requirement extraction.
 
-The individual components are operational, but the complete end-to-end recruitment intelligence workflow is still under development. The roadmap below distinguishes implemented functionality from planned work.
+The complete recruitment intelligence workflow is not yet implemented. In particular, persistent candidate profiles, explainable job matching, application management, document versioning and reporting remain planned components.
+
+The roadmap below identifies these gaps and separates existing functionality from planned development.
+
+## Workflow overview
+
+The intended Job Agent workflow is:
+
+**Scrape → Update → Extract → Match → Select → Apply → Track → Export**
+
+The expanded workflow separates the supporting stages required to make each operation reliable and traceable.
+
+### End-to-end workflow
+
+```text
+                    JOB AGENT
+                        |
+                        v
+              +-------------------+
+              | 1. SCRAPE         |
+              | Discover vacancies|
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 2. UPDATE         |
+              | Detect new and    |
+              | changed vacancies |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 3. DESCRIPTION    |
+              | Fetch and preserve|
+              | job descriptions |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 4. EXTRACT        |
+              | AI requirement    |
+              | extraction        |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 5. VALIDATE       |
+              | Validate evidence |
+              | and classify facts|
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 6. JOB PROFILE    |
+              | Candidate skills  |
+              | and preferences   |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 7. MATCH          |
+              | Compare job       |
+              | and profile       |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 8. FILTER & RANK  |
+              | Score and rank    |
+              | suitable vacancies|
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 9. SELECT         |
+              | Review shortlist  |
+              | and select jobs   |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 10. APPLY         |
+              | Prepare and submit|
+              | applications      |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 11. TRACK         |
+              | Status, events and|
+              | interview history |
+              +-------------------+
+                        |
+                        v
+              +-------------------+
+              | 12. EXPORT        |
+              | Reports and       |
+              | statistics        |
+              +-------------------+
+```
+
+### Workflow components and status
+
+| # | Stage | Component | Status |
+|---:|---|---|---|
+| 1 | Scrape | Source-specific vacancy discovery and pagination | Implemented / verify |
+| 2 | Update | New vacancy detection, duplicate handling and listing updates | Partial |
+| 3 | Description | Full description retrieval and historical snapshots | Partial |
+| 4 | Extract | AI-based structured requirement extraction | Implemented |
+| 5 | Validate | Evidence validation and requirement classification | Partial / extend |
+| 6 | Profile | Persistent candidate profile and search preferences | Planned |
+| 7 | Match | Compare vacancy requirements with candidate profile | Planned |
+| 8 | Filter | Configurable filtering, relevance scoring and ranking | Planned |
+| 9 | Select | Human review and vacancy selection | Planned |
+| 10 | Apply | Application records and document submission history | Planned |
+| 11 | Track | Application dates, status changes, interviews and outcomes | Planned |
+| 12 | Export | Excel/CSV reports, text views and statistics | Planned |
+
+The stages represent logical responsibilities, not a requirement to create twelve separate services or applications. Components should remain simple and reuse the existing Python and SQLite architecture.
 
 ## Architecture
 
@@ -113,7 +241,7 @@ The application is organised around a Python core, browser-based collection, SQL
                              v
                     +------------------+
                     |    Python Core   |
-                    |     app.main     |
+                    |   Application    |
                     +------------------+
                              |
               +--------------+--------------+
@@ -158,7 +286,7 @@ The application is organised around a Python core, browser-based collection, SQL
               v
       +----------------+
       | llama.cpp      |
-      | Qwen3-8B GGUF  |
+      | Local LLM      |
       +----------------+
               |
               v
@@ -166,9 +294,29 @@ The application is organised around a Python core, browser-based collection, SQL
       | Structured job |
       | facts/evidence |
       +----------------+
+              |
+              v
+      +----------------+
+      | Planned job    |
+      | profile and    |
+      | matching       |
+      +----------------+
+              |
+              v
+      +----------------+
+      | Planned        |
+      | application    |
+      | management     |
+      +----------------+
+              |
+              v
+      +----------------+
+      | Planned reports|
+      | and exports    |
+      +----------------+
 ```
 
-*This diagram shows the current application components and intended data flow. Full end-to-end orchestration is still evolving.*
+*The diagram shows current application components and the intended future data flow. Profile management, matching, application management and reporting are planned extensions.*
 
 ## Technology stack
 
@@ -181,7 +329,7 @@ The application is organised around a Python core, browser-based collection, SQL
 | Database | SQLite | Persistent storage |
 | Data interchange | JSON | Structured data |
 | AI inference | llama.cpp | Local LLM execution |
-| Language model | Qwen3-8B GGUF | Job-description analysis |
+| Language model | Configurable local GGUF model | Job-description analysis |
 | API | OpenAI-compatible API | Local model communication |
 | Operating system | Debian GNU/Linux | Native execution |
 | Version control | Git | Source management |
@@ -231,17 +379,15 @@ python -m playwright install chromium
 
 ### Start the application
 
-Use the project startup script:
+The project includes a startup script:
 
 ```bash
 ./scripts/start.sh
 ```
 
-Alternatively, start the Python application directly from the activated virtual environment:
+**Important:** Review `scripts/start.sh` before running it. The script includes Git synchronization operations and may update or push repository changes as part of its workflow.
 
-```bash
-python -m app.main
-```
+The startup script should not be treated as a passive application launcher.
 
 ## Configuration management with Ansible
 
@@ -256,6 +402,7 @@ The responsibilities are intentionally separated:
 Ansible is not intended to replace the runtime launcher or to manage application processes.
 
 See the [Ansible setup and configuration README](ansible/README.md) for:
+
 - The Ansible project structure.
 - Host and project variables.
 - Installation and provisioning commands.
@@ -270,16 +417,19 @@ A key project objective is to analyse job descriptions with a locally hosted lan
 
 ### Current AI configuration
 
-| Setting | Current development configuration |
+The inference server is managed separately from the Python application. Job Agent communicates with a local OpenAI-compatible API.
+
+| Setting | Development configuration |
 |---|---|
 | Inference engine | llama.cpp |
-| Model | Qwen3-8B |
 | Model format | GGUF |
-| Quantization | Q4_K_M |
+| Model selection | Configurable through local runtime/application configuration |
 | API | OpenAI-compatible HTTP API |
-| Default endpoint | `http://127.0.0.1:8080` |
+| Local endpoint | `http://127.0.0.1:11437/v1/chat/completions` |
 
 The model and inference server are managed separately from the Python application. The local runtime launcher is responsible for starting the required services and setting the environment variables used by Job Agent.
+
+Model names and hardware requirements depend on the selected local configuration.
 
 ### Run the parser
 
@@ -301,6 +451,12 @@ Process a limited number of jobs:
 python -m app.ai.job_parser --limit 1
 ```
 
+Check the available parser options:
+
+```bash
+python -m app.ai.job_parser --help
+```
+
 The parser workflow is designed to:
 
 1. Retrieve job descriptions from SQLite.
@@ -317,16 +473,149 @@ The parser workflow is designed to:
 The following is an illustrative example, not a record from a particular vacancy:
 
 ```text
-category       value             importance
-------------------------------------------------
-language       German            preferred
-technology     Python            required
-technology     Linux             required
-skill          Troubleshooting   required
-skill          Communication     preferred
+category             value              importance
+----------------------------------------------------
+language             German             preferred
+technical_skill      Python             must_have
+technical_skill      Linux              must_have
+technical_skill      Troubleshooting    preferred
+technical_skill      Communication      preferred
 ```
 
 The objective is to make job requirements queryable instead of leaving them buried in large blocks of text.
+
+## AI analysis and job matching
+
+**Status: Planned — extends the existing AI extraction component.**
+
+The next major development step is to extend requirement extraction into a configurable and explainable job-analysis and matching system.
+
+Extraction identifies what an employer is asking for. Matching compares those requirements against a candidate profile. Filtering and ranking then help identify which vacancies deserve attention.
+
+These are separate responsibilities and should not be combined into a single opaque AI score.
+
+### 1. Requirement extraction
+
+Extract structured requirements from complete vacancy descriptions.
+
+Expected information includes:
+
+- Technical and professional skills.
+- Technologies, tools and platforms.
+- Professional experience.
+- Education and certifications.
+- Language requirements and proficiency levels.
+- Job location and work arrangements.
+- Contract type and employment conditions.
+- Work authorisation requirements.
+- Other relevant requirements.
+
+**Current status:** Initial extraction is implemented. Further classification and validation improvements are planned.
+
+### 2. Requirement validation and classification
+
+Extracted information must be validated and classified before it is used for matching.
+
+| Classification | Meaning |
+|---|---|
+| Mandatory | Explicitly required by the employer |
+| Preferred | Advantageous but not essential |
+| Unspecified | Requirement importance is not clear |
+| Unknown | Information is missing or could not be extracted |
+
+The system should preserve supporting evidence from the original job description.
+
+A missing requirement must not automatically be interpreted as a mismatch.
+
+### 3. Candidate job profile
+
+**Status: Planned**
+
+Create a persistent, configurable profile describing the candidate's qualifications and employment preferences.
+
+The profile should support:
+
+| Profile category | Information |
+|---|---|
+| Job titles | Target roles and alternative titles |
+| Skills | Technical and professional skills |
+| Experience | Professional background and years of experience |
+| Technologies | Operating systems, platforms, frameworks and tools |
+| Languages | Language skills and proficiency |
+| Education | Degrees and qualifications |
+| Certifications | Professional certificates |
+| Work authorisation | Employment eligibility and restrictions |
+| Location | Preferred working locations |
+| Transport | Configurable commuting requirements |
+| Contract | Full-time, part-time, contract and freelance preferences |
+| Work arrangement | On-site, hybrid and remote preferences |
+
+The profile must be editable without changing application code.
+
+### 4. Relevance scoring and matching
+
+**Status: Planned**
+
+Compare extracted vacancy requirements against the configured candidate profile.
+
+The matching engine should:
+
+- Compare technical and professional skills.
+- Evaluate language requirements.
+- Consider professional experience and qualifications.
+- Check employment and work-authorisation constraints.
+- Evaluate location and transport preferences.
+- Distinguish mandatory requirements from preferred qualifications.
+- Identify missing information and potential conflicts.
+- Produce an explainable relevance score.
+
+Matching should be configurable rather than hardcoded.
+
+### 5. Vacancy filtering and ranking
+
+**Status: Planned**
+
+Apply configurable filters and rank vacancies based on their relevance.
+
+Expected filtering capabilities:
+
+- Job title and role category.
+- Required technical skills.
+- Language requirements.
+- Location and working arrangement.
+- Employment conditions and contract type.
+- Work authorisation.
+- Transport eligibility.
+- Vacancy status and availability.
+
+The system should distinguish:
+
+- Confirmed match.
+- Confirmed mismatch.
+- Unknown or insufficient information.
+
+Unknown information should remain visible for manual review instead of being treated as an automatic rejection.
+
+### 6. Expected matching output
+
+Each analysed vacancy should provide:
+
+- Extracted requirements and supporting evidence.
+- Mandatory and preferred criteria.
+- Matching results against the configured profile.
+- Relevance score and explanation.
+- Missing information and potential conflicts.
+- Recommendation category.
+
+Example recommendation categories:
+
+| Category | Meaning |
+|---|---|
+| High relevance | Strong match against the configured criteria |
+| Review | Potential match, but some information requires verification |
+| Low relevance | Significant mismatch against important criteria |
+
+The final decision to apply remains under user control.
 
 ## Project structure
 
@@ -367,11 +656,26 @@ job-agent/
 
 The `data/` directory may contain local database and collection output. Do not commit private or machine-specific data.
 
+Future components should be added only when they have a clear responsibility. The project should avoid unnecessary modules, duplicated configuration and excessive architectural complexity.
+
 ## Development roadmap
 
-Job Agent is under active development. The checklist below reflects the current project direction.
+Job Agent is under active development. The roadmap below reflects the intended implementation order and distinguishes current functionality from planned work.
 
-### Phase 1 — Browser automation
+### Phase 0 — Documentation and project organization
+
+**Priority: Current**
+
+- [ ] Review and maintain the main README.
+- [ ] Document installation and configuration procedures.
+- [ ] Verify and document actual application commands.
+- [ ] Review and simplify the project folder structure.
+- [ ] Add contribution guidelines.
+- [ ] Remove obsolete or duplicated documentation.
+- [ ] Document database backup and recovery.
+- [ ] Consolidate overlapping roadmap tasks and issues.
+
+### Phase 1 — Browser automation and vacancy collection
 
 - [x] Python application foundation.
 - [x] Debian Linux development environment.
@@ -381,54 +685,147 @@ Job Agent is under active development. The checklist below reflects the current 
 - [x] Jobs.lu integration.
 - [x] Initial job listing collection.
 - [x] Job detail extraction.
+- [x] Pagination support.
+- [ ] Verify pagination completeness and collection consistency.
+- [ ] Improve handling of unavailable or changed vacancies.
 
-### Phase 2 — Database and data management
+### Phase 2 — Database and vacancy management
 
 - [x] SQLite integration.
 - [x] Persistent job records.
-- [x] Unique job identification by source.
+- [x] Source-specific job identification.
 - [x] Database indexing.
 - [x] Structured job facts.
 - [x] Parser execution tracking.
-- [ ] Improved duplicate and change detection.
-- [ ] Job history and status management.
-- [ ] Advanced search and filtering.
+- [ ] Improve duplicate detection and listing updates.
+- [ ] Preserve full job description history.
+- [ ] Track vacancy availability and lifecycle.
+- [ ] Distinguish similar vacancies using source and external job identifiers.
+- [ ] Improve search and filtering.
 
-### Phase 3 — Local AI integration
+### Phase 3 — AI analysis and job matching
+
+**Partially implemented: extraction exists; matching is planned.**
 
 - [x] llama.cpp integration.
 - [x] Local inference API.
-- [ ] ~Qwen3-8B GGUF integration.~
 - [x] Python LLM client.
 - [x] Initial AI job parser.
 - [x] Structured information extraction.
 - [x] Database-backed extracted facts.
-- [ ] Improved long-document handling.
-- [ ] More robust JSON validation and recovery.
-- [x] Extraction quality evaluation.
-- [ ] Job relevance scoring.
-- [ ] CV-to-job matching.
-- [ ] Explainable recommendations.
+- [ ] Improve requirement classification.
+- [ ] Improve evidence validation and provenance.
+- [ ] Configure persistent candidate job profile.
+- [ ] Maintain skills and qualifications inventory.
+- [ ] Configure mandatory and preferred criteria.
+- [ ] Implement job relevance scoring.
+- [ ] Implement CV-to-job and profile-to-job matching.
+- [ ] Implement configurable vacancy filtering.
+- [ ] Generate ranked job shortlists.
+- [ ] Provide explainable recommendations.
+- [ ] Implement skills-gap analysis.
 
-### Phase 4 — Recruitment intelligence
+### Phase 4 — Application and document management
 
-- [ ] Candidate profile management.
-- [ ] Skills inventory.
-- [ ] Skills-gap analysis.
-- [ ] Job compatibility assessment.
-- [ ] Employer and industry research.
-- [ ] Historical job-market analysis.
-- [ ] Personalised opportunity recommendations.
+**Status: Planned**
 
-### Phase 5 — Automation and user interface
+- [ ] Create application records linked to individual vacancies.
+- [ ] Record the actual application submission date.
+- [ ] Track vacancy selection and application preparation.
+- [ ] Implement application status management.
+- [ ] Record status changes and application history.
+- [ ] Track acknowledgements and interviews.
+- [ ] Track technical tests and offers.
+- [ ] Preserve submitted CV versions.
+- [ ] Preserve submitted cover-letter versions.
+- [ ] Store document checksums and submission history.
+- [ ] Link applications to the relevant job description version.
+- [ ] Support multiple submissions for the same vacancy.
 
-- [ ] Scheduled job collection.
-- [ ] Additional job-board integrations.
-- [ ] Workflow integration.
-- [ ] Opportunity notifications.
-- [ ] Recruitment intelligence dashboard.
-- [ ] Application pipeline management.
-- [ ] Reporting and analytics.
+### Phase 5 — Workflow, automation and reporting
+
+**Status: Planned**
+
+- [ ] Define a consistent end-to-end workflow.
+- [ ] Add simple commands for updating and processing vacancies.
+- [ ] Add job-search and shortlist views.
+- [ ] Implement application pipeline views.
+- [ ] Export jobs and applications to Excel/CSV.
+- [ ] Generate Markdown and ASCII summaries.
+- [ ] Export application history and statistics.
+- [ ] Include document references and vacancy links in reports.
+- [ ] Add scheduled collection and notifications.
+- [ ] Add end-to-end regression tests.
+- [ ] Add database backup and recovery procedures.
+
+### Supporting components
+
+The following capabilities support several workflow stages. They are not necessarily separate applications or services.
+
+| Component | Purpose | Status |
+|---|---|---|
+| Vacancy lifecycle | Track active, expired, closed and unknown vacancy states | Planned |
+| Stable job identity | Preserve source IDs and distinguish similar vacancies | Partial / verify |
+| Description snapshots | Preserve historical vacancy descriptions | Planned |
+| Evidence and provenance | Retain source text and extraction history | Partial / extend |
+| Configuration management | Store profiles, filters and matching criteria | Planned |
+| Document versioning | Preserve immutable CV and cover-letter versions | Planned |
+| Transport eligibility | Evaluate configurable commuting constraints | Planned |
+| Error handling and retry | Handle processing failures without losing existing data | Partial / extend |
+| Automated testing | Validate the workflow using isolated test data | Planned |
+| Backup and recovery | Protect and restore application data | Planned |
+
+### Application tracking data model
+
+Application management must preserve the history of the recruitment process rather than only storing the current status.
+
+The planned application record should distinguish the following dates:
+
+| Field | Purpose |
+|---|---|
+| `date_found` | Date the vacancy was discovered |
+| `date_selected` | Date the vacancy was selected |
+| `date_applied` | Actual date the application was submitted |
+| `date_acknowledged` | Date an acknowledgement was received |
+| `date_interview` | Interview date, with multiple events supported |
+| `date_closed` | Date the application process ended |
+
+The application date must remain empty until submission is confirmed.
+
+Every status change should create a history event with a date and optional notes.
+
+Planned application statuses include:
+
+- New
+- Under review
+- Interested
+- Not suitable
+- Preparing
+- Applied
+- Acknowledged
+- Interview
+- Technical test
+- Offer
+- Accepted
+- Rejected
+- Withdrawn
+- Cancelled
+- No response
+
+### Document versioning and data integrity
+
+CVs and cover letters submitted to employers must be preserved as historical records.
+
+Planned requirements:
+
+- Keep immutable copies of submitted documents.
+- Record document paths, submission dates and SHA-256 checksums.
+- Never overwrite a previously submitted CV or cover letter.
+- Record a new submission event when an updated document is sent.
+- Link each application to the exact document versions used.
+- Preserve the relevant vacancy description version.
+
+SQLite remains the source of truth. Excel and other report formats are intended for export, not as the primary editing interface.
 
 ## Design principles
 
@@ -443,6 +840,14 @@ Local inference through llama.cpp provides control over model selection, data pr
 ### Modular development
 
 Browser automation, database operations, AI processing and workflow orchestration should remain independent components. This makes experimentation and technology replacement easier.
+
+### Data integrity
+
+Vacancy descriptions, extracted evidence, application history and submitted documents should remain traceable. Historical records must not be silently overwritten.
+
+### Explainable analysis
+
+AI should provide structured information, supporting evidence and understandable matching results. Unknown information must be distinguished from confirmed mismatches.
 
 ### Human in control
 
