@@ -163,40 +163,45 @@ async def main(db_path=DB_PATH, refresh=False):
     success = 0
     failed = 0
 
+
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
-        page = await browser.new_page()
 
-        for index, job in enumerate(jobs, start=1):
-            print(
-                f"[{index}/{len(jobs)}] "
-                f"{job['external_id']} - {job['title']}"
-            )
+        try:
+            page = await browser.new_page()
 
-            try:
-                details = await extract_details(page, job["url"])
-
-                if not (details.get("description") or "").strip():
-                    raise ValueError("Job description was empty")
-
-                save_details(job["id"], details, db_path)
-                success += 1
-
+            for index, job in enumerate(jobs, start=1):
                 print(
-                    f"  OK: {details['company']} | "
-                    f"{details['location']} | "
-                    f"{len(details['description'])} characters"
+                    f"[{index}/{len(jobs)}] "
+                    f"{job['external_id']} - {job['title']}"
                 )
 
-            except Exception as exc:
-                failed += 1
-                save_error(job["id"], exc, db_path)
-                print(f"  ERROR: {exc}")
+                try:
+                    details = await extract_details(page, job["url"])
 
-            if index < len(jobs):
-                await asyncio.sleep(DELAY_SECONDS)
+                    if not (details.get("description") or "").strip():
+                        raise ValueError("Job description was empty")
 
-        await browser.close()
+                    save_details(job["id"], details, db_path)
+                    success += 1
+
+                    print(
+                        f"  OK: {details['company']} | "
+                        f"{details['location']} | "
+                        f"{len(details['description'])} characters"
+                    )
+
+                except Exception as exc:
+                    failed += 1
+                    save_error(job["id"], exc, db_path)
+                    print(f"  ERROR: {exc}")
+
+                if index < len(jobs):
+                    await asyncio.sleep(DELAY_SECONDS)
+
+        finally:
+            await browser.close()
+
 
     print("\n=== EXTRACTION SUMMARY ===")
     print(f"Successful: {success}")
