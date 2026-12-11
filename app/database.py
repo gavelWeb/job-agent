@@ -57,7 +57,7 @@ def init_db(db_path=DB_PATH):
         CREATE INDEX IF NOT EXISTS idx_jobs_score
             ON jobs(match_score);
         """)
-    print(f"Database initialized: {DB_PATH}")
+    print(f"Database initialized: {Path(db_path)}")
 
 
 def import_listings(path=LISTINGS_FILE, db_path=DB_PATH):
