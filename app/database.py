@@ -19,8 +19,8 @@ def connect(db_path=DB_PATH):
     return conn
 
 
-def init_db():
-    with connect() as conn:
+def init_db(db_path=DB_PATH):
+    with connect(db_path) as conn:
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS jobs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,7 +60,7 @@ def init_db():
     print(f"Database initialized: {DB_PATH}")
 
 
-def import_listings(path=LISTINGS_FILE):
+def import_listings(path=LISTINGS_FILE, db_path=DB_PATH):
     if not path.exists():
         raise FileNotFoundError(f"Listings file not found: {path}")
 
@@ -71,7 +71,7 @@ def import_listings(path=LISTINGS_FILE):
     inserted = 0
     updated = 0
 
-    with connect() as conn:
+    with connect(db_path) as conn:
         for job in listings:
             source = job.get("source", "jobs.lu")
             external_id = str(job.get("id", "")).strip()
@@ -123,8 +123,8 @@ def import_listings(path=LISTINGS_FILE):
     print(f"Total processed: {inserted + updated}")
 
 
-def show_stats():
-    with connect() as conn:
+def show_stats(db_path=DB_PATH):
+    with connect(db_path) as conn:
         total = conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
         sources = conn.execute("""
             SELECT source, COUNT(*) AS count
