@@ -151,11 +151,12 @@ async def main(db_path=DB_PATH, refresh=False):
     if not db_path.exists():
         raise FileNotFoundError(db_path)
 
-    prepare_database()
-    jobs = get_jobs()
+    prepare_database(db_path)
+    jobs = get_jobs(db_path, refresh=refresh)
 
     print(f"Jobs waiting for detail extraction: {len(jobs)}")
-
+    if refresh:
+        print("Refresh mode: successful records will also be fetched.")
     if not jobs:
         print("Nothing to process.")
         return
@@ -176,10 +177,10 @@ async def main(db_path=DB_PATH, refresh=False):
             try:
                 details = await extract_details(page, job["url"])
 
-                if not details["description"]:
+                if not (details.get("description") or "").strip():
                     raise ValueError("Job description was empty")
 
-                save_details(job["id"], details)
+                save_details(job["id"], details, db_path)
                 success += 1
 
                 print(
@@ -190,7 +191,7 @@ async def main(db_path=DB_PATH, refresh=False):
 
             except Exception as exc:
                 failed += 1
-                save_error(job["id"], exc)
+                save_error(job["id"], exc, db_path)
                 print(f"  ERROR: {exc}")
 
             if index < len(jobs):
@@ -201,8 +202,17 @@ async def main(db_path=DB_PATH, refresh=False):
     print("\n=== EXTRACTION SUMMARY ===")
     print(f"Successful: {success}")
     print(f"Failed:     {failed}")
-    print(f"Database:   {DB_PATH}")
+    pprint(f"Database:   {db_path}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Fetch Jobs.lu vacancy details")
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Refetch all vacancies with valid URLs, including successful records"
+    )
+    args = parser.parse_args()
+    asyncio.run(main(refresh=args.refresh))
