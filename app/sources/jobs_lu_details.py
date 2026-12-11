@@ -17,7 +17,7 @@ def now():
 def prepare_database(db_path=DB_PATH):
     db_path = Path(db_path)
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(db_path) as conn:
+    with connect(db_path) as conn:
         columns = {
             row[1] for row in conn.execute("PRAGMA table_info(jobs)")
         }
@@ -30,8 +30,7 @@ def prepare_database(db_path=DB_PATH):
 
 
 def get_jobs(db_path=DB_PATH, refresh=False):
-    with sqlite3.connect(db_path) as conn:
-        conn.row_factory = sqlite3.Row
+    with connect(db_path) as conn:
         detail_filter = "" if refresh else "AND details_scraped_at IS NULL"
         return conn.execute("""
             SELECT id, external_id, title, url
@@ -107,7 +106,7 @@ async def extract_details(page, url):
 
 
 def save_details(job_id, details, db_path=DB_PATH):
-    with sqlite3.connect(db_path) as conn:
+    with connect(db_path) as conn:
         conn.execute("""
             UPDATE jobs SET
                 title = COALESCE(NULLIF(?, ''), title),
@@ -138,7 +137,7 @@ def save_details(job_id, details, db_path=DB_PATH):
 
 
 def save_error(job_id, error, db_path=DB_PATH):
-    with sqlite3.connect(db_path) as conn:
+    with connect(db_path) as conn:
         conn.execute("""
             UPDATE jobs
             SET detail_error = ?, updated_at = ?
