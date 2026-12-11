@@ -1,163 +1,13 @@
 [
   {
-    "id": "291601",
-    "title": "IT-Spezialist / Systemadministrator (m/w/d) | S...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291601",
-    "company": "ConfiaRH Sàrl",
-    "location": "Eschweiler",
-    "listing_status": "Sponsored",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291581",
-    "title": "ServiceNow IT developer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291581",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "Sponsored",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291985",
-    "title": "IT Security Engineer (m/f/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291985",
-    "company": "Jetfly Aviation SA",
-    "location": "Senningerberg, Luxembourg",
-    "listing_status": "Sponsored",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291733",
-    "title": "Administrateur Réseau & Systèmes (H/F)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291733",
-    "company": "Luxlait Association Agricole",
-    "location": "Bissen",
-    "listing_status": "Sponsored",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291081",
-    "title": "IT Operations & Service Manager (m/w/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291081",
-    "company": "Investify S.A.",
-    "location": "Wasserbillig / Echternach",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292555",
-    "title": "Développeur informatique & Support IT (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292555",
-    "company": "ConfiaRH Sàrl",
-    "location": "Luxembourg-Ville",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292090",
-    "title": "Technicien Support Informatique Niveau II & Cyb...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292090",
-    "company": "BATIPRO",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292554",
-    "title": "Tech Lead - Développeur JAVA (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292554",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
     "id": "292087",
     "title": "IT Business Analyst (m/f)",
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292087",
     "company": "Commission de Surveillance du Secteur Financier...",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292539",
-    "title": "IT Support Agent - Level 1",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292539",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292086",
-    "title": "AI Solutions Business Consultant",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292086",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292331",
-    "title": "Senior Telecom Voice & SBC Integration Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292331",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291536",
-    "title": "Mid-Level DevOps Engineer OpenSource- C.",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291536",
-    "company": "Proximus NXT Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291905",
-    "title": "System Engineer Virtual Workplace",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291905",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291245",
-    "title": "Platform Architect",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291245",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292745",
-    "title": "Chef de Division - Développement Full-Stack (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292745",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
   },
   {
     "id": "292734",
@@ -165,149 +15,9 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292734",
     "company": "Proximus NXT Luxembourg",
     "location": "Luxembourg",
-    "listing_status": "Today",
+    "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292320",
-    "title": "Gestionnaire Applications Informatiques Caisses...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292320",
-    "company": "Groupe Cactus S.A.",
-    "location": "Windhof, Luxembourg",
-    "listing_status": "Today",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292532",
-    "title": "Administrateur Infrastructure Scada (m/f/n)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292532",
-    "company": "Creos Luxembourg S.A.",
-    "location": "Bettembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292528",
-    "title": "Expert Data Engineer (m/f/n)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292528",
-    "company": "Enovos Luxembourg S.A.",
-    "location": "Esch-sur-Alzette",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290910",
-    "title": "Information Security Trainee",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290910",
-    "company": "Nomura Bank Luxembourg S.A.",
-    "location": "Hesperange",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "289817",
-    "title": "IT System Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=289817",
-    "company": "Lux-Airport",
-    "location": "Findel, Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290357",
-    "title": "Conseiller Clientèle Multilingue (FR/LU/DE/EN) ...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290357",
-    "company": "Ebos Luxembourg S.A.",
-    "location": "Differdange",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "289449",
-    "title": "Spécialiste en Gestion Documentaire et Transfor...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=289449",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292294",
-    "title": "Solutions Integration Engineer - 12-month Fixed...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292294",
-    "company": "Joint Allocation Office",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290352",
-    "title": "Spécialiste Microsoft Intune",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290352",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292706",
-    "title": "Développeur informatique Delphi (H/F)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292706",
-    "company": "GI Solutions sàrl",
-    "location": "Esch-sur-Alzette",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290338",
-    "title": "Senior Power Platform Entwickler (m/w/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290338",
-    "company": "TGC Luxembourg GMBH",
-    "location": "Wecker (Luxemburg)",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290339",
-    "title": "Lead Solution Architect Microsoft 365 & KI (m/w/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290339",
-    "company": "TGC Luxembourg GMBH",
-    "location": "Wecker (Luxemburg)",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291667",
-    "title": "Help Desk Support IT - Niveau 1 (H/F)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291667",
-    "company": "FDLV Luxembourg SA",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "289789",
-    "title": "Spécialiste en implémentation SIRH (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=289789",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "1 Day Ago",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
   },
   {
     "id": "292698",
@@ -315,19 +25,919 @@
     "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292698",
     "company": "Le Fonds Belval",
     "location": "Esch-sur-Alzette",
-    "listing_status": "1 Day Ago",
+    "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
   },
   {
-    "id": "292469",
-    "title": "Master Data Specialist",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292469",
-    "company": "Rotarex Group Luxembourg",
-    "location": "Lintgen, Luxembourg",
-    "listing_status": "06 Dec",
+    "id": "291456",
+    "title": "Software Engineer - Solutions numériques & IA (...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291456",
+    "company": "Caisse Médico-Complémentaire Mutualiste",
+    "location": "Luxembourg",
+    "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290703",
+    "title": "Senior Hardware Development Engineer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290703",
+    "company": "IEE Sensing",
+    "location": "Bissen (Luxembourg)",
+    "listing_status": "Sponsored",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292890",
+    "title": "Senior Software Engineer - ESST SA",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292890",
+    "company": "BDO Luxembourg",
+    "location": "Niederanven",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290841",
+    "title": "Expert technico/fonctionnel Solutions RH - SAP ...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290841",
+    "company": "Groupe Cactus S.A.",
+    "location": "Windhof, Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290840",
+    "title": "Expert technico/fonctionnel Solutions SAP Finan...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290840",
+    "company": "Groupe Cactus S.A.",
+    "location": "Windhof, Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291653",
+    "title": "Conseiller Innovation",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291653",
+    "company": "Chambre des Métiers du Grand-Duché de Luxembourg",
+    "location": "Kirchberg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290838",
+    "title": "Stage IT Business Analyst",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290838",
+    "company": "Groupe Cactus S.A.",
+    "location": "Bertrange, Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291509",
+    "title": "IT Project Manager - ERP Specialist",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291509",
+    "company": "BDO Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292451",
+    "title": "Technical Product Manager (f/m/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292451",
+    "company": "CERATIZIT Luxembourg S.à.r.l.",
+    "location": "Mamer (LU)",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292450",
+    "title": "Administrateur Systèmes, Réseaux & Applications...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292450",
+    "company": "Centre François Baclesse",
+    "location": "Esch-Sur-Alzette",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291643",
+    "title": "Azure DevOps Infrastructure-as-Code Engineer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291643",
+    "company": "Advanzia Bank SA",
+    "location": "Munsbach, Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291455",
+    "title": "Infrastructure & Security Engineer (H/F/X) - CDI",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291455",
+    "company": "Caisse Médico-Complémentaire Mutualiste",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292038",
+    "title": "Fachkraft für digitales Dokumentenmanagement (m/w)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292038",
+    "company": "CFL",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291452",
+    "title": "Business Analyst / Administrator Microsoft Azu...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291452",
+    "company": "FDLV Luxembourg SA",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291454",
+    "title": "Application Support & DevOps Engineer (H/F/X) -...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291454",
+    "company": "Caisse Médico-Complémentaire Mutualiste",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290604",
+    "title": "Network & Security Engineer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290604",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290603",
+    "title": "Sales Consultant Network & Security",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290603",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291761",
+    "title": "Technicien de Maintenance multitechnique (H/F/X)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291761",
+    "company": "Sofitex Esch - BTP",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292423",
+    "title": "Control Tower Operator Engineer - C",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292423",
+    "company": "Proximus NXT Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292421",
+    "title": "Technicien de solutions numériques opérationnel...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292421",
+    "company": "Corps Grand-Ducal d Incendie et de Secours - CGDIS",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292419",
+    "title": "Data Collector/Gestionnaire de Données Fr-Ang (...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292419",
+    "company": "Sofitex Talent Recruitment",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291434",
+    "title": "Analyste Fonctionnel IT confirmé - FR",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291434",
+    "company": "NSI Luxembourg P.S.F.",
+    "location": "Esch-sur-Alzette, Luxembourg, Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291432",
+    "title": "AI Solutions Engineer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291432",
+    "company": "Luxembourg Institute of Health",
+    "location": "Strassen, Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292208",
+    "title": "IT Customer Support Officer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292208",
+    "company": "Utmost Luxembourg S.A.",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291421",
+    "title": "IT Project Manager",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291421",
+    "company": "BDO Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292659",
+    "title": "Consultant en Gouvernance, Risques et Complianc...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292659",
+    "company": "Luxcontrol S.A.",
+    "location": "Belvaux, Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291418",
+    "title": "Directeur Général Adjoint (H/F/D)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291418",
+    "company": "Agence eSanté",
+    "location": "Strassen",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291413",
+    "title": "Technical Engineer PLC & Automation (m/f/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291413",
+    "company": "FANUC Europe Corporation",
+    "location": "Contern",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291601",
+    "title": "IT-Spezialist / Systemadministrator (m/w/d) | S...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291601",
+    "company": "ConfiaRH Sàrl",
+    "location": "Eschweiler",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290955",
+    "title": "Datacenter Infrastructure Architect",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290955",
+    "company": "Proximus NXT Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291590",
+    "title": "Mitarbeiter für Applikationsentwicklung (m/w/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291590",
+    "company": "EURO-COMPOSITES Sàrl",
+    "location": "Echternach",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291402",
+    "title": "Product Owner – CID",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291402",
+    "company": "Joint Allocation Office",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291401",
+    "title": "Product Owner – Enterprise Integration Layer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291401",
+    "company": "Joint Allocation Office",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292837",
+    "title": "Avaloq Developer (H/F/X)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292837",
+    "company": "Tessero",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "287215",
+    "title": "Analyste Innovation Financière au sein du serv...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=287215",
+    "company": "Commission de Surveillance du Secteur Financier...",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292388",
+    "title": "Scrum Master",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292388",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291581",
+    "title": "ServiceNow IT developer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291581",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "1 Day Ago",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290700",
+    "title": "Embedded Software Development Engineer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290700",
+    "company": "IEE Sensing",
+    "location": "Bissen (Luxembourg)",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290701",
+    "title": "Software Architect - Software Defined Vehicles",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290701",
+    "company": "IEE Sensing",
+    "location": "Bissen (Luxembourg)",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291984",
+    "title": "Assistant au chef de service responsable des at...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291984",
+    "company": "Centre des technologies de linformation de lÉta...",
+    "location": "Leudelange",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "286536",
+    "title": "Data Platform Engineer (m/f/n)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=286536",
+    "company": "Enovos Luxembourg S.A.",
+    "location": "Esch-sur-Alzette (LU)",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290524",
+    "title": "Temenos T24 / Transact Java Developer (m/f/x)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290524",
+    "company": "LuxAt",
+    "location": "Luxembourg, Hybrid",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292160",
+    "title": "Collaborateur IT & Nouvelles Technologies (h/f/x)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292160",
+    "company": "martelange.lu",
+    "location": "Martelange (LU)",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291569",
+    "title": "Service Support Engineer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291569",
+    "company": "Joint Allocation Office",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291377",
+    "title": "Spezialist Identity-Management (w/m/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291377",
+    "company": "DekaBank Luxemburg",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290673",
+    "title": "IT SECURITY EXPERT - DATA SECURITY DLP (m/f/d) ...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290673",
+    "company": "Banque centrale du Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292608",
+    "title": "AI Engineer (f/m/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292608",
+    "company": "CERATIZIT Luxembourg S.à.r.l.",
+    "location": "Mamer (LU)",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291968",
+    "title": "NSI - Chef de projet IAM",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291968",
+    "company": "NSI Luxembourg P.S.F.",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291126",
+    "title": "DevSecOps Team Leader",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291126",
+    "company": "Joint Allocation Office",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292147",
+    "title": "Identity & Access Management Expert - Encevo (m...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292147",
+    "company": "Encevo S.A.",
+    "location": "Esch-sur-Alzette",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291124",
+    "title": "Microsoft 365 & Azure Administrator",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291124",
+    "company": "Joint Allocation Office",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292146",
+    "title": "Head of IT - Encevo (m/f/n)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292146",
+    "company": "Encevo S.A.",
+    "location": "Esch-sur-Alzette",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291307",
+    "title": "Experienced IT Service Desk Agent - LU/ DE/ FR ...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291307",
+    "company": "NSI Luxembourg P.S.F.",
+    "location": "Esch sur Alzette /Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291555",
+    "title": "Teamleiter IT-Technik (m/w/d) | Chef d’équipe I...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291555",
+    "company": "ConfiaRH Sàrl",
+    "location": "Weiswampach",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291116",
+    "title": "Analyste de données (m/f)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291116",
+    "company": "Commission de Surveillance du Secteur Financier...",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291733",
+    "title": "Administrateur Réseau & Systèmes (H/F)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291733",
+    "company": "Luxlait Association Agricole",
+    "location": "Bissen",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291731",
+    "title": "Solutions Sales - Managed Cloud private and Public",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291731",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291292",
+    "title": "Ingénieur Cybersécurité & Projets Transverses -...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291292",
+    "company": "Groupe Cactus S.A.",
+    "location": "Windhof, Luxembourg",
+    "listing_status": "09 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292358",
+    "title": "Consultant Business & Tech Transformation (AI &...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292358",
+    "company": "Arendt Regulatory & Consulting",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "289869",
+    "title": "ServiceNow Technical Specialist - CDI",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=289869",
+    "company": "Nomura Bank Luxembourg S.A.",
+    "location": "Hesperange",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292582",
+    "title": "Media & Cloud Project Network Engineer (m/f)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292582",
+    "company": "BCE Broadcasting Center Europe S.A.",
+    "location": "43, Boulevard Pierre Frieden, Luxembourg, Luxem...",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291728",
+    "title": "Legal Advisor",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291728",
+    "company": "Joint Allocation Office",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291091",
+    "title": "IT Application Support Analyst (M/F/D)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291091",
+    "company": "MOVENTUM",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291929",
+    "title": "IT-Spezialist / Systemadministrator (m/w/d) // ...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291929",
+    "company": "Parc-Hôtel Alvisse",
+    "location": "Leudelange (LU)",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292765",
+    "title": "IT Application Manager (w/m/d) Schwerpunkt SDM",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292765",
+    "company": "DekaBank Luxemburg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292764",
+    "title": "Spezialist (w/m/d) Linux und Oracle",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292764",
+    "company": "DekaBank Luxemburg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291081",
+    "title": "IT Operations & Service Manager (m/w/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291081",
+    "company": "Investify S.A.",
+    "location": "Wasserbillig / Echternach",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292555",
+    "title": "Développeur informatique & Support IT (m/f)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292555",
+    "company": "ConfiaRH Sàrl",
+    "location": "Luxembourg-Ville",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292090",
+    "title": "Technicien Support Informatique Niveau II & Cyb...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292090",
+    "company": "BATIPRO",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292554",
+    "title": "Tech Lead - Développeur JAVA (m/f)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292554",
+    "company": "Commission de Surveillance du Secteur Financier...",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292752",
+    "title": "UX - UI Designer (M/F)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292752",
+    "company": "CFL",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292539",
+    "title": "IT Support Agent  - Level 1",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292539",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292086",
+    "title": "AI Solutions Business Consultant",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292086",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292331",
+    "title": "Senior Telecom Voice & SBC Integration Engineer",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292331",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291536",
+    "title": "Mid-Level DevOps Engineer  OpenSource- C.",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291536",
+    "company": "Proximus NXT Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291905",
+    "title": "System Engineer Virtual Workplace",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291905",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291245",
+    "title": "Platform Architect",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291245",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292745",
+    "title": "Chef de Division - Développement Full-Stack (m/f)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292745",
+    "company": "Commission de Surveillance du Secteur Financier...",
+    "location": "Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292320",
+    "title": "Gestionnaire Applications Informatiques Caisses...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292320",
+    "company": "Groupe Cactus S.A.",
+    "location": "Windhof, Luxembourg",
+    "listing_status": "08 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292532",
+    "title": "Administrateur Infrastructure Scada (m/f/n)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292532",
+    "company": "Creos Luxembourg S.A.",
+    "location": "Bettembourg",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292528",
+    "title": "Expert Data Engineer (m/f/n)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292528",
+    "company": "Enovos Luxembourg S.A.",
+    "location": "Esch-sur-Alzette",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290910",
+    "title": "Information Security Trainee",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290910",
+    "company": "Nomura Bank Luxembourg S.A.",
+    "location": "Hesperange",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290357",
+    "title": "Conseiller Clientèle Multilingue (FR/LU/DE/EN) ...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290357",
+    "company": "Ebos Luxembourg S.A.",
+    "location": "Differdange",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "289449",
+    "title": "Spécialiste en Gestion Documentaire et Transfor...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=289449",
+    "company": "Commission de Surveillance du Secteur Financier...",
+    "location": "Luxembourg",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292294",
+    "title": "Solutions Integration Engineer - 12-month Fixed...",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292294",
+    "company": "Joint Allocation Office",
+    "location": "Luxembourg",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290352",
+    "title": "Spécialiste Microsoft Intune",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290352",
+    "company": "Proximus Luxembourg",
+    "location": "Luxembourg",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "292706",
+    "title": "Développeur informatique Delphi (H/F)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292706",
+    "company": "GI Solutions sàrl",
+    "location": "Esch-sur-Alzette",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290338",
+    "title": "Senior Power Platform Entwickler (m/w/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290338",
+    "company": "TGC Luxembourg GMBH",
+    "location": "Wecker (Luxemburg)",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "290339",
+    "title": "Lead Solution Architect Microsoft 365 & KI (m/w/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290339",
+    "company": "TGC Luxembourg GMBH",
+    "location": "Wecker (Luxemburg)",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "291667",
+    "title": "Help Desk Support IT - Niveau 1 (H/F)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291667",
+    "company": "FDLV Luxembourg SA",
+    "location": "Luxembourg",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
+  },
+  {
+    "id": "289789",
+    "title": "Spécialiste en implémentation SIRH (m/f)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=289789",
+    "company": "Commission de Surveillance du Secteur Financier...",
+    "location": "Luxembourg",
+    "listing_status": "07 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
   },
   {
     "id": "292270",
@@ -337,7 +947,7 @@
     "location": "Leudelange, Luxembourg",
     "listing_status": "06 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
   },
   {
     "id": "290322",
@@ -347,7 +957,7 @@
     "location": "Luxembourg",
     "listing_status": "06 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
   },
   {
     "id": "291522",
@@ -357,606 +967,6 @@
     "location": "Luxembourg",
     "listing_status": "06 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291653",
-    "title": "Conseiller Innovation",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291653",
-    "company": "Chambre des Métiers du Grand-Duché de Luxembourg",
-    "location": "Kirchberg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290841",
-    "title": "Expert technico/fonctionnel Solutions RH - SAP ...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290841",
-    "company": "Groupe Cactus S.A.",
-    "location": "Windhof, Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290840",
-    "title": "Expert technico/fonctionnel Solutions SAP Finan...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290840",
-    "company": "Groupe Cactus S.A.",
-    "location": "Windhof, Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290838",
-    "title": "Stage IT Business Analyst",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290838",
-    "company": "Groupe Cactus S.A.",
-    "location": "Bertrange, Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291455",
-    "title": "Infrastructure & Security Engineer (H/F/X) - CDI",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291455",
-    "company": "Caisse Médico-Complémentaire Mutualiste",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291456",
-    "title": "Software Engineer - Solutions numériques & IA (...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291456",
-    "company": "Caisse Médico-Complémentaire Mutualiste",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291452",
-    "title": "Business Analyst / Administrator  Microsoft Azu...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291452",
-    "company": "FDLV Luxembourg SA",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292038",
-    "title": "Fachkraft für digitales Dokumentenmanagement (m/w)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292038",
-    "company": "CFL",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291454",
-    "title": "Application Support & DevOps Engineer (H/F/X) -...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291454",
-    "company": "Caisse Médico-Complémentaire Mutualiste",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290604",
-    "title": "Network & Security Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290604",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291761",
-    "title": "Technicien de Maintenance multitechnique  (H/F/X)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291761",
-    "company": "Sofitex Esch - BTP",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290603",
-    "title": "Sales Consultant Network & Security",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290603",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292423",
-    "title": "Control Tower Operator  Engineer - C",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292423",
-    "company": "Proximus NXT Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "06 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292421",
-    "title": "Technicien de solutions numériques opérationnel...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292421",
-    "company": "Corps Grand-Ducal d Incendie et de Secours - CGDIS",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292419",
-    "title": "Data Collector/Gestionnaire de Données Fr-Ang (...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292419",
-    "company": "Sofitex Talent Recruitment",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291434",
-    "title": "Analyste Fonctionnel IT confirmé - FR",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291434",
-    "company": "NSI Luxembourg P.S.F.",
-    "location": "Esch-sur-Alzette, Luxembourg, Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291432",
-    "title": "AI Solutions Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291432",
-    "company": "Luxembourg Institute of Health",
-    "location": "Strassen, Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292208",
-    "title": "IT Customer Support Officer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292208",
-    "company": "Utmost Luxembourg S.A.",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291421",
-    "title": "IT Project Manager",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291421",
-    "company": "BDO Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292659",
-    "title": "Consultant en Gouvernance, Risques et Complianc...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292659",
-    "company": "Luxcontrol S.A.",
-    "location": "Belvaux, Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291418",
-    "title": "Directeur Général Adjoint (H/F/D)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291418",
-    "company": "Agence eSanté",
-    "location": "Strassen",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291413",
-    "title": "Technical Engineer PLC & Automation (m/f/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291413",
-    "company": "FANUC Europe Corporation",
-    "location": "Contern",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291597",
-    "title": "Managing Director (Digital Market Platform) - A...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291597",
-    "company": "Greenfield S.à r.l.",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291401",
-    "title": "Product Owner – Enterprise Integration Layer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291401",
-    "company": "Joint Allocation Office",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291590",
-    "title": "Mitarbeiter für Applikationsentwicklung (m/w/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291590",
-    "company": "EURO-COMPOSITES Sàrl",
-    "location": "Echternach",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290955",
-    "title": "Datacenter Infrastructure Architect",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290955",
-    "company": "Proximus NXT Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291402",
-    "title": "Product Owner – CID",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291402",
-    "company": "Joint Allocation Office",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "287215",
-    "title": "Analyste Innovation Financière  au sein du serv...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=287215",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292388",
-    "title": "Scrum Master",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292388",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "282939",
-    "title": "Auditeur interne spécialisé dans les systèmes d...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=282939",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291587",
-    "title": "Architecte JAVA (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291587",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "05 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290703",
-    "title": "Senior Hardware Development Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290703",
-    "company": "IEE Sensing",
-    "location": "Bissen (Luxembourg)",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290700",
-    "title": "Embedded Software Development Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290700",
-    "company": "IEE Sensing",
-    "location": "Bissen (Luxembourg)",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291984",
-    "title": "Assistant au chef de service responsable des at...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291984",
-    "company": "Centre des technologies de linformation de lÉta...",
-    "location": "Leudelange",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290701",
-    "title": "Software Architect - Software Defined Vehicles",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290701",
-    "company": "IEE Sensing",
-    "location": "Bissen (Luxembourg)",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290524",
-    "title": "Temenos T24 / Transact Java Developer (m/f/x)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290524",
-    "company": "LuxAt",
-    "location": "Luxembourg, Hybrid",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "286536",
-    "title": "Data Platform Engineer (m/f/n)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=286536",
-    "company": "Enovos Luxembourg S.A.",
-    "location": "Esch-sur-Alzette (LU)",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292160",
-    "title": "Collaborateur IT & Nouvelles Technologies (h/f/x)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292160",
-    "company": "martelange.lu",
-    "location": "Martelange (LU)",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291377",
-    "title": "Spezialist Identity-Management (w/m/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291377",
-    "company": "DekaBank Luxemburg",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291569",
-    "title": "Service Support Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291569",
-    "company": "Joint Allocation Office",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290673",
-    "title": "IT SECURITY EXPERT - DATA SECURITY DLP (m/f/d) ...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290673",
-    "company": "Banque centrale du Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292147",
-    "title": "Identity & Access Management Expert - Encevo (m...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292147",
-    "company": "Encevo S.A.",
-    "location": "Esch-sur-Alzette",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291126",
-    "title": "DevSecOps Team Leader",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291126",
-    "company": "Joint Allocation Office",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291124",
-    "title": "Microsoft 365 & Azure Administrator",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291124",
-    "company": "Joint Allocation Office",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292146",
-    "title": "Head of IT - Encevo (m/f/n)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292146",
-    "company": "Encevo S.A.",
-    "location": "Esch-sur-Alzette",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291968",
-    "title": "NSI - Chef de projet IAM",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291968",
-    "company": "NSI Luxembourg P.S.F.",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292608",
-    "title": "AI Engineer (f/m/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292608",
-    "company": "CERATIZIT Luxembourg S.à.r.l.",
-    "location": "Mamer (LU)",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291555",
-    "title": "Teamleiter IT-Technik (m/w/d) | Chef d’équipe I...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291555",
-    "company": "ConfiaRH Sàrl",
-    "location": "Weiswampach",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291307",
-    "title": "Experienced IT Service Desk Agent - LU/ DE/ FR ...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291307",
-    "company": "NSI Luxembourg P.S.F.",
-    "location": "Esch sur Alzette /Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291116",
-    "title": "Analyste de données (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291116",
-    "company": "Commission de Surveillance du Secteur Financier...",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "279322",
-    "title": "Information Security Expert (m/f/n)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=279322",
-    "company": "Encevo S.A.",
-    "location": "Esch-sur-Alzette (LU)",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291731",
-    "title": "Solutions Sales - Managed Cloud private and Public",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291731",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291292",
-    "title": "Ingénieur Cybersécurité & Projets Transverses -...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291292",
-    "company": "Groupe Cactus S.A.",
-    "location": "Windhof, Luxembourg",
-    "listing_status": "04 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292358",
-    "title": "Consultant Business & Tech Transformation (AI &...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292358",
-    "company": "Arendt Regulatory & Consulting",
-    "location": "Luxembourg",
-    "listing_status": "03 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "289869",
-    "title": "ServiceNow Technical Specialist - CDI",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=289869",
-    "company": "Nomura Bank Luxembourg S.A.",
-    "location": "Hesperange",
-    "listing_status": "03 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "290233",
-    "title": "Product and Project manager (M/F/X)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290233",
-    "company": "Banque Raiffeisen s.c.",
-    "location": "Luxembourg",
-    "listing_status": "03 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291728",
-    "title": "Legal Advisor",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291728",
-    "company": "Joint Allocation Office",
-    "location": "Luxembourg",
-    "listing_status": "03 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "292582",
-    "title": "Media & Cloud Project Network Engineer (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292582",
-    "company": "BCE Broadcasting Center Europe S.A.",
-    "location": "43, Boulevard Pierre Frieden, Luxembourg, Luxem...",
-    "listing_status": "03 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291929",
-    "title": "IT-Spezialist / Systemadministrator (m/w/d) // ...",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291929",
-    "company": "Parc-Hôtel Alvisse",
-    "location": "Leudelange (LU)",
-    "listing_status": "03 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
-  },
-  {
-    "id": "291091",
-    "title": "IT Application Support Analyst (M/F/D)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291091",
-    "company": "MOVENTUM",
-    "location": "Luxembourg",
-    "listing_status": "03 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-08T11:00:41.443863+00:00"
+    "scraped_at": "2026-12-11T16:23:13.689180+00:00"
   }
 ]
