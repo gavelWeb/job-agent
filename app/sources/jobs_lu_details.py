@@ -14,8 +14,10 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def prepare_database():
-    with sqlite3.connect(DB_PATH) as conn:
+def prepare_database(db_path=DB_PATH):
+    db_path = Path(db_path)
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(db_path) as conn:
         columns = {
             row[1] for row in conn.execute("PRAGMA table_info(jobs)")
         }
@@ -27,16 +29,17 @@ def prepare_database():
             conn.execute("ALTER TABLE jobs ADD COLUMN details_scraped_at TEXT")
 
 
-def get_jobs():
-    with sqlite3.connect(DB_PATH) as conn:
+def get_jobs(db_path=DB_PATH, refresh=False):
+    with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
+        detail_filter = "" if refresh else "AND details_scraped_at IS NULL"
         return conn.execute("""
             SELECT id, external_id, title, url
             FROM jobs
             WHERE source = 'jobs.lu'
               AND url IS NOT NULL
               AND url != ''
-              AND details_scraped_at IS NULL
+              """ + detail_filter + """
             ORDER BY id
         """).fetchall()
 
@@ -103,39 +106,39 @@ async def extract_details(page, url):
     """)
 
 
-def save_details(job_id, details):
-    with sqlite3.connect(DB_PATH) as conn:
+def save_details(job_id, details, db_path=DB_PATH):
+    with sqlite3.connect(db_path) as conn:
         conn.execute("""
             UPDATE jobs SET
                 title = COALESCE(NULLIF(?, ''), title),
                 company = COALESCE(NULLIF(?, ''), company),
                 location = COALESCE(NULLIF(?, ''), location),
-                payment = ?,
-                contract_type = ?,
-                working_hours = ?,
-                last_updated = ?,
-                description = ?,
+                payment = COALESCE(NULLIF(?, ''), payment),
+                contract_type = COALESCE(NULLIF(?, ''), contract_type),
+                working_hours = COALESCE(NULLIF(?, ''), working_hours),
+                last_updated = COALESCE(NULLIF(?, ''), last_updated),
+                description = COALESCE(NULLIF(?, ''), description),
                 details_scraped_at = ?,
                 detail_error = NULL,
                 updated_at = ?
             WHERE id = ?
         """, (
-            details["title"],
-            details["company"],
-            details["location"],
-            details["payment"],
-            details["contract_type"],
-            details["working_hours"],
-            details["last_updated"],
-            details["description"],
+            (details.get("title") or "").strip(),
+            (details.get("company") or "").strip(),
+            (details.get("location") or "").strip(),
+            (details.get("payment") or "").strip(),
+            (details.get("contract_type") or "").strip(),
+            (details.get("working_hours") or "").strip(),
+            (details.get("last_updated") or "").strip(),
+            (details.get("description") or "").strip(),
             now(),
             now(),
             job_id
         ))
 
 
-def save_error(job_id, error):
-    with sqlite3.connect(DB_PATH) as conn:
+def save_error(job_id, error, db_path=DB_PATH):
+    with sqlite3.connect(db_path) as conn:
         conn.execute("""
             UPDATE jobs
             SET detail_error = ?, updated_at = ?
@@ -143,9 +146,10 @@ def save_error(job_id, error):
         """, (str(error)[:2000], now(), job_id))
 
 
-async def main():
-    if not DB_PATH.exists():
-        raise FileNotFoundError(DB_PATH)
+async def main(db_path=DB_PATH, refresh=False):
+    db_path = Path(db_path)
+    if not db_path.exists():
+        raise FileNotFoundError(db_path)
 
     prepare_database()
     jobs = get_jobs()
