@@ -28,6 +28,7 @@ def connect(db_path=DB_PATH):
         conn.close()
 
 def init_db(db_path=DB_PATH):
+    
     with connect(db_path) as conn:
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS jobs (
