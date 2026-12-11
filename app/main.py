@@ -1,11 +1,12 @@
 
 import asyncio
 
+from app.sources.jobs_lu_details import main as fetch_job_details
 from app.database import init_db, import_listings, show_stats
 from app.sources.jobs_lu import scrape_jobs
 
 
-def main():
+def main(refresh_details=False):
     print("=" * 60)
     print("JOB AGENT")
     print("Native Linux Job Search Automation")
@@ -18,12 +19,13 @@ def main():
     # 2. Collect vacancies
     print("\n[2/4] Collecting Jobs.lu vacancies...")
     jobs = asyncio.run(scrape_jobs())
-
     # 3. Import into SQLite
     print("\n[3/4] Importing vacancies into database...")
     import_listings()
-
-    # 4. Display statistics
+    # 4. Fetch full vacancy descriptions
+    print("\n[4/5] Fetching full vacancy descriptions...")
+    asyncio.run(fetch_job_details(refresh=refresh_details))
+    # 5. Display statistics
     print("\n[4/4] Database statistics...")
     show_stats()
 
@@ -33,5 +35,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
 
+    parser = argparse.ArgumentParser(description="Job Agent")
+    parser.add_argument(
+        "--refresh-details",
+        action="store_true",
+        help="Refetch all vacancy descriptions"
+    )
+    args = parser.parse_args()
+    main(refresh_details=args.refresh_details)
