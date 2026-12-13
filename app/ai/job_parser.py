@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+import threading
+import time
+from logging.handlers import RotatingFileHandler
 
 import argparse
 import logging
@@ -37,10 +40,44 @@ ALLOWED_IMPORTANCE = {
 }
 
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s: %(message)s"
-)
+LOG_DIR = PROJECT_ROOT / "logs"
+LOG_FILE = LOG_DIR / "job_parser.log"
+
+STATS_INTERVAL = 600  # 10 minutes
+
+
+def configure_logging():
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+    formatter = logging.Formatter(
+        "%(asctime)s %(levelname)s: %(message)s"
+    )
+
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(formatter)
+
+    file_handler = RotatingFileHandler(
+        LOG_FILE,
+        maxBytes=5 * 1024 * 1024,
+        backupCount=5,
+        encoding="utf-8",
+    )
+    file_handler.setFormatter(formatter)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        handlers=[console_handler, file_handler],
+        force=True,
+    )
+
+
+def format_duration(seconds):
+    seconds = max(0, int(seconds))
+
+    hours, remainder = divmod(seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
 
 SYSTEM_PROMPT = """
@@ -486,6 +523,8 @@ def select_jobs(conn, args):
 
 
 def main():
+    configure_logging()
+
     parser = argparse.ArgumentParser(
         description="AI-powered job description parser"
     )
@@ -508,13 +547,13 @@ def main():
     group.add_argument(
         "--retry-errors",
         action="store_true",
-        help="Retry jobs whose latest v3 Llama parser run failed",
+        help="Retry jobs whose latest parser run failed",
     )
 
     group.add_argument(
         "--force",
         action="store_true",
-        help="Process jobs even if they already have a v3 Llama parser run",
+        help="Process jobs even if they already have a parser run",
     )
 
     args = parser.parse_args()
@@ -522,21 +561,62 @@ def main():
     if args.limit < 1:
         parser.error("--limit must be at least 1")
 
-    conn = connect_db()
+    started_at = time.monotonic()
+    start_timestamp = datetime.now().astimezone()
+
+    stats = {
+        "processed": 0,
+        "successful": 0,
+        "failed": 0,
+        "facts": 0,
+    }
+
+    stop_event = threading.Event()
+    monitor_thread = None
+    conn = None
+    total = 0
+
+    logging.info("=" * 55)
+    logging.info("JOB AGENT AI PARSER STARTED")
+    logging.info("Start time:     %s", start_timestamp.isoformat())
+    logging.info("Parser version: %s", PARSER_VERSION)
+    logging.info("LLM model:      %s", MODEL_NAME)
+    logging.info("Database:       %s", DB_PATH)
+    logging.info("Arguments:      %s", vars(args))
+    logging.info("Log file:       %s", LOG_FILE)
+    logging.info("=" * 55)
 
     try:
+        conn = connect_db()
         jobs = select_jobs(conn, args)
 
-        logging.info(
-            "Parser version: %s | Model: %s",
-            PARSER_VERSION,
-            MODEL_NAME,
-        )
-        logging.info("Jobs selected: %d", len(jobs))
+        total = len(jobs)
+
+        logging.info("Jobs selected: %d", total)
+
+        if total > 0:
+            monitor_thread = threading.Thread(
+                target=statistics_monitor,
+                args=(
+                    stats,
+                    total,
+                    started_at,
+                    stop_event,
+                ),
+                name="parser-statistics-monitor",
+                daemon=True,
+            )
+
+            monitor_thread.start()
 
         for job in jobs:
+            job_started = time.monotonic()
+
             try:
-                process_job(conn, job)
+                saved = process_job(conn, job)
+
+                stats["successful"] += 1
+                stats["facts"] += saved
 
             except Exception as exc:
                 conn.rollback()
@@ -551,13 +631,59 @@ def main():
 
                 conn.commit()
 
+                stats["failed"] += 1
+
                 logging.exception(
                     "Job #%s failed",
                     job["id"],
                 )
 
+            finally:
+                stats["processed"] += 1
+
+                job_duration = (
+                    time.monotonic() - job_started
+                )
+
+                logging.info(
+                    "Job #%s execution duration: %s",
+                    job["id"],
+                    format_duration(job_duration),
+                )
+
     finally:
-        conn.close()
+        stop_event.set()
+
+        if monitor_thread is not None:
+            monitor_thread.join()
+
+        elapsed = time.monotonic() - started_at
+        end_timestamp = datetime.now().astimezone()
+
+        logging.info("=" * 55)
+        logging.info("JOB AGENT AI PARSER FINISHED")
+        logging.info("Start time:       %s", start_timestamp.isoformat())
+        logging.info("End time:         %s", end_timestamp.isoformat())
+        logging.info("Total duration:   %s", format_duration(elapsed))
+        logging.info("Jobs selected:    %d", total)
+        logging.info("Jobs processed:   %d", stats["processed"])
+        logging.info("Successful:       %d", stats["successful"])
+        logging.info("Failed:           %d", stats["failed"])
+        logging.info("Jobs not processed: %d", total - stats["processed"])
+        logging.info("Facts extracted:  %d", stats["facts"])
+
+        speed = (
+            stats["processed"] / (elapsed / 60)
+            if elapsed > 0 else 0
+        )
+
+        logging.info("Average speed:    %.2f jobs/min", speed)
+        logging.info("Database:         %s", DB_PATH)
+        logging.info("Log file:         %s", LOG_FILE)
+        logging.info("=" * 55)
+
+        if conn is not None:
+            conn.close()
 
 
 if __name__ == "__main__":
