@@ -333,6 +333,226 @@ def export_vacancies(
 
     return result
 
+def _normalize_application_value(value, field):
+    if value is None:
+        return None
+
+    if field == "date_applied" and isinstance(value, (datetime, date)):
+        if isinstance(value, datetime):
+            return value.date().isoformat()
+        return value.isoformat()
+
+    value = str(value).strip()
+    return value or None
+
+
+def _normalize_job_id(value):
+    if isinstance(value, bool) or value is None:
+        raise ValueError("Invalid or missing Job ID")
+
+    if isinstance(value, int):
+        job_id = value
+    elif isinstance(value, float) and value.is_integer():
+        job_id = int(value)
+    elif isinstance(value, str):
+        value = value.strip()
+
+        if not value.isdigit():
+            raise ValueError(f"Invalid Job ID: {value}")
+
+        job_id = int(value)
+    else:
+        raise ValueError(f"Invalid Job ID: {value}")
+
+    if job_id <= 0:
+        raise ValueError(f"Invalid Job ID: {job_id}")
+
+    return job_id
+
+
+def import_application_data(
+    db_path=DB_PATH,
+    workbook_path=WORKBOOK_PATH,
+):
+    db_path = Path(db_path)
+    workbook_path = Path(workbook_path)
+
+    if not db_path.exists():
+        raise FileNotFoundError(
+            f"Database not found: {db_path}"
+        )
+
+    if not workbook_path.exists():
+        raise FileNotFoundError(
+            f"Workbook not found: {workbook_path}"
+        )
+
+    workbook = load_workbook(workbook_path)
+
+    try:
+        if SHEET_NAME not in workbook.sheetnames:
+            raise ValueError(
+                f"Worksheet not found: {SHEET_NAME}"
+            )
+
+        ws = workbook[SHEET_NAME]
+
+        header_map = {}
+
+        for cell in ws[1]:
+            if cell.value is None:
+                continue
+
+            name = str(cell.value).strip()
+
+            if name in header_map:
+                raise ValueError(
+                    f"Duplicate Excel column header: {name}"
+                )
+
+            header_map[name] = cell.column
+
+        required_columns = ["Job ID"] + USER_COLUMNS
+
+        missing = [
+            column for column in required_columns
+            if column not in header_map
+        ]
+
+        if missing:
+            raise ValueError(
+                "Workbook is missing required columns: "
+                + ", ".join(missing)
+            )
+
+        application_fields = {
+            "Date applied": "date_applied",
+            "CV path": "cv_path",
+            "Application status": "application_status",
+            "Notes": "application_notes",
+        }
+
+        imported_rows = []
+        seen_ids = set()
+        skipped = 0
+
+        for row_number in range(2, ws.max_row + 1):
+            raw_job_id = ws.cell(
+                row=row_number,
+                column=header_map["Job ID"],
+            ).value
+
+            values = {
+                db_field: _normalize_application_value(
+                    ws.cell(
+                        row=row_number,
+                        column=header_map[excel_column],
+                    ).value,
+                    db_field,
+                )
+                for excel_column, db_field
+                in application_fields.items()
+            }
+
+            if raw_job_id is None or (
+                isinstance(raw_job_id, str)
+                and not raw_job_id.strip()
+            ):
+                if any(value is not None for value in values.values()):
+                    raise ValueError(
+                        f"Application data without Job ID "
+                        f"at Excel row {row_number}"
+                    )
+
+                skipped += 1
+                continue
+
+            job_id = _normalize_job_id(raw_job_id)
+
+            if job_id in seen_ids:
+                raise ValueError(
+                    f"Duplicate Job ID in workbook: {job_id}"
+                )
+
+            seen_ids.add(job_id)
+            imported_rows.append((job_id, values))
+
+        updated = 0
+        unchanged = 0
+
+        # Validate all IDs before performing any updates.
+        with connect(db_path) as conn:
+            database_jobs = {
+                row["id"]: dict(row)
+                for row in conn.execute("""
+                    SELECT
+                        id,
+                        date_applied,
+                        cv_path,
+                        application_status,
+                        application_notes
+                    FROM jobs
+                """).fetchall()
+            }
+
+            unknown_ids = [
+                job_id
+                for job_id, _ in imported_rows
+                if job_id not in database_jobs
+            ]
+
+            if unknown_ids:
+                raise ValueError(
+                    "Unknown Job IDs in workbook: "
+                    + ", ".join(map(str, unknown_ids))
+                )
+
+            for job_id, values in imported_rows:
+                current = database_jobs[job_id]
+
+                if all(
+                    current[field] == value
+                    for field, value in values.items()
+                ):
+                    unchanged += 1
+                    continue
+
+                conn.execute("""
+                    UPDATE jobs
+                    SET
+                        date_applied = ?,
+                        cv_path = ?,
+                        application_status = ?,
+                        application_notes = ?
+                    WHERE id = ?
+                """, (
+                    values["date_applied"],
+                    values["cv_path"],
+                    values["application_status"],
+                    values["application_notes"],
+                    job_id,
+                ))
+
+                updated += 1
+
+    finally:
+        workbook.close()
+
+    result = {
+        "total": len(imported_rows),
+        "updated": updated,
+        "unchanged": unchanged,
+        "skipped": skipped,
+        "workbook": str(workbook_path),
+    }
+
+    print(f"Excel import: {workbook_path}")
+    print(f"Rows processed: {result['total']}")
+    print(f"Updated: {result['updated']}")
+    print(f"Unchanged: {result['unchanged']}")
+    print(f"Skipped blank rows: {result['skipped']}")
+
+    return result
 
 if __name__ == "__main__":
     export_vacancies()
