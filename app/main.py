@@ -1,9 +1,14 @@
-
 import asyncio
 
 from app.sources.jobs_lu_details import main as fetch_job_details
 from app.database import init_db, import_listings, show_stats
 from app.sources.jobs_lu import scrape_jobs
+from app.excel_sync import (
+    WORKBOOK_PATH,
+    import_application_data,
+    export_vacancies,
+)
+
 
 
 def main(refresh_details=False):
@@ -13,20 +18,34 @@ def main(refresh_details=False):
     print("=" * 60)
 
     # 1. Initialize database
-    print("\n[1/4] Initializing database...")
+    print("\n[1/7] Initializing database...")
     init_db()
 
     # 2. Collect vacancies
-    print("\n[2/4] Collecting Jobs.lu vacancies...")
+    print("\n[2/7] Collecting Jobs.lu vacancies...")
     jobs = asyncio.run(scrape_jobs())
-    # 3. Import into SQLite
-    print("\n[3/4] Importing vacancies into database...")
+
+    # 3. Import listings into SQLite
+    print("\n[3/7] Importing vacancies into database...")
     import_listings()
+
     # 4. Fetch full vacancy descriptions
-    print("\n[4/5] Fetching full vacancy descriptions...")
+    print("\n[4/7] Fetching full vacancy descriptions...")
     asyncio.run(fetch_job_details(refresh=refresh_details))
-    # 5. Display statistics
-    print("\n[5/5] Database statistics...")
+
+    # 5. Import manual application data
+    print("\n[5/7] Importing application data from Excel...")
+    if WORKBOOK_PATH.exists():
+        import_application_data()
+    else:
+        print("No Excel workbook found. Initial import skipped.")
+
+    # 6. Export updated vacancies
+    print("\n[6/7] Exporting vacancies to Excel...")
+    export_vacancies()
+
+    # 7. Display statistics
+    print("\n[7/7] Database statistics...")
     show_stats()
 
     print("\n" + "=" * 60)
