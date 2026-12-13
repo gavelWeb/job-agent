@@ -215,6 +215,7 @@ def export_vacancies(
         workbook = load_workbook(workbook_path)
     else:
         workbook = Workbook()
+        workbook.remove(workbook.active)
 
     ws = _prepare_worksheet(workbook)
     header_map = _get_header_map(ws)
@@ -282,7 +283,7 @@ def export_vacancies(
             "Description": job["description"],
             "Requirements": job["requirements"],
             "Match category": None,
-            "Match explanation": None,
+            "Match explanation": job["match_notes"],
             "Vacancy URL": job["url"],
         }
 
