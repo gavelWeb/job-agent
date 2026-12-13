@@ -144,4 +144,85 @@ class TestListingImport(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    class TestApplicationTrackingMigration(unittest.TestCase):
+
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.db_path = Path(self.temp_dir.name) / "migration_test.db"
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def get_columns(self):
+        with connect(self.db_path) as conn:
+            return {
+                row["name"]
+                for row in conn.execute(
+                    "PRAGMA table_info(jobs)"
+                ).fetchall()
+            }
+
+    def test_new_database_has_application_columns(self):
+        init_db(self.db_path)
+
+        columns = self.get_columns()
+
+        self.assertTrue({
+            "date_applied",
+            "cv_path",
+            "application_status",
+            "application_notes",
+        }.issubset(columns))
+
+    def test_existing_database_is_migrated_without_data_loss(self):
+        # Simulate a database created before application tracking existed.
+        with connect(self.db_path) as conn:
+            conn.execute("""
+                CREATE TABLE jobs (
+                    id INTEGER PRIMARY KEY,
+                    source TEXT NOT NULL,
+                    external_id TEXT NOT NULL,
+                    processing_status TEXT,
+                    match_score REAL
+                )
+            """)
+            conn.execute("""
+                INSERT INTO jobs (
+                    id, source, external_id, processing_status, match_score
+                )
+                VALUES (1, 'jobs.lu', '12345', 'processed', 85)
+            """)
+
+        init_db(self.db_path)
+
+        with connect(self.db_path) as conn:
+            job = conn.execute(
+                "SELECT * FROM jobs WHERE id = 1"
+            ).fetchone()
+
+        self.assertEqual(job["external_id"], "12345")
+        self.assertEqual(job["processing_status"], "processed")
+        self.assertEqual(job["match_score"], 85)
+
+        for column in (
+            "date_applied",
+            "cv_path",
+            "application_status",
+            "application_notes",
+        ):
+            self.assertIn(column, job.keys())
+            self.assertIsNone(job[column])
+
+    def test_migration_is_idempotent(self):
+        init_db(self.db_path)
+        init_db(self.db_path)
+
+        columns = self.get_columns()
+
+        self.assertTrue({
+            "date_applied",
+            "cv_path",
+            "application_status",
+            "application_notes",
+        }.issubset(columns))
     unittest.main()
