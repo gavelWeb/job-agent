@@ -222,6 +222,7 @@ def export_vacancies(
     header_map = _get_header_map(ws)
 
     existing_rows = {}
+    empty_rows = []
 
     for row_number in range(2, ws.max_row + 1):
         job_id = ws.cell(
@@ -229,7 +230,8 @@ def export_vacancies(
             column=header_map["Job ID"],
         ).value
 
-        if job_id is None:
+        if job_id is None or str(job_id).strip() == "":
+            empty_rows.append(row_number)
             continue
 
         key = str(job_id)
@@ -251,7 +253,11 @@ def export_vacancies(
             row_number = existing_rows[key]
             updated += 1
         else:
-            row_number = ws.max_row + 1
+            if empty_rows:
+                row_number = empty_rows.pop(0)
+            else:
+                row_number = ws.max_row + 1
+
             added += 1
 
             # Populate application fields from SQLite
