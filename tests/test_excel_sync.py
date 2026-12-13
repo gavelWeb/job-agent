@@ -27,7 +27,56 @@ class TestExcelExport(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 #---------------------------------------------------
+#----------New
+    def test_unchanged_application_data_is_detected(self):
+        export_vacancies(self.db, self.workbook)
 
+        result = import_application_data(self.db, self.workbook)
+
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["updated"], 0)
+        self.assertEqual(result["unchanged"], 1)
+
+    def test_fully_blank_application_row_is_skipped(self):
+        export_vacancies(self.db, self.workbook)
+
+        workbook, ws, headers = self.read_workbook()
+        try:
+            # A row with other vacancy information but no Job ID
+            # or application data should be ignored.
+            ws.cell(3, headers["Position"]).value = "Unused row"
+            workbook.save(self.workbook)
+        finally:
+            workbook.close()
+
+        result = import_application_data(self.db, self.workbook)
+
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["skipped"], 1)
+        self.assertEqual(result["updated"], 0)
+
+    def test_missing_excel_row_does_not_delete_database_job(self):
+        export_vacancies(self.db, self.workbook)
+
+        workbook, ws, headers = self.read_workbook()
+        try:
+            ws.delete_rows(2)
+            workbook.save(self.workbook)
+        finally:
+            workbook.close()
+
+        result = import_application_data(self.db, self.workbook)
+
+        self.assertEqual(result["total"], 0)
+
+        with connect(self.db) as conn:
+            job = conn.execute(
+                "SELECT id, title FROM jobs WHERE id = 1"
+            ).fetchone()
+
+        self.assertIsNotNone(job)
+        self.assertEqual(job["title"], "Linux Administrator")
+#-----new end
     def set_application_fields(self, values):
         workbook, ws, headers = self.read_workbook()
         try:
