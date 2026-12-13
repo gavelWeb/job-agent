@@ -28,7 +28,7 @@ def connect(db_path=DB_PATH):
         conn.close()
 
 def init_db(db_path=DB_PATH):
-    
+
     with connect(db_path) as conn:
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS jobs (
@@ -66,6 +66,24 @@ def init_db(db_path=DB_PATH):
         CREATE INDEX IF NOT EXISTS idx_jobs_score
             ON jobs(match_score);
         """)
+        # Add application tracking fields to existing databases.
+        existing_columns = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(jobs)").fetchall()
+        }
+
+        application_columns = {
+            "date_applied": "TEXT",
+            "cv_path": "TEXT",
+            "application_status": "TEXT",
+            "application_notes": "TEXT",
+        }
+
+        for column, column_type in application_columns.items():
+            if column not in existing_columns:
+                conn.execute(
+                    f"ALTER TABLE jobs ADD COLUMN {column} {column_type}"
+                )
     print(f"Database initialized: {Path(db_path)}")
 
 
