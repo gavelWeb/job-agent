@@ -48,9 +48,9 @@ class TestMainWorkflow(unittest.TestCase):
         mock_export.assert_called_once_with()
         mock_stats.assert_called_once_with()
 
-        self.assertLess(
-            mock_import_application.call_args_list[0],
-            mock_export.call_args_list[0],
+        self.assertEqual(
+            execution_order,
+            ["import", "export"],
         )
 
     @patch("app.main.show_stats")
@@ -74,6 +74,15 @@ class TestMainWorkflow(unittest.TestCase):
     ):
         mock_scrape.return_value = []
         mock_workbook.exists.return_value = False
+
+        execution_order = []
+
+        mock_import_application.side_effect = (
+            lambda: execution_order.append("import")
+        )
+        mock_export.side_effect = (
+            lambda: execution_order.append("export")
+        )
 
         job_main.main()
 
