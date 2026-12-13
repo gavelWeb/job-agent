@@ -5,7 +5,12 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 from app.database import init_db, connect
-from app.excel_sync import export_vacancies, ALL_COLUMNS, SHEET_NAME
+from app.excel_sync import (
+    export_vacancies,
+    import_application_data,
+    ALL_COLUMNS,
+    SHEET_NAME,
+)
 
 
 class TestExcelExport(unittest.TestCase):
@@ -21,7 +26,128 @@ class TestExcelExport(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+#---------------------------------------------------
 
+    def set_application_fields(self, values):
+        workbook, ws, headers = self.read_workbook()
+        try:
+            for column, value in values.items():
+                ws.cell(2, headers[column]).value = value
+            workbook.save(self.workbook)
+        finally:
+            workbook.close()
+
+    def get_database_job(self):
+        with connect(self.db) as conn:
+            return dict(conn.execute(
+                "SELECT * FROM jobs WHERE id = 1"
+            ).fetchone())
+
+    def test_import_application_fields(self):
+        export_vacancies(self.db, self.workbook)
+
+        self.set_application_fields({
+            "Date applied": "2026-12-13",
+            "CV path": "/home/user/cv.pdf",
+            "Application status": "Applied",
+            "Notes": "Follow up next week",
+        })
+
+        result = import_application_data(self.db, self.workbook)
+        job = self.get_database_job()
+
+        self.assertEqual(result["updated"], 1)
+        self.assertEqual(job["date_applied"], "2026-12-13")
+        self.assertEqual(job["cv_path"], "/home/user/cv.pdf")
+        self.assertEqual(job["application_status"], "Applied")
+        self.assertEqual(job["application_notes"], "Follow up next week")
+
+    def test_import_does_not_change_system_fields(self):
+        export_vacancies(self.db, self.workbook)
+        before = self.get_database_job()
+
+        self.set_application_fields({
+            "Date applied": "2026-12-13",
+            "Notes": "Test",
+        })
+
+        import_application_data(self.db, self.workbook)
+        after = self.get_database_job()
+
+        for field in ("title", "company", "location", "description", "url"):
+            self.assertEqual(after[field], before[field])
+
+    def test_blank_application_fields_clear_database(self):
+        export_vacancies(self.db, self.workbook)
+
+        with connect(self.db) as conn:
+            conn.execute("""
+                UPDATE jobs
+                SET date_applied = ?, cv_path = ?,
+                    application_status = ?, application_notes = ?
+                WHERE id = 1
+            """, ("2026-12-13", "/home/user/cv.pdf", "Applied", "Old note"))
+
+        self.set_application_fields({
+            "Date applied": None,
+            "CV path": None,
+            "Application status": None,
+            "Notes": None,
+        })
+
+        import_application_data(self.db, self.workbook)
+        job = self.get_database_job()
+
+        for field in (
+            "date_applied", "cv_path",
+            "application_status", "application_notes",
+        ):
+            self.assertIsNone(job[field])
+
+    def test_unknown_job_id_rejects_entire_import(self):
+        export_vacancies(self.db, self.workbook)
+
+        workbook, ws, headers = self.read_workbook()
+        try:
+            ws.cell(2, headers["Notes"]).value = "Valid update"
+            ws.cell(3, headers["Job ID"]).value = 99999
+            ws.cell(3, headers["Notes"]).value = "Unknown job"
+            workbook.save(self.workbook)
+        finally:
+            workbook.close()
+
+        with self.assertRaisesRegex(ValueError, "Unknown Job IDs"):
+            import_application_data(self.db, self.workbook)
+
+        job = self.get_database_job()
+        self.assertIsNone(job["application_notes"])
+
+    def test_duplicate_job_ids_reject_import(self):
+        export_vacancies(self.db, self.workbook)
+
+        workbook, ws, headers = self.read_workbook()
+        try:
+            ws.cell(3, headers["Job ID"]).value = 1
+            workbook.save(self.workbook)
+        finally:
+            workbook.close()
+
+        with self.assertRaisesRegex(ValueError, "Duplicate Job ID"):
+            import_application_data(self.db, self.workbook)
+
+    def test_application_data_without_job_id_is_rejected(self):
+        export_vacancies(self.db, self.workbook)
+
+        workbook, ws, headers = self.read_workbook()
+        try:
+            ws.cell(3, headers["Notes"]).value = "No job ID"
+            workbook.save(self.workbook)
+        finally:
+            workbook.close()
+
+        with self.assertRaisesRegex(ValueError, "without Job ID"):
+            import_application_data(self.db, self.workbook)
+#------------------------------------------------
     def add_job(self, external_id, title):
         with connect(self.db) as conn:
             conn.execute("""
