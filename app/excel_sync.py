@@ -202,6 +202,7 @@ def export_vacancies(
                 payment,
                 description,
                 requirements,
+                match_notes,
                 date_applied,
                 cv_path,
                 application_status,
