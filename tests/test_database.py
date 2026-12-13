@@ -142,9 +142,7 @@ class TestListingImport(unittest.TestCase):
         self.assertEqual(len(facts), 1)
         self.assertEqual(facts[0]["value"], "Docker")
 
-
-if __name__ == "__main__":
-    class TestApplicationTrackingMigration(unittest.TestCase):
+class TestApplicationTrackingMigration(unittest.TestCase):
 
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
@@ -225,4 +223,7 @@ if __name__ == "__main__":
             "application_status",
             "application_notes",
         }.issubset(columns))
+
+if __name__ == "__main__":
+
     unittest.main()
