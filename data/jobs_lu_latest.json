@@ -7,7 +7,7 @@
     "location": "Luxembourg",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292734",
@@ -17,7 +17,7 @@
     "location": "Luxembourg",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292698",
@@ -27,7 +27,7 @@
     "location": "Esch-sur-Alzette",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291456",
@@ -37,7 +37,7 @@
     "location": "Luxembourg",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290703",
@@ -47,7 +47,27 @@
     "location": "Bissen (Luxembourg)",
     "listing_status": "Sponsored",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
+  },
+  {
+    "id": "291081",
+    "title": "IT Operations & Service Manager (m/w/d)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291081",
+    "company": "Investify S.A.",
+    "location": "Wasserbillig / Echternach",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
+  },
+  {
+    "id": "292555",
+    "title": "Développeur informatique & Support IT (m/f)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292555",
+    "company": "ConfiaRH Sàrl",
+    "location": "Luxembourg-Ville",
+    "listing_status": "Today",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292554",
@@ -57,7 +77,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292752",
@@ -67,7 +87,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292090",
@@ -77,7 +97,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292086",
@@ -87,7 +107,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291245",
@@ -97,7 +117,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291905",
@@ -107,7 +127,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292331",
@@ -117,7 +137,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292539",
@@ -127,7 +147,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291536",
@@ -137,7 +157,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292745",
@@ -147,7 +167,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292924",
@@ -157,7 +177,7 @@
     "location": "Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292320",
@@ -167,7 +187,7 @@
     "location": "Windhof, Luxembourg",
     "listing_status": "Today",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292532",
@@ -177,7 +197,7 @@
     "location": "Bettembourg",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292528",
@@ -187,7 +207,7 @@
     "location": "Esch-sur-Alzette",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290910",
@@ -197,7 +217,7 @@
     "location": "Hesperange",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "289449",
@@ -207,7 +227,7 @@
     "location": "Luxembourg",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292706",
@@ -217,7 +237,7 @@
     "location": "Esch-sur-Alzette",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292294",
@@ -227,7 +247,7 @@
     "location": "Luxembourg",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291667",
@@ -237,7 +257,7 @@
     "location": "Luxembourg",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "289789",
@@ -247,7 +267,7 @@
     "location": "Luxembourg",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292908",
@@ -257,7 +277,7 @@
     "location": "Luxembourg",
     "listing_status": "1 Day Ago",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292270",
@@ -267,7 +287,7 @@
     "location": "Leudelange, Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292890",
@@ -277,7 +297,7 @@
     "location": "Niederanven",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290841",
@@ -287,7 +307,7 @@
     "location": "Windhof, Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290840",
@@ -297,7 +317,7 @@
     "location": "Windhof, Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291653",
@@ -307,7 +327,7 @@
     "location": "Kirchberg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290838",
@@ -317,7 +337,7 @@
     "location": "Bertrange, Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291509",
@@ -327,7 +347,7 @@
     "location": "Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292451",
@@ -337,7 +357,7 @@
     "location": "Mamer (LU)",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292450",
@@ -347,7 +367,7 @@
     "location": "Esch-Sur-Alzette",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291643",
@@ -357,7 +377,7 @@
     "location": "Munsbach, Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291455",
@@ -367,7 +387,7 @@
     "location": "Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291454",
@@ -377,17 +397,7 @@
     "location": "Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
-  },
-  {
-    "id": "290604",
-    "title": "Network & Security Engineer",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=290604",
-    "company": "Proximus Luxembourg",
-    "location": "Luxembourg",
-    "listing_status": "11 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290603",
@@ -397,7 +407,17 @@
     "location": "Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
+  },
+  {
+    "id": "291761",
+    "title": "Technicien de Maintenance multitechnique  (H/F/X)",
+    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291761",
+    "company": "Sofitex Esch - BTP",
+    "location": "Luxembourg",
+    "listing_status": "11 Dec",
+    "source": "jobs.lu",
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292423",
@@ -407,7 +427,7 @@
     "location": "Luxembourg",
     "listing_status": "11 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292421",
@@ -417,7 +437,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292419",
@@ -427,7 +447,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291434",
@@ -437,7 +457,7 @@
     "location": "Esch-sur-Alzette, Luxembourg, Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291432",
@@ -447,7 +467,7 @@
     "location": "Strassen, Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292208",
@@ -457,7 +477,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291421",
@@ -467,7 +487,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292659",
@@ -477,7 +497,7 @@
     "location": "Belvaux, Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291418",
@@ -487,7 +507,7 @@
     "location": "Strassen",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291413",
@@ -497,7 +517,7 @@
     "location": "Contern",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291601",
@@ -507,7 +527,7 @@
     "location": "Eschweiler",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290955",
@@ -517,7 +537,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291590",
@@ -527,7 +547,7 @@
     "location": "Echternach",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291402",
@@ -537,7 +557,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291401",
@@ -547,7 +567,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292837",
@@ -557,7 +577,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "287215",
@@ -567,7 +587,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292388",
@@ -577,7 +597,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291581",
@@ -587,7 +607,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291587",
@@ -597,7 +617,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "282939",
@@ -607,7 +627,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292824",
@@ -617,7 +637,7 @@
     "location": "Luxembourg",
     "listing_status": "10 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291985",
@@ -627,7 +647,7 @@
     "location": "Senningerberg, Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290700",
@@ -637,7 +657,7 @@
     "location": "Bissen (Luxembourg)",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290701",
@@ -647,7 +667,7 @@
     "location": "Bissen (Luxembourg)",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291984",
@@ -657,7 +677,7 @@
     "location": "Leudelange",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "286536",
@@ -667,7 +687,7 @@
     "location": "Esch-sur-Alzette (LU)",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290524",
@@ -677,7 +697,7 @@
     "location": "Luxembourg, Hybrid",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292160",
@@ -687,7 +707,7 @@
     "location": "Martelange (LU)",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291569",
@@ -697,7 +717,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291377",
@@ -707,7 +727,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "290673",
@@ -717,7 +737,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292608",
@@ -727,7 +747,7 @@
     "location": "Mamer (LU)",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291968",
@@ -737,7 +757,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291126",
@@ -747,7 +767,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292147",
@@ -757,7 +777,7 @@
     "location": "Esch-sur-Alzette",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291124",
@@ -767,7 +787,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292146",
@@ -777,7 +797,7 @@
     "location": "Esch-sur-Alzette",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291307",
@@ -787,7 +807,7 @@
     "location": "Esch sur Alzette /Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291555",
@@ -797,7 +817,7 @@
     "location": "Weiswampach",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291116",
@@ -807,7 +827,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291733",
@@ -817,7 +837,7 @@
     "location": "Bissen",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291731",
@@ -827,7 +847,7 @@
     "location": "Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291292",
@@ -837,7 +857,7 @@
     "location": "Windhof, Luxembourg",
     "listing_status": "09 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292358",
@@ -847,7 +867,7 @@
     "location": "Luxembourg",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "289869",
@@ -857,7 +877,7 @@
     "location": "Hesperange",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292582",
@@ -867,7 +887,7 @@
     "location": "43, Boulevard Pierre Frieden, Luxembourg, Luxem...",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291728",
@@ -877,7 +897,7 @@
     "location": "Luxembourg",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291091",
@@ -887,7 +907,7 @@
     "location": "Luxembourg",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "291929",
@@ -897,7 +917,7 @@
     "location": "Leudelange (LU)",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292765",
@@ -907,7 +927,7 @@
     "location": "Luxembourg",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   },
   {
     "id": "292764",
@@ -917,26 +937,6 @@
     "location": "Luxembourg",
     "listing_status": "08 Dec",
     "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
-  },
-  {
-    "id": "291081",
-    "title": "IT Operations & Service Manager (m/w/d)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=291081",
-    "company": "Investify S.A.",
-    "location": "Wasserbillig / Echternach",
-    "listing_status": "08 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
-  },
-  {
-    "id": "292555",
-    "title": "Développeur informatique & Support IT (m/f)",
-    "url": "https://en.jobs.lu/ApplyForJob.aspx?Id=292555",
-    "company": "ConfiaRH Sàrl",
-    "location": "Luxembourg-Ville",
-    "listing_status": "08 Dec",
-    "source": "jobs.lu",
-    "scraped_at": "2026-12-13T10:00:57.763577+00:00"
+    "scraped_at": "2026-12-13T11:44:47.136623+00:00"
   }
 ]
