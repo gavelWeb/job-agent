@@ -156,6 +156,29 @@ class TestExcelExport(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate Job ID"):
             export_vacancies(self.db, self.workbook)
 
+    def test_blank_row_is_reused(self):
+        export_vacancies(self.db, self.workbook)
+
+        workbook = load_workbook(self.workbook)
+        ws = workbook[SHEET_NAME]
+
+        # Create an empty row after the existing vacancy.
+        ws.cell(3, 1).value = None
+        workbook.save(self.workbook)
+        workbook.close()
+
+        self.add_job("1002", "DevOps Engineer")
+        export_vacancies(self.db, self.workbook)
+
+        workbook, ws, headers = self.read_workbook()
+        try:
+            self.assertEqual(ws.max_row, 3)
+            self.assertEqual(
+                ws.cell(3, headers["Position"]).value,
+                "DevOps Engineer",
+            )
+        finally:
+            workbook.close()
 
 if __name__ == "__main__":
     unittest.main()
