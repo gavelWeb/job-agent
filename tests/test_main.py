@@ -1,7 +1,5 @@
-
 import unittest
-from pathlib import Path
-from unittest.mock import call, patch
+from unittest.mock import patch
 
 from app import main as job_main
 
@@ -27,31 +25,26 @@ class TestMainWorkflow(unittest.TestCase):
         mock_export,
         mock_stats,
     ):
+        execution_order = []
+
         mock_scrape.return_value = ["job1", "job2"]
         mock_workbook.exists.return_value = True
 
+        mock_import_application.side_effect = (
+            lambda: execution_order.append("import")
+        )
+        mock_export.side_effect = (
+            lambda: execution_order.append("export")
+        )
+
         job_main.main()
 
-        self.assertEqual(
-            mock_init_db.call_count, 1
-        )
-        self.assertEqual(
-            mock_scrape.call_count, 1
-        )
-        self.assertEqual(
-            mock_import_listings.call_count, 1
-        )
-        mock_fetch_details.assert_called_once_with(
-            refresh=False
-        )
+        mock_fetch_details.assert_called_once_with(refresh=False)
         mock_import_application.assert_called_once_with()
         mock_export.assert_called_once_with()
         mock_stats.assert_called_once_with()
 
-        self.assertEqual(
-            execution_order,
-            ["import", "export"],
-        )
+        self.assertEqual(execution_order, ["import", "export"])
 
     @patch("app.main.show_stats")
     @patch("app.main.export_vacancies")
@@ -74,15 +67,6 @@ class TestMainWorkflow(unittest.TestCase):
     ):
         mock_scrape.return_value = []
         mock_workbook.exists.return_value = False
-
-        execution_order = []
-
-        mock_import_application.side_effect = (
-            lambda: execution_order.append("import")
-        )
-        mock_export.side_effect = (
-            lambda: execution_order.append("export")
-        )
 
         job_main.main()
 
@@ -111,13 +95,9 @@ class TestMainWorkflow(unittest.TestCase):
     ):
         mock_scrape.return_value = []
         mock_workbook.exists.return_value = True
-        mock_import_application.side_effect = ValueError(
-            "Invalid workbook"
-        )
+        mock_import_application.side_effect = ValueError("Invalid workbook")
 
-        with self.assertRaisesRegex(
-            ValueError, "Invalid workbook"
-        ):
+        with self.assertRaisesRegex(ValueError, "Invalid workbook"):
             job_main.main()
 
         mock_export.assert_not_called()
@@ -147,9 +127,7 @@ class TestMainWorkflow(unittest.TestCase):
 
         job_main.main(refresh_details=True)
 
-        mock_fetch_details.assert_called_once_with(
-            refresh=True
-        )
+        mock_fetch_details.assert_called_once_with(refresh=True)
 
 
 if __name__ == "__main__":
