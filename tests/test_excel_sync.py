@@ -344,7 +344,12 @@ class TestExcelExport(unittest.TestCase):
 
         workbook = load_workbook(self.workbook)
         ws = workbook[SHEET_NAME]
-        ws.cell(3, 1).value = 1
+        headers = {
+            str(cell.value).strip(): cell.column
+            for cell in ws[1]
+            if cell.value is not None
+        }
+        ws.cell(3, headers["Job ID"]).value = 1
         workbook.save(self.workbook)
         workbook.close()
 
