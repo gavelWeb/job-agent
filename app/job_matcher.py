@@ -118,7 +118,7 @@ def _employment_score(facts, contract_type, working_hours, employment_profile):
         return 0.0
 
     minimum_months = employment_profile.get("minimum_duration_months")
-    duration = re.search(r"(\\d+)\\s*months?", text)
+    duration = re.search(r"(\d+)\s*months?", text)
     if minimum_months and duration and int(duration.group(1)) < int(minimum_months):
         return 0.0
 
