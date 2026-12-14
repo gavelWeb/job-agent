@@ -243,10 +243,30 @@ class TestExcelExport(unittest.TestCase):
                 ALL_COLUMNS,
             )
             self.assertEqual(ws.cell(2, headers["Job ID"]).value, 1)
+            self.assertIsNone(ws.cell(2, headers["Rank"]).value)
+            self.assertIsNone(ws.cell(2, headers["Match score"]).value)
             self.assertEqual(
                 ws.cell(2, headers["Position"]).value,
                 "Linux Administrator",
             )
+        finally:
+            workbook.close()
+
+    def test_rank_and_match_fields_are_exported(self):
+        with connect(self.db) as conn:
+            conn.execute("""
+                UPDATE jobs SET match_score = 87.5,
+                    match_category = 'Excellent',
+                    match_notes = 'Role fit 100%; Skills fit 80%'
+                WHERE id = 1
+            """)
+        export_vacancies(self.db, self.workbook)
+        workbook, ws, headers = self.read_workbook()
+        try:
+            self.assertEqual(ws.cell(2, headers["Rank"]).value, 1)
+            self.assertEqual(ws.cell(2, headers["Match score"]).value, 87.5)
+            self.assertEqual(ws.cell(2, headers["Match category"]).value, "Excellent")
+            self.assertIn("Skills fit", ws.cell(2, headers["Match explanation"]).value)
         finally:
             workbook.close()
 
@@ -324,7 +344,12 @@ class TestExcelExport(unittest.TestCase):
 
         workbook = load_workbook(self.workbook)
         ws = workbook[SHEET_NAME]
-        ws.cell(3, 1).value = 1
+        headers = {
+            str(cell.value).strip(): cell.column
+            for cell in ws[1]
+            if cell.value is not None
+        }
+        ws.cell(3, headers["Job ID"]).value = 1
         workbook.save(self.workbook)
         workbook.close()
 

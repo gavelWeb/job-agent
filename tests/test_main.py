@@ -37,8 +37,11 @@ class TestMainWorkflow(unittest.TestCase):
             lambda: execution_order.append("export")
         )
 
-        job_main.main()
-
+        with patch.object(job_main, "run_ai_analysis") as mock_analysis, \
+             patch.object(job_main, "run_matching") as mock_matching:
+            job_main.main()
+        mock_analysis.assert_called_once_with(limit=5)
+        mock_matching.assert_called_once_with()
         mock_fetch_details.assert_called_once_with(refresh=False)
         mock_import_application.assert_called_once_with()
         mock_export.assert_called_once_with()
@@ -68,8 +71,8 @@ class TestMainWorkflow(unittest.TestCase):
         mock_scrape.return_value = []
         mock_workbook.exists.return_value = False
 
-        job_main.main()
-
+        with patch.object(job_main, "run_ai_analysis"), patch.object(job_main, "run_matching"):
+            job_main.main()
         mock_import_application.assert_not_called()
         mock_export.assert_called_once_with()
         mock_stats.assert_called_once_with()
@@ -97,8 +100,9 @@ class TestMainWorkflow(unittest.TestCase):
         mock_workbook.exists.return_value = True
         mock_import_application.side_effect = ValueError("Invalid workbook")
 
-        with self.assertRaisesRegex(ValueError, "Invalid workbook"):
-            job_main.main()
+        with patch.object(job_main, "run_ai_analysis"), patch.object(job_main, "run_matching"):
+            with self.assertRaisesRegex(ValueError, "Invalid workbook"):
+                job_main.main()
 
         mock_export.assert_not_called()
         mock_stats.assert_not_called()
@@ -125,8 +129,8 @@ class TestMainWorkflow(unittest.TestCase):
         mock_scrape.return_value = []
         mock_workbook.exists.return_value = False
 
-        job_main.main(refresh_details=True)
-
+        with patch.object(job_main, "run_ai_analysis"), patch.object(job_main, "run_matching"):
+            job_main.main(refresh_details=True)
         mock_fetch_details.assert_called_once_with(refresh=True)
 
 

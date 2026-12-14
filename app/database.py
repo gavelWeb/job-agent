@@ -49,6 +49,7 @@ def init_db(db_path=DB_PATH):
             scraped_at TEXT,
             details_scraped_at TEXT,
             match_score REAL,
+            match_category TEXT,
             match_notes TEXT,
             processing_status TEXT DEFAULT 'new',
             raw_json TEXT,
@@ -73,6 +74,7 @@ def init_db(db_path=DB_PATH):
         }
 
         application_columns = {
+            "match_category": "TEXT",
             "date_applied": "TEXT",
             "cv_path": "TEXT",
             "application_status": "TEXT",
