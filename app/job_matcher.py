@@ -162,8 +162,16 @@ def match_job(job, facts, profile):
         components["experience"] = experience_score
 
     active_weight = sum(WEIGHTS[key] for key in components)
-    score = sum(components[key] * WEIGHTS[key] for key in components) / active_weight
-    details = [f"{key.title()} fit {value:.0f} points" for key, value in components.items()]
+    total_weight = sum(WEIGHTS.values())
+    score = sum(
+        components.get(key, 0.0) * weight
+        for key, weight in WEIGHTS.items()
+    ) / total_weight
+
+    details = [
+        f"{key.title()} {components.get(key, 0.0) * weight / 100:.1f}/{weight} points"
+        for key, weight in WEIGHTS.items()
+    ]
     if not skill_count:
         details.append("No extracted technical-skill facts")
     if not language_count:
