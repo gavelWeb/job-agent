@@ -87,6 +87,57 @@ class TestProfileMatching(unittest.TestCase):
         self.assertIsNotNone(row["match_category"])
         self.assertIn("Commute not verified", row["match_notes"])
 
+    def test_missing_dimensions_receive_zero_weighted_points(self):
+        job = {
+            "title": "Information Security Trainee",
+            "contract_type": "Permanent",
+            "working_hours": "Full time",
+        }
+        facts = [
+            {"category": "language", "value": "English C1", "importance": "must_have"},
+            {"category": "contract", "value": "Permanent full-time", "importance": "unspecified"},
+        ]
+        profile = {
+            "target_roles": ["cybersecurity"],
+            "skills": ["Linux", "Docker"],
+            "languages": {"English": "C1"},
+            "employment": {"types": ["full_time"]},
+            "experience_years": 8,
+        }
+
+        score, category, notes = match_job(job, facts, profile)
+
+        self.assertEqual(score, 45.0)
+        self.assertEqual(category, "Limited data")
+        self.assertIn("Role 30.0/30 points", notes)
+        self.assertIn("Skills 0.0/50 points", notes)
+        self.assertIn("Evidence coverage 45 of 100", notes)
+
+    def test_full_evidence_can_score_100_points(self):
+        job = {
+            "title": "DevOps Engineer",
+            "contract_type": "Permanent",
+            "working_hours": "Full time",
+        }
+        facts = [
+            {"category": "technical_skill", "value": "Linux", "importance": "must_have"},
+            {"category": "language", "value": "English C1", "importance": "must_have"},
+            {"category": "contract", "value": "Permanent full-time", "importance": "unspecified"},
+            {"category": "experience", "value": "5 years experience", "importance": "must_have"},
+        ]
+        profile = {
+            "target_roles": ["DevOps Engineer"],
+            "skills": ["Linux"],
+            "languages": {"English": "C1"},
+            "employment": {"types": ["full_time"]},
+            "experience_years": 8,
+        }
+
+        score, category, notes = match_job(job, facts, profile)
+
+        self.assertEqual(score, 100.0)
+        self.assertEqual(category, "Excellent")
+        self.assertIn("Evidence coverage 100 of 100", notes)
 
 if __name__ == "__main__":
     unittest.main()
