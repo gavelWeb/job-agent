@@ -96,6 +96,7 @@ class TestListingImport(unittest.TestCase):
                     description = 'Full vacancy description',
                     requirements = 'Linux, Docker',
                     match_score = 85,
+                    match_category = 'Excellent',
                     match_notes = 'Strong technical match',
                     processing_status = 'processed'
                 WHERE id = ?
@@ -137,6 +138,7 @@ class TestListingImport(unittest.TestCase):
         self.assertEqual(job["description"], "Full vacancy description")
         self.assertEqual(job["requirements"], "Linux, Docker")
         self.assertEqual(job["match_score"], 85)
+        self.assertEqual(job["match_category"], "Excellent")
         self.assertEqual(job["match_notes"], "Strong technical match")
         self.assertEqual(job["processing_status"], "processed")
         self.assertEqual(len(facts), 1)
@@ -166,6 +168,7 @@ class TestApplicationTrackingMigration(unittest.TestCase):
         columns = self.get_columns()
 
         self.assertTrue({
+            "match_category",
             "date_applied",
             "cv_path",
             "application_status",
@@ -203,6 +206,7 @@ class TestApplicationTrackingMigration(unittest.TestCase):
         self.assertEqual(job["match_score"], 85)
 
         for column in (
+            "match_category",
             "date_applied",
             "cv_path",
             "application_status",
