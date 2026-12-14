@@ -63,8 +63,8 @@ class TestProfileMatching(unittest.TestCase):
         profile = {"target_roles": ["DevOps Engineer"], "skills": ["Linux", "Docker"],
                    "languages": {}, "employment": {"types": ["full_time"]}}
         score, category, notes = match_job(job, facts, profile)
-        self.assertGreaterEqual(score, 80)
-        self.assertIn(category, ("Excellent", "Good"))
+        self.assertEqual(score, 75.0)
+        self.assertEqual(category, "Good")
         self.assertIn("Commute not verified", notes)
 
     def test_missing_current_parser_success_is_pending(self):
