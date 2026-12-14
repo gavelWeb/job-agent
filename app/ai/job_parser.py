@@ -79,6 +79,39 @@ def format_duration(seconds):
 
     return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
+def statistics_monitor(stats, total, started_at, stop_event):
+    """Periodically report parser progress and estimated completion."""
+
+    while not stop_event.wait(STATS_INTERVAL):
+        elapsed = time.monotonic() - started_at
+
+        processed = stats["processed"]
+        successful = stats["successful"]
+        failed = stats["failed"]
+        facts = stats["facts"]
+
+        speed = (
+            processed / (elapsed / 60)
+            if elapsed > 0 else 0
+        )
+
+        remaining = total - processed
+        eta_seconds = (
+            remaining / (speed / 60)
+            if speed > 0 else 0
+        )
+
+        logging.info(
+            "PROGRESS: %d/%d | Success: %d | Failed: %d | "
+            "Facts: %d | Speed: %.2f jobs/min | ETA: %s",
+            processed,
+            total,
+            successful,
+            failed,
+            facts,
+            speed,
+            format_duration(eta_seconds),
+        )
 
 SYSTEM_PROMPT = """
 You are a precise recruitment data extraction system.
