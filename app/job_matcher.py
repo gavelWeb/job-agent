@@ -111,7 +111,18 @@ def _employment_score(facts, contract_type, working_hours, employment_profile):
         signals.append("part_time")
     if not signals:
         return None
-    return 100.0 if any(_normalise(signal) in allowed for signal in signals) else 0.0
+
+    # A part-time signal must not pass merely because the same vacancy
+    # also mentions a permanent or fixed-term contract.
+    if not all(_normalise(signal) in allowed for signal in signals):
+        return 0.0
+
+    minimum_months = employment_profile.get("minimum_duration_months")
+    duration = re.search(r"(\\d+)\\s*months?", text)
+    if minimum_months and duration and int(duration.group(1)) < int(minimum_months):
+        return 0.0
+
+    return 100.0
 
 
 def _experience_score(facts, profile):
