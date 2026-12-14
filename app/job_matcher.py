@@ -42,7 +42,7 @@ def _weighted_ratio(items):
     if not items:
         return None
     total = sum(weight for _, weight in items)
-    return 100.0 * sum(score * weight for score, weight in items) / total
+    return sum(score * weight for score, weight in items) / total
 
 
 def _role_score(title, target_roles):
