@@ -37,19 +37,19 @@ def main(refresh_details=False, analysis_limit=5):
     print("=" * 60)
 
     # 1. Initialize database
-    print("\n[1/7] Initializing database...")
+    print("\n[1/9] Initializing database...")
     init_db()
 
     # 2. Collect vacancies
-    print("\n[2/7] Collecting Jobs.lu vacancies...")
+    print("\n[2/9] Collecting Jobs.lu vacancies...")
     jobs = asyncio.run(scrape_jobs())
 
     # 3. Import listings into SQLite
-    print("\n[3/7] Importing vacancies into database...")
+    print("\n[3/9] Importing vacancies into database...")
     import_listings()
 
     # 4. Fetch full vacancy descriptions
-    print("\n[4/7] Fetching full vacancy descriptions...")
+    print("\n[4/9] Fetching full vacancy descriptions...")
     asyncio.run(fetch_job_details(refresh=refresh_details))
 
     # 5. Process a bounded batch of new vacancies
@@ -61,18 +61,18 @@ def main(refresh_details=False, analysis_limit=5):
     run_matching()
 
     # 7. Import manual application data
-    print("\n[5/7] Importing application data from Excel...")
+    print("\n[7/9] Importing application data from Excel...")
     if WORKBOOK_PATH.exists():
         import_application_data()
     else:
         print("No Excel workbook found. Initial import skipped.")
 
     # 8. Export ranked vacancies
-    print("\n[6/7] Exporting vacancies to Excel...")
+    print("\n[8/9] Exporting ranked vacancies to Excel...")
     export_vacancies()
 
     # 9. Display statistics
-    print("\n[7/7] Database statistics...")
+    print("\n[9/9] Database statistics...")
     show_stats()
 
     print("\n" + "=" * 60)
