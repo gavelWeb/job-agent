@@ -8,6 +8,8 @@ profile:
       - direct_bus
     max_transfers: 0
 
+  experience_years: 8
+
   employment:
     types:
       - full_time

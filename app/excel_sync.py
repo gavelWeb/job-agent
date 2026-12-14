@@ -12,6 +12,8 @@ WORKBOOK_PATH = DATA_DIR / "job_applications.xlsx"
 SHEET_NAME = "Vacancies"
 
 SYSTEM_COLUMNS = [
+    "Rank",
+    "Match score",
     "Job ID",
     "External Job ID",
     "Date added",
@@ -52,7 +54,9 @@ COLUMN_WIDTHS = {
     "Description": 65,
     "Requirements": 40,
     "Match category": 20,
-    "Match explanation": 40,
+    "Match explanation": 55,
+    "Rank": 9,
+    "Match score": 13,
     "Vacancy URL": 45,
     "Date applied": 16,
     "CV path": 40,
@@ -103,16 +107,12 @@ def _prepare_worksheet(workbook):
 
             header_map[name] = column
 
-        missing = [
-            name for name in ALL_COLUMNS
-            if name not in header_map
-        ]
-
-        if missing:
-            raise ValueError(
-                "Workbook is missing required columns: "
-                + ", ".join(missing)
-            )
+        # Add new columns to older workbooks without disturbing manual fields.
+        missing = [name for name in ALL_COLUMNS if name not in header_map]
+        for name in missing:
+            column = ws.max_column + 1
+            _write_cell(ws.cell(row=1, column=column), name)
+            header_map[name] = column
 
     return ws
 
@@ -203,6 +203,8 @@ def export_vacancies(
                 payment,
                 description,
                 requirements,
+                match_score,
+                match_category,
                 match_notes,
                 date_applied,
                 cv_path,
@@ -221,6 +223,16 @@ def export_vacancies(
 
     ws = _prepare_worksheet(workbook)
     header_map = _get_header_map(ws)
+
+    ranked_ids = [
+        str(job["id"])
+        for job in sorted(
+            jobs,
+            key=lambda item: (item["match_score"] is None, -(item["match_score"] or 0), item["id"]),
+        )
+        if job["match_score"] is not None
+    ]
+    rank_map = {job_id: rank for rank, job_id in enumerate(ranked_ids, start=1)}
 
     existing_rows = {}
     empty_rows = []
@@ -278,6 +290,8 @@ def export_vacancies(
                 )
 
         system_values = {
+            "Rank": rank_map.get(key),
+            "Match score": job["match_score"],
             "Job ID": job["id"],
             "External Job ID": job["external_id"],
             "Date added": job["created_at"],
@@ -290,7 +304,7 @@ def export_vacancies(
             "Salary": job["payment"],
             "Description": job["description"],
             "Requirements": job["requirements"],
-            "Match category": None,
+            "Match category": job["match_category"],
             "Match explanation": job["match_notes"],
             "Vacancy URL": job["url"],
         }
