@@ -163,12 +163,12 @@ def match_job(job, facts, profile):
 
     active_weight = sum(WEIGHTS[key] for key in components)
     score = sum(components[key] * WEIGHTS[key] for key in components) / active_weight
-    details = [f"{key.title()} fit {value:.0f}%" for key, value in components.items()]
+    details = [f"{key.title()} fit {value:.0f} points" for key, value in components.items()]
     if not skill_count:
         details.append("No extracted technical-skill facts")
     if not language_count:
         details.append("No explicit language requirements extracted")
-    details.append(f"Evidence coverage {active_weight}% of scoring dimensions")
+    details.append(f"Evidence coverage {active_weight} of 100 scoring points")
     details.append("Commute not verified: confirm one direct train or bus from Mersch")
     category = "Limited data" if active_weight < 50 else (
         "Excellent" if score >= 80 else "Good" if score >= 65 else
