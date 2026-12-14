@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import threading
 import time
-from logging.handlers import RotatingFileHandler
 
 import argparse
 import logging
@@ -41,13 +40,19 @@ ALLOWED_IMPORTANCE = {
 
 
 LOG_DIR = PROJECT_ROOT / "logs"
-LOG_FILE = LOG_DIR / "job_parser.log"
+LOG_FILE = None
 
 STATS_INTERVAL = 600  # 10 minutes
 
 
 def configure_logging():
+    """Log to the terminal and to a separate file for this parser run."""
+    global LOG_FILE
+
     LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+    run_stamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S_%f")
+    LOG_FILE = LOG_DIR / f"job_parser_{run_stamp}.log"
 
     formatter = logging.Formatter(
         "%(asctime)s %(levelname)s: %(message)s"
@@ -56,10 +61,8 @@ def configure_logging():
     console_handler = logging.StreamHandler()
     console_handler.setFormatter(formatter)
 
-    file_handler = RotatingFileHandler(
+    file_handler = logging.FileHandler(
         LOG_FILE,
-        maxBytes=5 * 1024 * 1024,
-        backupCount=5,
         encoding="utf-8",
     )
     file_handler.setFormatter(formatter)
@@ -69,6 +72,8 @@ def configure_logging():
         handlers=[console_handler, file_handler],
         force=True,
     )
+
+    return LOG_FILE
 
 
 def format_duration(seconds):
