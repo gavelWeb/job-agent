@@ -1,0 +1,41 @@
+name: Feature request
+description: Propose a capability or improvement for Job Agent.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first. A proposed implementation is helpful but not required.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+      description: What limitation or workflow problem should be addressed?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Explain the behaviour you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: scope
+    attributes:
+      label: Expected scope and impact
+      description: Mention affected components, data, workflows or compatibility.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues and the project roadmap.
+          required: true
+        - label: This request does not require sharing private candidate or application data.
+          required: true
