@@ -6,8 +6,23 @@ __pycache__/
 !.env.example
 *.log
 logs/*
+# Local runtime databases, SQLite sidecars and database backups
 data/*.db
+data/*.db-*
+data/**/*.db
+data/**/*.db-*
 data/*.sqlite*
+data/**/*.sqlite*
+data/*.bak
+data/**/*.bak
+data/backups/
+# Personal/generated spreadsheet exports
+data/*.xlsx
+data/**/*.xlsx
+data/*.xls
+data/**/*.xls
+data/*.xlsm
+data/**/*.xlsm
 .pytest_cache/
 .mypy_cache/
 .coverage
