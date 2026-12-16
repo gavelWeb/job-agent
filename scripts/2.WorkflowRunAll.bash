@@ -5,7 +5,7 @@ LOG="logs/full_analysis_$(date +%Y%m%d_%H%M%S).log"
 
 echo "Starting full AI analysis. Log: $LOG"
 
-python -m app.ai.job_parser --force --limit 200 2>&1 | tee "$LOG"
+python -m app.ai.job_parser --force --limit 500 2>&1 | tee "$LOG"
 PARSER_STATUS=${PIPESTATUS[0]}
 
 echo
