@@ -86,7 +86,7 @@ The existing Python application, Jobs.lu scraper, SQLite database and local AI p
 | 5 | Validate | Validate extracted facts against supporting evidence |
 | 6 | Profile | Load candidate requirements from `config/job_profile.yaml` |
 | 7 | Match | Compare vacancy requirements with the candidate profile |
-| 8 | Filter | Classify vacancies as High, Review or Low relevance |
+| 8 | Filter | Classify vacancies using the matching engine's relevance categories |
 | 9 | Select | Review and select vacancies in Excel |
 | 10 | Apply | Manually record application date and CV file path |
 | 11 | Track | Maintain application status and notes in Excel |
@@ -120,7 +120,7 @@ The initial workbook is expected to contain:
 | Location | Job location |
 | Description | Job description or reference |
 | Requirements | Extracted requirements |
-| Match category | High / Review / Low |
+| Match category | Excellent / Good / Partial / Low / Limited data |
 | Match explanation | Reasons for the classification |
 | Vacancy URL | Original vacancy link |
 | Date applied | Manually recorded application date |
@@ -528,11 +528,11 @@ Development is prioritised around delivering Version 1.0 before expanding into V
 - [ ] Verify and complete vacancy pagination and updates.
 - [ ] Finalise stable vacancy identity and duplicate handling.
 - [ ] Ensure full descriptions are stored and updated.
-- [ ] Implement basic profile matching.
-- [ ] Implement High / Review / Low classification.
-- [ ] Implement Excel export.
-- [ ] Implement safe Excel import and synchronisation.
-- [ ] Verify repeated search cycles preserve manual application data.
+- [x] Implement profile-based vacancy matching.
+- [x] Implement relevance scoring and explainable match categories.
+- [x] Implement Excel export.
+- [x] Implement Excel import and synchronization of application fields.
+- [ ] Continue validating repeated search cycles and edge cases.
 
 ### Version 2.0 — Full recruitment workflow
 
@@ -580,6 +580,16 @@ Candidate profiles, CVs, application records and local databases should remain u
 Vacancy collection should respect applicable legislation, website terms, rate limits and privacy requirements.
 
 ## Contributing
+
+Before opening an issue or pull request, read the project contribution documentation:
+
+- [Contributing guide](CONTRIBUTING.md) — development setup, contribution workflow and project expectations.
+- [Issue guidelines](docs/ISSUE_GUIDELINES.md) — how to report bugs, request features and provide useful evidence.
+- [Pull request guidelines](docs/PULL_REQUEST_GUIDELINES.md) — branch, implementation, testing and submission requirements.
+- [Review and merge instructions](docs/REVIEW_AND_MERGE.md) — review criteria, approval and merge procedure.
+- [Issue templates](.github/ISSUE_TEMPLATE/) — structured bug reports, feature requests and tasks.
+- [Pull request template](.github/pull_request_template.md) — the checklist used when opening a PR.
+
 
 **Job Agent is open to developers, students, IT professionals and anyone interested in learning through practical development.**
 

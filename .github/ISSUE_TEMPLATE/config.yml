@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution and development guide
+    url: https://github.com/gavelWeb/job-agent/blob/main/CONTRIBUTING.md
+    about: Read the contribution workflow before proposing changes.
+  - name: Documentation
+    url: https://github.com/gavelWeb/job-agent#readme
+    about: Check the README for project scope, setup and architecture.

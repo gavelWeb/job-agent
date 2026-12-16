@@ -11,3 +11,13 @@ data/*.sqlite*
 .pytest_cache/
 .mypy_cache/
 .coverage
+
+# Generated runtime data and private application exports
+data/**/*.db
+data/**/*.db-*
+data/**/*.sqlite
+data/**/*.sqlite-*
+data/**/*.xlsx
+data/backups/
+data/exports/
+logs/
