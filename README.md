@@ -579,6 +579,38 @@ Candidate profiles, CVs, application records and local databases should remain u
 
 Vacancy collection should respect applicable legislation, website terms, rate limits and privacy requirements.
 
+
+### ADEM JobBoard integration
+
+Job Agent can collect public vacancies from the [ADEM JobBoard](https://adem.public.lu/fr/jobboard.html) in addition to Jobs.lu.
+
+The ADEM scraper:
+- Uses the public, unauthenticated candidate-facing JobBoard.
+- Stores ADEM vacancy references as stable external IDs under the `adem` source.
+- Exports listings to `data/adem_latest.json` and imports them into the same SQLite database.
+- Fails safely when ADEM reports that offers are temporarily unavailable or when the page structure changes; it does not overwrite the last successful export with an empty result.
+- Does not submit applications or attempt to access restricted services.
+
+Run the normal workflow (both sources):
+
+```bash
+python -m app.main
+```
+
+Run only the existing Jobs.lu workflow:
+
+```bash
+python -m app.main --skip-adem
+```
+
+Test the ADEM normalization and outage handling:
+
+```bash
+python -m unittest tests.test_adem_scraper -v
+```
+
+ADEM may temporarily disable public vacancy display. A failed ADEM collection stops the normal workflow rather than silently presenting an incomplete multi-source update; use `--skip-adem` to process Jobs.lu independently.
+
 ## Contributing
 
 Before opening an issue or pull request, read the project contribution documentation:
