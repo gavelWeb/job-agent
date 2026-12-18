@@ -606,7 +606,7 @@ python -m app.main --skip-adem
 Test the ADEM normalization and outage handling:
 
 ```bash
-python -m unittest tests.test_adem_scraper -v
+python -m unittest discover -s tests -p 'test_adem_scraper.py' -v
 ```
 
 ADEM may temporarily disable public vacancy display. A failed ADEM collection stops the normal workflow rather than silently presenting an incomplete multi-source update; use `--skip-adem` to process Jobs.lu independently.
