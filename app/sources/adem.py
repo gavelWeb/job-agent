@@ -188,7 +188,7 @@ async def scrape_jobs(max_pages=DEFAULT_MAX_PAGES, write_output=True):
                 next_url = result.get("nextUrl")
                 current_url = (
                     next_url
-                    if next_url and urlparse(next_url).netloc.endswith("adem.public.lu")
+                    if next_url and urlparse(next_url).hostname == "adem.public.lu"
                     else ""
                 )
                 if current_url and current_url not in visited:
