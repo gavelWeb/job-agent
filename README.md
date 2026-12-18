@@ -79,7 +79,7 @@ The existing Python application, Jobs.lu scraper, SQLite database and local AI p
 
 | # | Stage | First implementation |
 |---:|---|---|
-| 1 | Scrape | Collect vacancies using the existing Jobs.lu scraper |
+| 1 | Scrape | Collect vacancies using the existing Jobs.lu or Luxembourg ADEM scraper |
 | 2 | Update | Insert or update records using stable Job IDs |
 | 3 | Description | Retrieve and store full job descriptions |
 | 4 | Extract | Analyse descriptions using the existing local AI parser |
