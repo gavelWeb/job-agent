@@ -1,5 +1,9 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
+from app.database import connect, import_listings, init_db
 from app.sources.adem import is_unavailable, normalize_job
 
 
@@ -39,6 +43,34 @@ class TestAdemScraper(unittest.TestCase):
             "Job offers cannot be displayed at the moment. Please try again later."
         ))
         self.assertFalse(is_unavailable("2618 offres d'emploi"))
+
+    def test_adem_import_uses_source_scoped_stable_identity(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            db_path = root / "jobs.db"
+            listings_path = root / "adem.json"
+            init_db(db_path)
+            listing = normalize_job({
+                "reference": "803681",
+                "title": "Linux Administrator",
+                "url": "https://adem.public.lu/fr/jobboard/offre/803681",
+            })
+            listings_path.write_text(
+                json.dumps([listing], ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            import_listings(listings_path, db_path)
+            import_listings(listings_path, db_path)
+
+            with connect(db_path) as conn:
+                rows = conn.execute(
+                    "SELECT source, external_id FROM jobs"
+                ).fetchall()
+
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["source"], "adem")
+            self.assertEqual(rows[0]["external_id"], "803681")
 
 
 if __name__ == "__main__":
