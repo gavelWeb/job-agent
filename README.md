@@ -587,6 +587,7 @@ Job Agent can collect public vacancies from the [ADEM JobBoard](https://adem.pub
 The ADEM scraper:
 - Uses the public, unauthenticated candidate-facing JobBoard.
 - Stores ADEM vacancy references as stable external IDs under the `adem` source.
+- Currently imports listing-card metadata; full ADEM detail-page description extraction is not included in this first integration.
 - Exports listings to `data/adem_latest.json` and imports them into the same SQLite database.
 - Fails safely when ADEM reports that offers are temporarily unavailable or when the page structure changes; it does not overwrite the last successful export with an empty result.
 - Does not submit applications or attempt to access restricted services.
