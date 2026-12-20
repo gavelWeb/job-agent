@@ -68,60 +68,44 @@ async def extract_page(page):
     return await page.evaluate(
         """() => {
             const clean = value => (value || '').replace(/\\s+/g, ' ').trim();
-            const links = [...document.querySelectorAll('a[href]')];
-            const cards = [];
-            const seen = new Set();
 
-            for (const link of links) {
-                const title = clean(link.innerText);
-                const href = link.href;
-                if (!title || title.length < 5 || !href ||
-                    !href.startsWith(location.origin) ||
-                    href === location.href || href.includes('#')) continue;
+            const cards = [...document.querySelectorAll(
+                'article.jobboard-result'
+            )].map(article => {
+                const link = article.querySelector(
+                    'h3.jobboard-result-title a.jobboard-result-link'
+                );
 
-                let node = link;
-                let card = null;
-                for (let depth = 0; depth < 7 && node; depth++, node = node.parentElement) {
-                    const text = clean(node.innerText);
-                    if (/(?:Réf(?:érence)?\\.?|Reference)\\s*[:#]?\\s*\\d{4,}/i.test(text)) {
-                        card = node;
-                        break;
-                    }
-                }
-                if (!card) continue;
+                if (!link) return null;
 
-                const text = clean(card.innerText);
-                const ref = text.match(/(?:Réf(?:érence)?\\.?|Reference)\\s*[:#]?\\s*(\\d{4,})/i)?.[1] || '';
-                const key = ref || href;
-                if (seen.has(key)) continue;
-                seen.add(key);
+                const referenceText = clean(
+                    article.querySelector('.jobboard-result-ref')?.innerText
+                );
+                const reference = referenceText.match(/\\d{4,}/)?.[0] || '';
 
-                const lines = (card.innerText || '').split(/\\n+/).map(clean).filter(Boolean);
-                const withoutTitle = lines.filter(line => line !== title);
-                const date = text.match(/\\b\\d{2}\\/\\d{2}\\/\\d{4}\\b/)?.[0] || '';
-                const companyLine = withoutTitle.find(line =>
-                    /(?:employeur|entreprise)\\s*[:：]/i.test(line));
-                const locationLine = withoutTitle.find(line =>
-                    /(?:commune|lieu|localité)\\s*[:：]/i.test(line));
-                const sectorLine = withoutTitle.find(line =>
-                    /(?:domaine|secteur)\\s*[:：]/i.test(line));
-
-                cards.push({
-                    title,
-                    url: href,
-                    reference: ref,
-                    company: companyLine ? companyLine.replace(/^[^:：]+[:：]\\s*/, '') : '',
-                    location: locationLine ? locationLine.replace(/^[^:：]+[:：]\\s*/, '') : '',
-                    sector: sectorLine ? sectorLine.replace(/^[^:：]+[:：]\\s*/, '') : '',
-                    publication_date: date
+                const metadata = {};
+                article.querySelectorAll('.jobboard-result-meta').forEach(item => {
+                    const label = clean(
+                        item.querySelector('dt')?.innerText
+                    ).toLowerCase();
+                    const value = clean(
+                        item.querySelector('dd')?.innerText
+                    );
+                    if (label) metadata[label] = value;
                 });
-            }
 
-            const next = [...document.querySelectorAll('a[href]')].find(a =>
-                /^(suivant|next|›|»)$/i.test(clean(a.innerText)) ||
-                a.rel === 'next'
-            );
-            return { cards, nextUrl: next?.href || '' };
+                return {
+                    title: clean(link.innerText),
+                    url: link.href,
+                    reference,
+                    location: metadata['commune'] || '',
+                    company: metadata['employeur'] || '',
+                    sector: metadata['domaine'] || '',
+                    publication_date: metadata['date de publication'] || ''
+                };
+            }).filter(Boolean);
+
+            return { cards, nextUrl: '' };
         }"""
     )
 
