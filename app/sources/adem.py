@@ -144,6 +144,12 @@ async def scrape_jobs(max_pages=DEFAULT_MAX_PAGES, write_output=True):
                     raise RuntimeError(f"ADEM JobBoard returned HTTP {status}")
 
                 await page.locator("body").wait_for(state="visible", timeout=15000)
+
+                # ADEM loads vacancy results asynchronously.
+                await page.locator("article.jobboard-result").first.wait_for(
+                    state="attached",
+                    timeout=30000,
+                )
                 page_text = await page.locator("body").inner_text()
                 if is_unavailable(page_text):
                     raise RuntimeError(
