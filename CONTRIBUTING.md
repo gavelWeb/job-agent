@@ -39,12 +39,12 @@ Install any additional browser or system dependencies required by the component 
 
 ## Branch and commit workflow
 
-1. Start from an up-to-date `main`.
+1. Start from an up-to-date `master`.
 2. Create a focused branch, for example `fix/parser-timeout`, `feature/export-validation` or `docs/contribution-guide`.
 3. Make one logical change per commit where practical.
 4. Use clear commit messages describing the change.
 5. Keep generated databases, workbooks, logs, caches, virtual environments, credentials and personal documents out of commits.
-6. Push the branch and open a pull request against `main`.
+6. Push the branch and open a pull request against `master`.
 
 Do not force-push shared branches. Do not commit directly to `main` for normal feature or maintenance work.
 
