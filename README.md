@@ -8,6 +8,8 @@
 ![AI](https://img.shields.io/badge/AI-Local%20LLM-8A2BE2)
 ![Linux](https://img.shields.io/badge/Platform-Debian%20Linux-A81D33?logo=debian&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Active%20Development-orange)
+![Project version](https://img.shields.io/badge/Project%20Version-1.0-blue)
+![Development branch](https://img.shields.io/badge/Development%20Branch-alpha-purple)
 
 **Job Agent** is an open-source Python project designed to automate job vacancy collection, analyse job descriptions with locally hosted language models, and help manage the job application process.
 
@@ -354,7 +356,7 @@ AI inference requires additional hardware resources depending on the selected mo
 Clone the repository:
 
 ```bash
-git clone https://github.com/gavelWeb/job-agent.git
+git clone --branch alpha https://github.com/gavelWeb/job-agent.git
 cd job-agent
 ```
 
