@@ -27,7 +27,7 @@ Follow the installation and configuration steps in the README. Use an isolated P
 Typical setup:
 
 ```bash
-git clone https://github.com/gavelWeb/job-agent.git
+git clone --branch alpha https://github.com/gavelWeb/job-agent.git
 cd job-agent
 python3 -m venv .venv
 source .venv/bin/activate
@@ -39,14 +39,14 @@ Install any additional browser or system dependencies required by the component 
 
 ## Branch and commit workflow
 
-1. Start from an up-to-date `master`.
+1. Start from an up-to-date `alpha`.
 2. Create a focused branch, for example `fix/parser-timeout`, `feature/export-validation` or `docs/contribution-guide`.
 3. Make one logical change per commit where practical.
 4. Use clear commit messages describing the change.
 5. Keep generated databases, workbooks, logs, caches, virtual environments, credentials and personal documents out of commits.
-6. Push the branch and open a pull request against `master`.
+6. Push the branch and open a pull request against `alpha`.
 
-Do not force-push shared branches. Do not commit directly to `main` for normal feature or maintenance work.
+Do not force-push shared branches. Do not commit directly to `alpha` for normal feature or maintenance work; use a focused topic branch and a pull request.
 
 ## Tests and quality checks
 
