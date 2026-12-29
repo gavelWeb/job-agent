@@ -1,13 +1,29 @@
+"""HTTP-only ADEM vacancy detail enrichment.
+
+Uses the public ADEM JobBoard configuration and offer endpoint.
+Does not use browser automation, authentication, or application submission.
+"""
+
 import argparse
-import asyncio
 import json
 import re
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import (
+    parse_qsl,
+    urlencode,
+    urljoin,
+    urlsplit,
+    urlunsplit,
+)
 
-from playwright.async_api import async_playwright
+import requests
+
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE_URL = "https://adem.public.lu"
@@ -19,11 +35,86 @@ OUTPUT_FILE = ROOT / "data" / "adem_enriched.json"
 
 DEFAULT_CONCURRENCY = 2
 DEFAULT_RETRIES = 3
-REQUEST_TIMEOUT_MS = 30000
+REQUEST_TIMEOUT_SECONDS = 30
+
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (X11; Linux x86_64) "
+        "AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "fr-FR,fr;q=0.9",
+    "Accept": "application/json, text/html;q=0.9, */*;q=0.8",
+    "Referer": JOBBOARD_URL,
+}
 
 
 def now():
     return datetime.now(timezone.utc).isoformat()
+
+
+def create_session():
+    """Create an independent requests session."""
+    session = requests.Session()
+    session.headers.update(HEADERS)
+    return session
+
+
+class ConfigParser(HTMLParser):
+    """Extract the ADEM JobBoard data-config attribute."""
+
+    def __init__(self):
+        super().__init__()
+        self.config = None
+
+    def handle_starttag(self, tag, attrs):
+        if self.config is not None:
+            return
+
+        for name, value in attrs:
+            if name.lower() == "data-config" and value:
+                try:
+                    self.config = json.loads(unescape(value))
+                except json.JSONDecodeError as exc:
+                    raise RuntimeError(
+                        "ADEM data-config is not valid JSON"
+                    ) from exc
+                return
+
+
+def discover_offer_endpoint(session=None):
+    """Discover the offer API endpoint from the public JobBoard HTML."""
+    own_session = session is None
+    session = session or create_session()
+
+    try:
+        response = session.get(
+            JOBBOARD_URL,
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        )
+        response.raise_for_status()
+
+        parser = ConfigParser()
+        parser.feed(response.text)
+
+        if not parser.config:
+            raise RuntimeError(
+                "Could not find ADEM [data-config] configuration"
+            )
+
+        endpoint = parser.config.get("offerEndpoint")
+
+        if not endpoint:
+            raise RuntimeError(
+                "ADEM configuration does not contain offerEndpoint"
+            )
+
+        return endpoint
+
+    finally:
+        if own_session:
+            session.close()
 
 
 def clean_text(value):
@@ -32,7 +123,12 @@ def clean_text(value):
         return ""
 
     value = re.sub(r"<br\s*/?>", "\n", value, flags=re.IGNORECASE)
-    value = re.sub(r"</(?:p|div|li|h[1-6])\s*>", "\n", value, flags=re.IGNORECASE)
+    value = re.sub(
+        r"</(?:p|div|li|h[1-6])\s*>",
+        "\n",
+        value,
+        flags=re.IGNORECASE,
+    )
     value = re.sub(r"<[^>]+>", " ", value)
     value = unescape(value)
 
@@ -41,10 +137,7 @@ def clean_text(value):
 
 
 def extract_description(value):
-    """
-    ADEM descriptions may be arrays of text blocks or nested objects.
-    Preserve readable text without assuming one fixed block structure.
-    """
+    """Extract readable text from nested ADEM description structures."""
     if isinstance(value, str):
         return clean_text(value)
 
@@ -67,6 +160,7 @@ def extract_description(value):
 
 def load_listings(path=INPUT_FILE):
     path = Path(path)
+
     if not path.exists():
         raise FileNotFoundError(f"ADEM listings file not found: {path}")
 
@@ -106,7 +200,7 @@ def load_cache(path=CACHE_FILE):
 
 
 def build_offer_url(endpoint, reference):
-    """Add the requested reference while preserving the endpoint's content ID."""
+    """Add the requested reference while preserving the endpoint content ID."""
     absolute_url = urljoin(BASE_URL, endpoint)
     parts = urlsplit(absolute_url)
 
@@ -120,35 +214,6 @@ def build_offer_url(endpoint, reference):
         urlencode(query),
         parts.fragment,
     ))
-
-
-async def discover_offer_endpoint(page):
-    await page.goto(
-        JOBBOARD_URL,
-        wait_until="domcontentloaded",
-        timeout=45000,
-    )
-
-    config_json = await page.locator("[data-config]").first.get_attribute(
-        "data-config"
-    )
-
-    if not config_json:
-        raise RuntimeError("Could not find ADEM [data-config] element")
-
-    try:
-        config = json.loads(config_json)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError("ADEM data-config is not valid JSON") from exc
-
-    endpoint = config.get("offerEndpoint")
-
-    if not endpoint:
-        raise RuntimeError(
-            "ADEM configuration does not contain offerEndpoint"
-        )
-
-    return endpoint
 
 
 def map_detail(listing, detail):
@@ -188,18 +253,15 @@ def map_detail(listing, detail):
     enriched = dict(listing)
     enriched.update({
         "title": detail.get("title") or listing.get("title"),
-        "company": (
-            detail.get("employer")
-            or listing.get("company")
-        ),
+        "company": detail.get("employer") or listing.get("company"),
         "location": detail.get("commune") or listing.get("location"),
         "contract_type": contract_type,
         "working_hours": working_hours,
         "description": description,
-        "requirements": json.dumps(
-            requirements_data,
-            ensure_ascii=False,
-        ) if requirements_data else "",
+        "requirements": (
+            json.dumps(requirements_data, ensure_ascii=False)
+            if requirements_data else ""
+        ),
         "detail_status": "complete" if description else "incomplete",
         "detail_fetched_at": now(),
         "adem_detail": detail,
@@ -208,81 +270,89 @@ def map_detail(listing, detail):
     return enriched
 
 
-async def fetch_one(
-    request,
+def append_cache_record(cache_path, record, cache_lock):
+    """Append one completed result to the JSONL cache immediately."""
+    cache_path = Path(cache_path)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with cache_lock:
+        with cache_path.open("a", encoding="utf-8") as file:
+            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+            file.flush()
+
+
+def fetch_one(
+    session,
     endpoint,
     reference,
-    semaphore,
     cache_lock,
     cache_path,
     retries=DEFAULT_RETRIES,
 ):
+    """Fetch one vacancy detail, retry failures, and persist its result."""
     url = build_offer_url(endpoint, reference)
 
-    async with semaphore:
-        for attempt in range(1, retries + 1):
-            try:
-                response = await request.get(
-                    url,
-                    timeout=REQUEST_TIMEOUT_MS,
+    for attempt in range(1, retries + 1):
+        try:
+            response = session.get(
+                url,
+                timeout=REQUEST_TIMEOUT_SECONDS,
+            )
+
+            if response.status_code in RETRY_STATUSES:
+                raise RuntimeError(
+                    f"Temporary HTTP status {response.status_code}"
                 )
 
-                if response.status in (429, 500, 502, 503, 504):
-                    raise RuntimeError(f"Temporary HTTP status {response.status}")
+            response.raise_for_status()
 
-                if not response.ok:
-                    raise RuntimeError(f"HTTP status {response.status}")
+            detail = response.json()
 
-                detail = await response.json()
+            if not isinstance(detail, dict):
+                raise ValueError("ADEM detail response is not a JSON object")
 
-                returned_reference = str(detail.get("ref", "")).strip()
-                if returned_reference != str(reference):
-                    raise ValueError(
-                        f"Reference mismatch: requested {reference}, "
-                        f"received {returned_reference or '<missing>'}"
-                    )
+            returned_reference = str(detail.get("ref", "")).strip()
 
-                description = extract_description(detail.get("description"))
-                status = "complete" if description else "incomplete"
+            if returned_reference != str(reference):
+                raise ValueError(
+                    f"Reference mismatch: requested {reference}, "
+                    f"received {returned_reference or '<missing>'}"
+                )
 
+            description = extract_description(detail.get("description"))
+            status = "complete" if description else "incomplete"
+
+            record = {
+                "reference": str(reference),
+                "status": status,
+                "fetched_at": now(),
+                "attempts": attempt,
+                "detail": detail,
+                "error": None,
+            }
+
+            append_cache_record(cache_path, record, cache_lock)
+            return record
+
+        except Exception as exc:
+            if attempt == retries:
                 record = {
                     "reference": str(reference),
-                    "status": status,
+                    "status": "failed",
                     "fetched_at": now(),
                     "attempts": attempt,
-                    "detail": detail,
-                    "error": None,
+                    "detail": None,
+                    "error": str(exc)[:2000],
                 }
 
-                async with cache_lock:
-                    with Path(cache_path).open("a", encoding="utf-8") as file:
-                        file.write(json.dumps(record, ensure_ascii=False) + "\n")
-                        file.flush()
-
+                append_cache_record(cache_path, record, cache_lock)
                 return record
 
-            except Exception as exc:
-                if attempt == retries:
-                    record = {
-                        "reference": str(reference),
-                        "status": "failed",
-                        "fetched_at": now(),
-                        "attempts": attempt,
-                        "detail": None,
-                        "error": str(exc)[:2000],
-                    }
-
-                    async with cache_lock:
-                        with Path(cache_path).open("a", encoding="utf-8") as file:
-                            file.write(json.dumps(record, ensure_ascii=False) + "\n")
-                            file.flush()
-
-                    return record
-
-                await asyncio.sleep(min(2 ** attempt, 15))
+            time.sleep(min(2 ** attempt, 15))
 
 
 def write_enriched(listings, cache, output_path=OUTPUT_FILE):
+    """Merge cached details into listings and atomically export JSON."""
     enriched = []
 
     for listing in listings:
@@ -312,6 +382,7 @@ def write_enriched(listings, cache, output_path=OUTPUT_FILE):
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     temporary_path = output_path.with_suffix(output_path.suffix + ".tmp")
+
     with temporary_path.open("w", encoding="utf-8") as file:
         json.dump(enriched, file, ensure_ascii=False, indent=2)
         file.write("\n")
@@ -320,7 +391,7 @@ def write_enriched(listings, cache, output_path=OUTPUT_FILE):
     return enriched
 
 
-async def run(
+def run(
     input_path=INPUT_FILE,
     cache_path=CACHE_FILE,
     output_path=OUTPUT_FILE,
@@ -330,6 +401,9 @@ async def run(
 ):
     if concurrency < 1:
         raise ValueError("Concurrency must be at least 1")
+
+    if limit is not None and limit < 1:
+        raise ValueError("Limit must be at least 1")
 
     listings = load_listings(input_path)
     cache = load_cache(cache_path)
@@ -352,8 +426,6 @@ async def run(
             references.append(reference)
 
     if limit is not None:
-        if limit < 1:
-            raise ValueError("Limit must be at least 1")
         references = references[:limit]
 
     print(f"ADEM listings: {len(listings)}")
@@ -362,59 +434,48 @@ async def run(
     print(f"Concurrency: {concurrency}")
 
     if references:
-        async with async_playwright() as playwright:
-            browser = await playwright.chromium.launch(headless=True)
+        # Discover the endpoint before creating or modifying the cache.
+        endpoint = discover_offer_endpoint()
+        cache_lock = threading.Lock()
+
+        def process(index, reference):
+            # Each worker gets its own Session.
+            session = create_session()
 
             try:
-                page = await browser.new_page()
-                endpoint = await discover_offer_endpoint(page)
-
-                request = await playwright.request.new_context(
-                    extra_http_headers={
-                        "Referer": JOBBOARD_URL,
-                        "Accept": "application/json",
-                    }
+                record = fetch_one(
+                    session=session,
+                    endpoint=endpoint,
+                    reference=reference,
+                    cache_lock=cache_lock,
+                    cache_path=cache_path,
                 )
-
-                try:
-                    semaphore = asyncio.Semaphore(concurrency)
-                    cache_lock = asyncio.Lock()
-
-                    async def process(index, reference):
-                        record = await fetch_one(
-                            request=request,
-                            endpoint=endpoint,
-                            reference=reference,
-                            semaphore=semaphore,
-                            cache_lock=cache_lock,
-                            cache_path=cache_path,
-                        )
-                        print(
-                            f"[{index}/{len(references)}] "
-                            f"{reference}: {record['status']}"
-                            + (
-                                f" — {record['error']}"
-                                if record.get("error")
-                                else ""
-                            )
-                        )
-                        return record
-
-                    results = await asyncio.gather(*[
-                        process(index, reference)
-                        for index, reference in enumerate(references, start=1)
-                    ])
-
-                    for record in results:
-                        cache[record["reference"]] = record
-
-                finally:
-                    await request.dispose()
-
             finally:
-                await browser.close()
+                session.close()
 
-    # Include any records already present in the append-only cache.
+            print(
+                f"[{index}/{len(references)}] "
+                f"{reference}: {record['status']}"
+                + (
+                    f" — {record['error']}"
+                    if record.get("error")
+                    else ""
+                )
+            )
+
+            return record
+
+        with ThreadPoolExecutor(max_workers=concurrency) as executor:
+            futures = {
+                executor.submit(process, index, reference): reference
+                for index, reference in enumerate(references, start=1)
+            }
+
+            for future in as_completed(futures):
+                # Propagate unexpected worker errors instead of hiding them.
+                future.result()
+
+    # Reload the append-only cache so every persisted result is included.
     cache = load_cache(cache_path)
     enriched = write_enriched(listings, cache, output_path)
 
@@ -439,27 +500,33 @@ async def run(
     print(f"Cache:      {cache_path}")
     print(f"Output:     {output_path}")
 
+    return enriched
+
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Fetch and cache ADEM vacancy details"
+        description="Fetch and cache ADEM vacancy details over HTTP"
     )
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--concurrency", type=int, default=DEFAULT_CONCURRENCY)
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=DEFAULT_CONCURRENCY,
+    )
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--input", type=Path, default=INPUT_FILE)
     parser.add_argument("--cache", type=Path, default=CACHE_FILE)
     parser.add_argument("--output", type=Path, default=OUTPUT_FILE)
     args = parser.parse_args()
 
-    asyncio.run(run(
+    run(
         input_path=args.input,
         cache_path=args.cache,
         output_path=args.output,
         limit=args.limit,
         concurrency=args.concurrency,
         refresh=args.refresh,
-    ))
+    )
 
 
 if __name__ == "__main__":
